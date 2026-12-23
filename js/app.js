@@ -53,7 +53,7 @@
     fixedVoteShares: defaultFixedVoteShares(), // groupId -> 固定票割合%（仮定値。indは比例用グループ値）
     shohaFixedVoteShares: defaultShohaFixedVoteShares(), // 諸派の政党コード -> 固定票割合%
     independentFixedVoteShares: {}, // 無所属候補candidateId -> 固定票割合%（上書きのみ）
-    ideologyCoords: defaultIdeologyCoords(),   // groupId -> 4軸座標（暫定評価）
+    ideologyCoords: defaultIdeologyCoords(),   // groupId -> 5軸座標（暫定評価）
     voteTransfers: {},  // 不出馬candidateId -> {toCandidateId, rate|null=自動}
     withdrawn: {},
     placement: {},      // candidateId -> districtId
@@ -128,7 +128,9 @@
       //   無所属の候補者別の固定票割合を追加。version 6以前の設定では、
       //   旧初期値のままの項目は新しい初期値へ移行し、変更済みの項目は保持する
       //   （engine.normalizeFixedVoteSettings）。
-      version: 7, support: state.support,
+      // version 8: 思想座標に5軸目（エネルギー）を追加。旧設定（4軸）では
+      //   エネルギー軸に初期値を補う（engine.normalizeIdeologyCoords）。
+      version: 8, support: state.support,
       fixedVoteShares: state.fixedVoteShares,
       shohaFixedVoteShares: state.shohaFixedVoteShares,
       independentFixedVoteShares: state.independentFixedVoteShares,
@@ -158,16 +160,8 @@
     state.fixedVoteShares = fixedSettings.fixedVoteShares;
     state.shohaFixedVoteShares = fixedSettings.shohaFixedVoteShares;
     state.independentFixedVoteShares = fixedSettings.independentFixedVoteShares;
-    state.ideologyCoords = defaultIdeologyCoords();
-    if (c.ideologyCoords) Object.keys(state.ideologyCoords).forEach(function (g) {
-      var arr = c.ideologyCoords[g];
-      if (!Array.isArray(arr)) return;
-      state.ideologyCoords[g] = state.ideologyCoords[g].map(function (dflt, i) {
-        var v = arr[i];
-        return typeof v === "number" && isFinite(v)
-          ? Math.min(5, Math.max(-5, v)) : dflt;
-      });
-    });
+    // 旧設定（4軸）の思想座標は、5軸目（エネルギー）に初期値を補って読み込む
+    state.ideologyCoords = engine.normalizeIdeologyCoords(c.ideologyCoords);
     state.voteTransfers = {};
     if (c.voteTransfers && typeof c.voteTransfers === "object") {
       Object.keys(c.voteTransfers).forEach(function (fromId) {
@@ -369,25 +363,70 @@
       "性別はデータにないため集計していません。</p></div>";
   }
 
-  // ---- タブ ----
-  document.querySelectorAll("#tabs button").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      document.querySelectorAll("#tabs button").forEach(function (b) { b.classList.remove("active"); });
-      btn.classList.add("active");
-      document.querySelectorAll(".screen").forEach(function (s) { s.classList.remove("active"); });
-      document.getElementById("screen-" + btn.dataset.screen).classList.add("active");
-      if (btn.dataset.screen === "counting") initCounting();
-      if (btn.dataset.screen === "results") renderResults();
-      if (btn.dataset.screen === "cabinet-pre") renderPreCabinet();
-      if (btn.dataset.screen === "pm") renderPm();
-      if (btn.dataset.screen === "formation") renderFormationScreen();
-      if (btn.dataset.screen === "prlists") renderPrLists();
-      if (btn.dataset.screen === "members") renderMembers();
+  // ---- タブ（7項目）----
+  // 内閣編成 → 候補者調整 → 比例名簿 → 支持率・政策 → 開票 → 首班指名 → 議員データ。
+  // 旧画面名（開票結果=results／組閣=formation）は統合先へのエイリアスとして
+  // 受け付け、ハッシュ（#counting/results、#pm/formation など）でも遷移できる。
+  var currentScreen = "cabinet-pre";
+  function setHash(hash) {
+    try { history.replaceState(null, "", "#" + hash); } catch (e) {}
+  }
+  function showScreen(name, options) {
+    options = options || {};
+    var countingView = options.countingView || null;
+    var pmStage = options.pmStage || null;
+    if (name === "results") { name = "counting"; countingView = "results"; }
+    if (name === "formation") { name = "pm"; pmStage = "formation"; }
+    var btn = document.querySelector('#tabs button[data-screen="' + name + '"]');
+    var section = document.getElementById("screen-" + name);
+    if (!btn || !section) return false;
+    var alreadyActive = currentScreen === name && section.classList.contains("active");
+    document.querySelectorAll("#tabs button").forEach(function (b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    document.querySelectorAll(".screen").forEach(function (scr) { scr.classList.remove("active"); });
+    section.classList.add("active");
+    currentScreen = name;
+    if (name === "counting") {
+      if (countingView === "results") {
+        setCountingView("results");
+      } else if (countingView === "live" || !alreadyActive) {
+        // 他画面から開票へ入るときは、現在の設定で速報を最初から組み立てる
+        // （従来の開票速報タブと同じ）。画面内の速報／結果切替ではリセットしない。
+        initCounting();
+      }
+      setHash(countingViewState === "results" ? "counting/results" : "counting");
+    } else if (name === "pm") {
+      renderPm();
+      setHash(pmStage === "formation" ? "pm/formation" : "pm");
+      if (pmStage === "formation") scrollToFormation();
+    } else {
+      setHash(name);
+      if (name === "cabinet-pre") renderPreCabinet();
+      if (name === "prlists") renderPrLists();
+      if (name === "members") renderMembers();
       // 思想座標・連立（内閣布陣）の変更を移転率の自動計算表示に反映する
-      if (btn.dataset.screen === "candidates") renderCandidates();
-      if (btn.dataset.screen === "support") renderSliders();
-    });
+      if (name === "candidates") renderCandidates();
+      if (name === "support") renderSliders();
+    }
+    return true;
+  }
+  function showScreenFromHash() {
+    var raw = String(location.hash || "").replace(/^#\/?/, "");
+    if (!raw) return;
+    var parts = raw.split("/");
+    var name = parts[0], sub = parts[1] || null;
+    if (name === "counting") {
+      showScreen("counting", { countingView: sub === "results" ? "results" : "live" });
+    } else if (name === "pm") {
+      showScreen("pm", { pmStage: sub === "formation" ? "formation" : null });
+    } else {
+      showScreen(name);
+    }
+  }
+  document.querySelectorAll("#tabs button").forEach(function (btn) {
+    btn.addEventListener("click", function () { showScreen(btn.dataset.screen); });
   });
+  window.addEventListener("hashchange", showScreenFromHash);
 
   // ---- 支持率・固定票割合・思想座標スライダー ----
   function updateTransferExample() {
@@ -396,11 +435,8 @@
     var rate = engine.transferRate("cdp", "jcp", {
       ideologyCoords: state.ideologyCoords, coalitionPairs: []
     });
-    el.textContent = "現在の座標での例: 立憲民主党→共産党の移転率は約" +
-      Math.round(rate) + "%（連立・推薦の上乗せなし）。" +
-      "連立相手（解散前内閣に閣僚を出している政党同士）・推薦関係では+15ポイント" +
-      "（上限85%）、同政党内は90%、無所属・諸派が関わる場合は一律30%です。" +
-      "個別の撤退時には候補者調整画面で移転率を上書きできます。";
+    el.textContent = "例: 立憲→共産 約" + Math.round(rate) +
+      "%（上乗せなし）。連立・推薦+15（上限85）、同政党90、無所属・諸派30。";
   }
   function renderSliders() {
     var wrap = document.getElementById("sliders");
@@ -476,7 +512,7 @@
       });
       var shohaHead = document.createElement("p");
       shohaHead.className = "meta";
-      shohaHead.textContent = "諸派は党派ごとに設定します（小選挙区・比例とも党派別の値を使います）。";
+      shohaHead.textContent = "諸派は党派ごとに設定します。";
       fixedWrap.appendChild(shohaHead);
       engine.SHOHA_PARTIES.filter(function (p) {
         return presentShoha[p.id];
@@ -677,7 +713,7 @@
 
   // 無所属の小選挙区候補の固定票割合スライダー（候補者別・仮定値）。
   // 初期値は新・前・元で分ける（史実候補の前=現職70、新規擁立の前=前職60、
-  // 元=元職55、新=新人40）。比例の無所属は支持率画面のグループ値を使う。
+  // 元=元職55、新=新人40）。比例の無所属は支持率・政策画面のグループ値を使う。
   function independentFixedVoteRowHtml(c) {
     var candidate = { id: c.id, party: "ind", status: c.status, isExtra: !!c.isExtra };
     var dflt = engine.independentFixedVoteShareDefault(candidate);
@@ -699,7 +735,7 @@
       engine.candidateEffectiveSupportFactor(candidate, 2, state).toFixed(2) +
       "、半減で×" +
       engine.candidateEffectiveSupportFactor(candidate, 0.5, state).toFixed(2) +
-      "。比例の無所属は支持率画面のグループ値を使います</span></div>";
+      "。比例の無所属は支持率・政策画面のグループ値を使います</span></div>";
   }
 
   function renderCandidates() {
@@ -1448,6 +1484,31 @@
   // 選挙区マップ: 日本地図の形は模さず、都道府県ごとの行に選挙区セルを
   // 大きめに並べる（北海道から沖縄まで、選挙区番号順）。色分けの進行が見やすい。
   var cs = null; // 開票速報の状態
+  var countingViewState = "live"; // 開票画面内の表示（live=速報／results=結果）
+  // 開票画面内で速報／結果を切り替える。速報の進行状態は保持する。
+  function setCountingView(view) {
+    countingViewState = view === "results" ? "results" : "live";
+    document.getElementById("counting-view-live")
+      .classList.toggle("hidden", countingViewState !== "live");
+    document.getElementById("counting-view-results")
+      .classList.toggle("hidden", countingViewState !== "results");
+    document.querySelectorAll("[data-counting-view]").forEach(function (b) {
+      var active = b.dataset.countingView === countingViewState;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    if (countingViewState === "results") {
+      renderResults();
+    } else if (!cs) {
+      initCounting();
+    }
+    if (currentScreen === "counting") {
+      setHash(countingViewState === "results" ? "counting/results" : "counting");
+    }
+  }
+  document.querySelectorAll("[data-counting-view]").forEach(function (b) {
+    b.addEventListener("click", function () { setCountingView(b.dataset.countingView); });
+  });
 
   function buildCountingMap() {
     var byPref = {}, prefOrder = [];
@@ -1560,10 +1621,12 @@
     document.getElementById("counting-recent").innerHTML = "";
     document.getElementById("ticker-text").textContent = "開票開始を押してください";
     document.getElementById("counting-to-results").classList.add("hidden");
+    document.getElementById("counting-finished-note").classList.add("hidden");
     document.getElementById("counting-start").disabled = false;
     document.getElementById("counting-pause").disabled = true;
     renderCountingBoard();
     updateCountingClock();
+    setCountingView("live");
   }
 
   function updateCountingClock() {
@@ -1657,6 +1720,9 @@
     document.getElementById("counting-pause").disabled = true;
     document.getElementById("counting-start").disabled = true;
     document.getElementById("counting-to-results").classList.remove("hidden");
+    // 開票終了後は同じ開票画面の結果表示へ自然につなぐ（速報へ戻ることもできる）
+    document.getElementById("counting-finished-note").classList.remove("hidden");
+    setCountingView("results");
   }
 
   document.getElementById("counting-start").addEventListener("click", function () {
@@ -1689,7 +1755,7 @@
     initCounting();
   });
   document.getElementById("counting-to-results").addEventListener("click", function () {
-    document.querySelector('#tabs button[data-screen="results"]').click();
+    setCountingView("results");
   });
 
   // ---- 内閣編成（解散前）・首班指名・組閣（開票後） ----
@@ -2079,8 +2145,8 @@
     return html;
   }
 
-  // 首班指名の計算コンテキスト。首班指名画面と組閣画面で共有し、
-  // 勝者・勝者を指名した政党が組閣画面へ引き継がれる。
+  // 首班指名の計算コンテキスト。首班指名画面の2段（首班指名選挙・組閣）で共有し、
+  // 勝者・勝者を指名した政党が組閣段へ引き継がれる。
   function pmContext() {
     var r = runSimulation();
     var elected = electedMembers(r);
@@ -2108,9 +2174,7 @@
       return Object.keys(totals).sort(function (a, b) { return totals[b] - totals[a]; })
         .map(function (n) { return esc(n) + " " + totals[n] + "票"; }).join("／") || "—";
     }
-    var html = "<h3>首班指名選挙</h3>" +
-      "<p>政党ごとに投票先候補者を選択できます（当選議員から選択）。" +
-      "衆議院の過半数は233票、参議院は122票です。</p>" +
+    var html = "<p>政党ごとに投票先候補者を選択できます（当選議員から選択）。</p>" +
       "<table><tr><th>政党</th><th class='num'>衆議院議席</th><th class='num'>参議院議席</th>" +
       "<th>投票先候補者</th>" +
       (pm.house.decisiveRound === 2 || pm.senate.decisiveRound === 2
@@ -2155,8 +2219,11 @@
       '<div class="toolbar"><button id="go-formation">組閣へ進む</button></div>';
     var wrap = document.getElementById("pm-vote");
     wrap.innerHTML = html;
+    // 首班指名の結果（勝者・指名政党）を同じ画面の下段・組閣へ引き継ぐ
+    renderFormation(r, pm, elected);
     document.getElementById("go-formation").addEventListener("click", function () {
-      document.querySelector('#tabs button[data-screen="formation"]').click();
+      setHash("pm/formation");
+      scrollToFormation();
     });
     wrap.querySelectorAll("[data-pick-pm-vote]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -2189,6 +2256,12 @@
 
   }
 
+  function scrollToFormation() {
+    var stage = document.getElementById("pm-stage-formation");
+    if (stage && stage.scrollIntoView) {
+      stage.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
   function renderFormationScreen() {
     var ctx = pmContext();
     renderFormation(ctx.result, ctx.pm, ctx.elected);
@@ -2221,13 +2294,9 @@
       }
     });
 
-    var html = "<h3>組閣</h3><p>勝者「" + esc(pm.winner || "—") + "」を指名した政党（" +
+    var html = "<p>勝者「" + esc(pm.winner || "—") + "」を指名した政党（" +
       (pm.nominatingParties.map(function (gid) { return groupById[gid].name; }).join("・") || "—") +
-      "）の当選衆議院議員と参議院議員 " + pool.length + "人から閣僚を選べます。" +
-      "初期ポストは内閣総理大臣・副総理・各省大臣・内閣官房長官・復興大臣の基本15ポストのみで、" +
-      "国家公安委員会委員長・内閣府特命担当大臣・その他の担当大臣は下の欄から必要に応じて追加できます。" +
-      "同一人物を複数ポストに任命して兼任させることもできます。" +
-      "内閣府特命担当大臣は自由に創設できます。</p>" +
+      "）の当選衆議院議員と参議院議員 " + pool.length + "人から閣僚を選べます。</p>" +
       cabinetSummaryHtml(state.formationCabinet, function (e) {
         return pool.filter(function (m) { return m.name === (e.name || e.member); })[0] || null;
       }) +
@@ -2280,4 +2349,5 @@
 
   renderPreCabinet();
   bindSettings();
+  showScreenFromHash(); // ディープリンク（#support、#results、#formation など）
 })();

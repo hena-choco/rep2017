@@ -7,7 +7,7 @@
  *   得票倍率 = 固定票割合 + 浮動票割合 × 支持率変化率
  *     （固定票は「絶対に動かない票」ではなく、一般的な支持率変動に対して
  *       動きにくい票（組織動員・支持習慣・地域/候補者関係・強い帰属意識）を
- *       指す。固定票割合は仮定値で、政党ごとに支持率画面で変更可能。
+ *       指す。固定票割合は仮定値で、政党ごとに支持率・政策画面で変更可能。
  *       諸派は集約される党派ごと、無所属の小選挙区候補は候補者ごとに設定でき、
  *       比例の無所属はグループ値を使う。
  *       支持率変化率1.0では固定票割合によらず得票倍率1.0となり、
@@ -20,9 +20,9 @@
  * 候補者調整での票の移転:
  *   不出馬候補に同じ選挙区の残りの候補者を「票を譲る相手」として指定すると、
  *   不出馬候補の予測得票率 × 移転率 が相手に上乗せされ、残りは消える。
- *   移転率の初期値は政党の思想座標（4軸、各-5〜+5。公約に基づく暫定評価で、
- *   支持率画面で変更可能）の距離から自動計算する:
- *     移転率 = 5 + 70 × exp(-(距離÷5)²)（%）、距離は4軸差のRMS。
+ *   移転率の初期値は政党の思想座標（5軸、各-5〜+5。公約に基づく暫定評価で、
+ *   支持率・政策画面で変更可能）の距離から自動計算する:
+ *     移転率 = 5 + 70 × exp(-(距離÷5)²)（%）、距離は5軸差のRMS。
  *   連立相手・推薦関係なら+15（上限85）、同政党内は90、
  *   無所属・諸派が関わる場合は一律30。いずれも個別に上書き可能。
  *
@@ -65,7 +65,7 @@
   // 2017年は自民党・公明党の連立で、公明党も安倍晋三を指名した。
   var PM_COALITION_DEFAULTS = { komei: "安倍晋三" };
 
-  // ---- 固定票・浮動票（仮定値。支持率画面で政党ごとに変更可能）----
+  // ---- 固定票・浮動票（仮定値。支持率・政策画面で政党ごとに変更可能）----
   // 固定票は「絶対に動かない票」ではなく、一般的な支持率変動に対して
   // 動きにくい票（組織動員・支持習慣・地域/候補者関係・強い帰属意識）を指す。
   // 表示区分ごとの固定票割合（%）。残りが浮動票割合で、支持率変化率に連動する。
@@ -87,7 +87,7 @@
     { id: "shinnihon", name: "新党日本" },
     { id: "other", name: "諸派（その他）" }
   ];
-  // 諸派の党派別固定票割合の初期値（%・仮定値。支持率画面で党派ごとに変更可能）。
+  // 諸派の党派別固定票割合の初期値（%・仮定値。支持率・政策画面で党派ごとに変更可能）。
   // 組織基盤のある党派は高め（幸福実現党70）、帰属の弱い党派は低め
   // （支持政党なし30）とし、その他はデフォルト50とする。
   var DEFAULT_SHOHA_FIXED_VOTE_SHARES = {
@@ -110,24 +110,26 @@
     ishin: 35, sdp: 60, daichi: 65, shoha: 50, ind: 70
   };
 
-  // ---- 思想座標（公約に基づく暫定評価。支持率画面で政党ごとに変更可能）----
-  // 4軸とも -5〜+5。無所属・諸派は座標を持たない（移転率は一律30%）。
+  // ---- 思想座標（公約に基づく暫定評価。支持率・政策画面で政党ごとに変更可能）----
+  // 5軸とも -5〜+5。無所属・諸派は座標を持たない（移転率は一律30%）。
   var IDEOLOGY_AXES = [
-    { id: "economy", name: "経済・分配", negative: "市場原理", positive: "再分配" },
-    { id: "state", name: "国家・市場介入", negative: "規制緩和", positive: "国家主導" },
-    { id: "constitution", name: "憲法・安全保障", negative: "護憲", positive: "改憲・防衛強化" },
-    { id: "society", name: "社会・価値観", negative: "伝統保守", positive: "個人の自由・多様性" }
+    { id: "economy", name: "経済", negative: "市場重視", positive: "再分配" },
+    { id: "state", name: "市場介入", negative: "民間主導", positive: "国家主導" },
+    { id: "constitution", name: "安全保障", negative: "護憲", positive: "改憲" },
+    { id: "society", name: "価値観", negative: "保守", positive: "リベラル" },
+    { id: "energy", name: "エネルギー", negative: "原発推進", positive: "脱原発" }
   ];
-  // 表示区分 -> [経済・分配, 国家・市場介入, 憲法・安全保障, 社会・価値観]
+  // 表示区分 -> [経済, 市場介入, 安全保障, 価値観, エネルギー]
+  // エネルギー軸（-5=原発推進、+5=脱原発）の初期値も暫定評価。
   var DEFAULT_IDEOLOGY_COORDS = {
-    ldp: [-1, 3, 5, -3],
-    cdp: [3, 1, -4, 4],
-    kibou: [1, -2, 2, -2],
-    komei: [2, 1, -1, 1],
-    jcp: [5, 4, -5, 4],
-    ishin: [-2, -4, 3, -2],
-    sdp: [4, 3, -5, 5],
-    daichi: [2, 4, -1, 0]
+    ldp: [-1, 3, 5, -3, -4],
+    cdp: [3, 1, -4, 4, 4],
+    kibou: [1, -2, 2, -2, 3],
+    komei: [2, 1, -1, 1, 1],
+    jcp: [5, 4, -5, 4, 5],
+    ishin: [-2, -4, 3, -2, 1],
+    sdp: [4, 3, -5, 5, 5],
+    daichi: [2, 4, -1, 0, 0]
   };
 
   // 連立相手のデフォルト（史実の自民＋公明）。UIからは解散前内閣に閣僚を
@@ -143,7 +145,7 @@
   // 政党単位の推薦関係（推薦する側 -> 推薦される側。方向あり）。
   // 候補者プロフィールの推薦・支持を政党単位で集約した史実の関係で、
   // 例えば共産党は立憲民主党候補を推薦した選挙区があるため共産->立憲は+15、
-  // 逆向きの立憲->共産は推薦関係としては扱わない（約66%）。
+  // 逆向きの立憲->共産は推薦関係としては扱わない（約67%）。
   // 候補者単位で推薦・支持が確認できる場合も+15（autoTransferRateDetail）。
   var RECOMMENDATION_PAIRS = [
     ["komei", "ldp"], ["ldp", "komei"],
@@ -290,7 +292,8 @@
       independentFixedVoteShares: independentFixedVoteShares
     };
   }
-  // 思想座標（4要素の配列）。overrides は表示区分 -> 配列。
+  // 思想座標（5要素の配列）。overrides は表示区分 -> 配列。
+  // 旧設定の4要素配列では、5軸目（エネルギー）に初期値を補う。
   // 座標のない区分（無所属・諸派）は null。
   function ideologyCoords(party, overrides) {
     var g = groupOf(party);
@@ -304,7 +307,16 @@
     }
     return out;
   }
-  // 思想座標の距離（4軸差のRMS）。どちらかに座標がなければ null。
+  // 設定保存・読み込み用に全政党分の思想座標を正規化する。
+  // 旧設定（4軸）ではエネルギー軸に初期値を補い、不正値は初期値・範囲内に落とす。
+  function normalizeIdeologyCoords(overrides) {
+    var out = {};
+    Object.keys(DEFAULT_IDEOLOGY_COORDS).forEach(function (g) {
+      out[g] = ideologyCoords(g, overrides);
+    });
+    return out;
+  }
+  // 思想座標の距離（5軸差のRMS）。どちらかに座標がなければ null。
   function ideologyDistance(fromParty, toParty, overrides) {
     var a = ideologyCoords(fromParty, overrides);
     var b = ideologyCoords(toParty, overrides);
@@ -859,7 +871,7 @@
    *   independentFixedVoteShares: {candidateId: 固定票割合%}
    *                                        // 無所属の小選挙区候補の候補者別上書き。
    *                                        // 省略時は新・前・元による初期値
-   *   ideologyCoords: {groupId: [4軸座標]} // 省略時は初期値（暫定評価）
+   *   ideologyCoords: {groupId: [5軸座標]} // 省略時は初期値（暫定評価）
    *   voteTransfers: {candidateId: {toCandidateId, rate}}
    *                                        // 不出馬候補の票を譲る相手（候補者単位）。
    *                                        // rate（%）が数値なら上書き、null/省略なら
@@ -1231,6 +1243,7 @@
     candidateEffectiveSupportFactor: candidateEffectiveSupportFactor,
     normalizeFixedVoteSettings: normalizeFixedVoteSettings,
     ideologyCoords: ideologyCoords,
+    normalizeIdeologyCoords: normalizeIdeologyCoords,
     ideologyDistance: ideologyDistance,
     isCoalitionPair: isCoalitionPair,
     RECOMMENDATION_PAIRS: RECOMMENDATION_PAIRS,

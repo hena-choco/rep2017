@@ -51,16 +51,34 @@ check("無所属候補の固定票割合の初期値（現職70・前職60・元
   engine.independentFixedVoteShareDefault({ status: "前", isExtra: true }) === 60 &&
   engine.independentFixedVoteShareDefault({ status: "元" }) === 55 &&
   engine.independentFixedVoteShareDefault({ status: "新" }) === 40);
-check("思想座標の初期値（自民・立憲・希望・公明・共産・維新・社民・大地の8党）",
-  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.ldp) === "[-1,3,5,-3]" &&
-  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.cdp) === "[3,1,-4,4]" &&
-  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.kibou) === "[1,-2,2,-2]" &&
-  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.komei) === "[2,1,-1,1]" &&
-  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.jcp) === "[5,4,-5,4]" &&
-  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.ishin) === "[-2,-4,3,-2]" &&
-  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.sdp) === "[4,3,-5,5]" &&
-  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.daichi) === "[2,4,-1,0]" &&
+check("思想座標の初期値（5軸・自民・立憲・希望・公明・共産・維新・社民・大地の8党）",
+  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.ldp) === "[-1,3,5,-3,-4]" &&
+  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.cdp) === "[3,1,-4,4,4]" &&
+  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.kibou) === "[1,-2,2,-2,3]" &&
+  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.komei) === "[2,1,-1,1,1]" &&
+  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.jcp) === "[5,4,-5,4,5]" &&
+  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.ishin) === "[-2,-4,3,-2,1]" &&
+  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.sdp) === "[4,3,-5,5,5]" &&
+  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.daichi) === "[2,4,-1,0,0]" &&
   !engine.DEFAULT_IDEOLOGY_COORDS.ind && !engine.DEFAULT_IDEOLOGY_COORDS.shoha);
+check("思想座標の軸ラベル（経済・市場介入・安全保障・価値観・エネルギー）",
+  JSON.stringify(engine.IDEOLOGY_AXES.map((a) => [a.name, a.negative, a.positive])) ===
+    JSON.stringify([
+      ["経済", "市場重視", "再分配"],
+      ["市場介入", "民間主導", "国家主導"],
+      ["安全保障", "護憲", "改憲"],
+      ["価値観", "保守", "リベラル"],
+      ["エネルギー", "原発推進", "脱原発"]
+    ]));
+check("エネルギー軸の初期値（自民-4・立憲+4・希望+3・公明+1・共産+5・維新+1・社民+5・大地0）",
+  engine.DEFAULT_IDEOLOGY_COORDS.ldp[4] === -4 &&
+  engine.DEFAULT_IDEOLOGY_COORDS.cdp[4] === 4 &&
+  engine.DEFAULT_IDEOLOGY_COORDS.kibou[4] === 3 &&
+  engine.DEFAULT_IDEOLOGY_COORDS.komei[4] === 1 &&
+  engine.DEFAULT_IDEOLOGY_COORDS.jcp[4] === 5 &&
+  engine.DEFAULT_IDEOLOGY_COORDS.ishin[4] === 1 &&
+  engine.DEFAULT_IDEOLOGY_COORDS.sdp[4] === 5 &&
+  engine.DEFAULT_IDEOLOGY_COORDS.daichi[4] === 0);
 
 // 2. 固定票の効き方: 得票倍率 = 固定票割合 + 浮動票割合 × 支持率変化率
 check("固定票: 変化率1.0では固定票割合によらず倍率1.0（史実再現）",
@@ -211,25 +229,62 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
     roundTrip.independentFixedVoteShares["cand-c"] === 0);
 }
 
-// 3. 移転率の自動計算
+// 2d. 思想座標の設定保存（5軸）と旧設定（4軸）の読み込み
+{
+  const five = engine.normalizeIdeologyCoords({
+    cdp: [1, 2, 3, 4, -5], ldp: [9, 0, 0, 0, 0]
+  });
+  check("設定保存: 5軸目のエネルギー軸が往復し、範囲外は-5〜+5に落とす",
+    JSON.stringify(five.cdp) === "[1,2,3,4,-5]" && five.ldp[0] === 5 &&
+    JSON.stringify(engine.normalizeIdeologyCoords(
+      JSON.parse(JSON.stringify(five)))) === JSON.stringify(five));
+  const old4 = engine.normalizeIdeologyCoords({
+    ldp: [-1, 3, 5, -3], cdp: [0, 0, 0, 0], kibou: [1, -2, 2, -2]
+  });
+  check("設定移行: 旧設定（4軸）ではエネルギー軸に初期値を補う",
+    JSON.stringify(old4.ldp) === "[-1,3,5,-3,-4]" &&
+    JSON.stringify(old4.cdp) === "[0,0,0,0,4]" &&
+    JSON.stringify(old4.kibou) === "[1,-2,2,-2,3]" &&
+    JSON.stringify(old4.jcp) === "[5,4,-5,4,5]");
+  check("設定移行: 4軸上書きでも移転率は5軸（補った初期値）で計算される",
+    near(engine.transferRate("cdp", "jcp", {
+      ideologyCoords: { cdp: [3, 1, -4, 4], jcp: [5, 4, -5, 4] },
+      coalitionPairs: [], recommended: false
+    }), engine.transferRate("cdp", "jcp", {
+      coalitionPairs: [], recommended: false
+    }), 0.001));
+}
+
+// 3. 移転率の自動計算（5軸RMS）
 {
   const rate = engine.transferRate("cdp", "jcp");
-  console.log(`  立憲→共産の移転率: ${rate.toFixed(1)}%（代表例・約66%）`);
-  check("移転率代表例: 立憲→共産は約66%", near(rate, 65.9, 0.5));
-  check("移転率: 距離は4軸差のRMS（立憲-共産で約1.87）",
-    near(engine.ideologyDistance("cdp", "jcp"), Math.sqrt(14 / 4), 0.001));
-  check("移転率: 推薦関係の共産→立憲は+15で約81%（方向あり）",
-    near(engine.transferRate("jcp", "cdp"), rate + 15, 0.5));
+  console.log(`  立憲→共産の移転率: ${rate.toFixed(1)}%（代表例・約67%）`);
+  check("移転率代表例: 立憲→共産は約67.1%（5軸RMS）", near(rate, 67.1, 0.5));
+  check("移転率: 距離は5軸差のRMS（立憲-共産で√3≈1.73）",
+    near(engine.ideologyDistance("cdp", "jcp"), Math.sqrt(15 / 5), 0.001));
+  check("移転率: 推薦関係の共産→立憲は+15で約82.1%（方向あり）",
+    near(engine.transferRate("jcp", "cdp"), rate + 15, 0.5) &&
+    near(engine.transferRate("jcp", "cdp"), 82.1, 0.5));
   const coalition = engine.transferRateDetail("ldp", "komei");
   const noBonus = engine.transferRate("ldp", "komei", {
     coalitionPairs: [], recommended: false
   });
-  check("移転率: 連立相手（自民→公明）は+15（推薦関係と重なっても上乗せは一度だけ）",
+  console.log(`  自民→公明の移転率: ${coalition.rate.toFixed(1)}%` +
+    `（基礎${coalition.baseRate.toFixed(1)}%+連立・推薦15）`);
+  check("移転率代表例: 自民→公明は基礎約39.1%+15で約54.1%（上乗せは一度だけ）",
     coalition.coalition && coalition.bonus === 15 &&
+    near(coalition.distance, Math.sqrt(90 / 5), 0.001) &&
+    near(noBonus, 39.1, 0.5) && near(coalition.rate, 54.1, 0.5) &&
     near(coalition.rate, noBonus + 15, 0.001));
+  const kibouCdp = engine.transferRateDetail("kibou", "cdp");
+  console.log(`  希望→立憲の移転率: ${kibouCdp.rate.toFixed(1)}%（上乗せなし）`);
+  check("移転率代表例: 希望→立憲は約40.2%（5軸RMS・上乗せなし）",
+    kibouCdp.bonus === 0 &&
+    near(kibouCdp.distance, Math.sqrt(86 / 5), 0.001) &&
+    near(kibouCdp.rate, 40.2, 0.5));
   check("移転率: 連立・推薦の上乗せは上限85%",
     engine.transferRate("cdp", "sdp", {
-      ideologyCoords: { cdp: [0, 0, 0, 0], sdp: [0, 0, 0, 0] }
+      ideologyCoords: { cdp: [0, 0, 0, 0, 0], sdp: [0, 0, 0, 0, 0] }
     }) === 85);
   check("移転率: 同政党内は90%",
     engine.transferRate("cdp", "cdp") === 90 &&
@@ -241,8 +296,15 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
     engine.transferRate("ind", "ind") === 30);
   check("移転率: 座標を近づけると移転率が上がる（座標は変更可能）",
     engine.transferRate("ldp", "cdp", {
-      ideologyCoords: { ldp: [3, 1, -4, 4] }
+      ideologyCoords: { ldp: [3, 1, -4, 4, 4] }
     }) > engine.transferRate("ldp", "cdp"));
+  check("移転率: エネルギー軸だけ近づけても移転率が上がる（5軸目が効く）",
+    engine.transferRate("ldp", "cdp", {
+      ideologyCoords: { ldp: [-1, 3, 5, -3, 4] },
+      coalitionPairs: [], recommended: false
+    }) > engine.transferRate("ldp", "cdp", {
+      coalitionPairs: [], recommended: false
+    }));
 }
 
 // 4. 撤退時に譲る相手へ票が移る
@@ -264,7 +326,7 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
     near(plain.candResult[jcp.id].share, baseJcp, 0.001) &&
     plain.voteTransfersApplied.length === 0);
 
-  // 自動計算の移転率（立憲→共産 約66%）で譲る
+  // 自動計算の移転率（立憲→共産 約67%）で譲る
   const moved = engine.simulate(data, {
     withdrawn: { [cdp.id]: true },
     voteTransfers: { [cdp.id]: { toCandidateId: jcp.id, rate: null } }
