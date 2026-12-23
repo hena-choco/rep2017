@@ -1,4 +1,4 @@
-/* 衆議院議員選挙シミュレーター2017 UI */
+/* 2017衆議院議員選挙シミュレーター UI */
 (function () {
   "use strict";
   var data = window.SIM_DATA;

@@ -1,4 +1,4 @@
-/* 衆議院議員選挙シミュレーター2017 - 開票エンジン
+/* 2017衆議院議員選挙シミュレーター - 開票エンジン
  * ブラウザ (window.SimEngine) と Node (module.exports) の両方で使える。
  * 2012年版エンジンをモデルに、2017年（第48回、定数465）仕様へ調整。
  *
@@ -28,7 +28,7 @@
 
   // 政党カラーは指定色に統一（背景が政党カラーの要素の文字色は全政党 #fff）
   var DISPLAY_GROUPS = [
-    { id: "ldp", name: "自民党", color: "#D32F2F", text: "#fff" },
+    { id: "ldp", name: "自民党", color: "#BD2C40", text: "#fff" },
     { id: "cdp", name: "立憲民主党", color: "#193F8F", text: "#fff" },
     { id: "kibou", name: "希望の党", color: "#2E7B4D", text: "#fff" },
     { id: "komei", name: "公明党", color: "#F06292", text: "#fff" },
