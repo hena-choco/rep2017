@@ -182,3 +182,15 @@ select.cabinet-select { min-width: 220px; padding: 4px; }
 .subview-tabs button.active { background: #1a5276; color: #fff; font-weight: bold; }
 .pm-stage { margin-bottom: 28px; }
 .pm-stage + .pm-stage { border-top: 2px solid #1a5276; padding-top: 6px; }
+
+/* 画面説明（冒頭2〜3行＋箇条書き。強調色はヘッダー紺に統一） */
+.screen > p, .pm-stage > p { line-height: 1.6; }
+.screen-guide { margin: 8px 0 14px; padding-left: 1.4em; line-height: 1.6; }
+.screen-guide li { margin: 2px 0; }
+.screen-guide li::marker { color: #1a5276; }
+.section-note { margin: 4px 0; line-height: 1.6; }
+
+/* 組閣の初期配置の根拠表示（強調色はヘッダー紺に統一） */
+.formation-source { display: inline-block; border: 1px solid #1a5276; color: #1a5276;
+  background: #eaf2f8; border-radius: 3px; padding: 0 5px; font-size: 11px;
+  white-space: nowrap; }

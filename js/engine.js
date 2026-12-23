@@ -617,6 +617,161 @@
     });
   }
 
+// ---- 組閣（開票後）の初期配置: 解散前内閣の引き継ぎ＋専門タグで自動提案 ----
+  // 首相は首班指名の勝者。解散前内閣の閣僚のうち組閣母体（勝者を指名した
+  // 政党）の当選衆院議員・参院議員として残っている人は同じポストへ再任として
+  // 引き継ぐ（兼任も引き継ぐ。落選・母体外の人は置かない）。空いたポストは
+  // 専門分野タグが合う閣僚経験者を優先して提案し、同一人物の重複配置は
+  // 避ける（兼任は引き継ぎ分のみ）。根拠（source/reason）を各行に持たせ、
+  // 画面表示と設定保存に使う。手動変更後の行は source:"manual" とする。
+  var FORMATION_POST_SPECIALTY = {
+    "総務大臣": "総務分野", "法務大臣": "法務分野", "外務大臣": "外交分野",
+    "財務大臣": "財務・金融分野", "文部科学大臣": "文教分野",
+    "厚生労働大臣": "厚生労働分野", "農林水産大臣": "農林水産分野",
+    "経済産業大臣": "経済産業分野", "国土交通大臣": "国土交通分野",
+    "環境大臣": "環境分野", "防衛大臣": "防衛分野",
+    "国家公安委員会委員長": "法務分野"
+  };
+  // 専門分野タグのないポスト・追加ポストは、ポスト名のキーワードや
+  // 党役員経験などの特性タグで優先候補を決める。
+  function formationPreferredTag(post) {
+    var p = String(post || "");
+    if (FORMATION_POST_SPECIALTY[p]) return FORMATION_POST_SPECIALTY[p];
+    if (p === "副総理" || p === "内閣官房長官") return "党役員経験";
+    if (p === "復興大臣") return "地方首長経験";
+    if (/金融|経済財政|税|デフレ/.test(p)) return "財務・金融分野";
+    if (/外交|沖縄|北方|領土|海洋|ロシア/.test(p)) return "外交分野";
+    if (/防衛|安全保障|基地/.test(p)) return "防衛分野";
+    if (/少子化|男女共同参画|女性活躍|消費者|食品安全|社会保障|働き方|厚生|労働|1億総活躍|人づくり/.test(p))
+      return "厚生労働分野";
+    if (/農林|水産|食料/.test(p)) return "農林水産分野";
+    if (/国土|防災|地方創生|まち・ひと・しごと|水循環|交通|建設/.test(p))
+      return "国土交通分野";
+    if (/教育|科学技術|宇宙|文部|文化/.test(p)) return "文教分野";
+    if (/経済産業|産業|知的財産|クールジャパン|規制改革|行政改革|国家公務員|原子力経済|廃炉/.test(p))
+      return "経済産業分野";
+    if (/総務|マイナンバー|情報通信|IT|郵政|地方分権/.test(p)) return "総務分野";
+    if (/法務|司法|公安/.test(p)) return "法務分野";
+    if (/環境|原子力防災|福島原発/.test(p)) return "環境分野";
+    if (/オリンピック|パラリンピック|スポーツ/.test(p)) return "芸能・スポーツ経験";
+    return null;
+  }
+
+  // options: {posts:[ポスト名]（省略時は基本15ポスト）, winner:勝者氏名,
+  //   preCabinet:解散前内閣 [{post,name,...}],
+  //   pool:組閣母体の当選衆院議員＋参院議員
+  //     [{name, group, house, tags, wins}],
+  //   nominatingParties:[groupId]（省略時は pool 全員が母体内とみなす）}
+  // 戻り値: [{post, member, source, reason}]
+  //   source: "winner"|"reappointed"|"suggested"|""（空欄）
+  function suggestFormationCabinet(options) {
+    options = options || {};
+    var posts = (options.posts && options.posts.length
+      ? options.posts : FORMATION_DEFAULT_POSTS).slice();
+    var eligible = null;
+    if (Array.isArray(options.nominatingParties)) {
+      eligible = {};
+      options.nominatingParties.forEach(function (g) { eligible[g] = true; });
+    }
+    var poolByName = {};
+    (options.pool || []).forEach(function (m) {
+      if (!m || !m.name) return;
+      if (eligible && !eligible[m.group]) return;
+      if (!poolByName[m.name]) poolByName[m.name] = m;
+    });
+    var rows = posts.map(function (post) {
+      return { post: post, member: "", source: "", reason: "" };
+    });
+    var rowByPost = {};
+    rows.forEach(function (row) {
+      if (!rowByPost[row.post]) rowByPost[row.post] = row;
+    });
+    // 1. 首相は首班指名の勝者
+    var pmRow = rowByPost["内閣総理大臣"];
+    if (pmRow && options.winner && poolByName[options.winner]) {
+      pmRow.member = options.winner;
+      pmRow.source = "winner";
+      pmRow.reason = "首班指名の勝者";
+    }
+    // 2. 解散前内閣から再任として引き継ぐ（同じポスト・兼任も含む）
+    (options.preCabinet || []).forEach(function (e) {
+      if (!e || !e.post || e.post === "内閣総理大臣") return;
+      var row = rowByPost[e.post];
+      var name = e.name || e.member;
+      if (!row || row.member || !name || !poolByName[name]) return;
+      row.member = name;
+      row.source = "reappointed";
+      row.reason = "再任（解散前内閣から引き継ぎ）";
+    });
+    // 3. 空いたポストへ専門タグで自動提案（重複配置なし）
+    var used = {};
+    rows.forEach(function (row) { if (row.member) used[row.member] = true; });
+    var poolList = Object.keys(poolByName).map(function (n) { return poolByName[n]; });
+    rows.forEach(function (row) {
+      if (row.member || row.post === "内閣総理大臣") return;
+      var tag = formationPreferredTag(row.post);
+      var candidates = poolList.filter(function (m) { return !used[m.name]; })
+        .map(function (m) {
+          var tags = m.tags || [];
+          var tagMatch = !!(tag && tags.indexOf(tag) >= 0);
+          var minister = tags.indexOf("閣僚経験") >= 0;
+          // 優先順位: 専門タグ一致＋閣僚経験 > 専門タグ一致 > 閣僚経験。
+          // どれにも当たらない人は提案せず空欄のままにする。
+          var tier = tagMatch && minister ? 3 : tagMatch ? 2 : minister ? 1 : 0;
+          return { member: m, tagMatch: tagMatch, minister: minister, tier: tier };
+        })
+        .filter(function (c) { return c.tier > 0; })
+        .sort(function (a, b) {
+          if (b.tier !== a.tier) return b.tier - a.tier;
+          var wa = typeof a.member.wins === "number" ? a.member.wins : -1;
+          var wb = typeof b.member.wins === "number" ? b.member.wins : -1;
+          if (wb !== wa) return wb - wa;
+          var ha = a.member.house === "参" ? 1 : 0;
+          var hb = b.member.house === "参" ? 1 : 0;
+          if (ha !== hb) return ha - hb;
+          return String(a.member.name).localeCompare(String(b.member.name), "ja");
+        });
+      if (!candidates.length) return;
+      var chosen = candidates[0];
+      row.member = chosen.member.name;
+      row.source = "suggested";
+      row.reason = "自動提案（" +
+        (chosen.tagMatch ? tag + "タグ一致" : "") +
+        (chosen.tagMatch && chosen.minister ? "・" : "") +
+        (chosen.minister ? "閣僚経験者" : "") + "）";
+      used[row.member] = true;
+    });
+    return rows;
+  }
+
+  // 「空欄に戻す」: 首相（勝者）以外を空欄化する。ポスト自体は残す。
+  function clearFormationCabinet(rows, winner) {
+    return (rows || []).map(function (row) {
+      if (row && row.post === "内閣総理大臣" && winner) {
+        return { post: row.post, member: winner,
+                 source: "winner", reason: "首班指名の勝者" };
+      }
+      return { post: row && row.post, member: "", source: "", reason: "" };
+    });
+  }
+
+  // 旧設定の組閣行（source/reason なし）も壊れず読めるよう正規化する。
+  // 由来不明の配置は手動扱いにせず、根拠表示なし（source:""）のまま残す。
+  var FORMATION_SOURCES = ["winner", "reappointed", "suggested", "manual", ""];
+  function normalizeFormationCabinet(rows) {
+    if (!Array.isArray(rows)) return rows;
+    return rows.filter(function (row) { return row && row.post; })
+      .map(function (row) {
+        var source = FORMATION_SOURCES.indexOf(row.source) >= 0 ? row.source : "";
+        return {
+          post: row.post,
+          member: typeof row.member === "string" ? row.member : "",
+          source: row.member ? source : "",
+          reason: row.member && typeof row.reason === "string" ? row.reason : ""
+        };
+      });
+  }
+
   // ---- 特性タグ（略歴からの抽出）----
   // 略歴は「党代表〈元〉財務相・県議」のように「・」と「〈元〉」で区切られた
   // 役職・経歴の列挙。トークンごとに判定し、判定できない人には付けない。
@@ -1224,6 +1379,10 @@
     sortCabinetPosts: sortCabinetPosts,
     FORMATION_DEFAULT_POSTS: FORMATION_DEFAULT_POSTS,
     formationDefaultCabinet: formationDefaultCabinet,
+    formationPreferredTag: formationPreferredTag,
+    suggestFormationCabinet: suggestFormationCabinet,
+    clearFormationCabinet: clearFormationCabinet,
+    normalizeFormationCabinet: normalizeFormationCabinet,
     correction: correction,
     traitTags: traitTags,
     cabinetSummary: cabinetSummary,
