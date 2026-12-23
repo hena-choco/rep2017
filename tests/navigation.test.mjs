@@ -107,11 +107,29 @@ check("支持率・政策: スライダー構造（支持率・固定票・思�
   ["sliders", "fixed-vote-sliders", "ideology-sliders", "transfer-example",
    "reset-support"].every((id) => support.includes(`id="${id}"`)));
 
-// 7. 設定保存: version 9・5軸目を含み、旧4軸は初期値補完
-check("設定保存: version 9で思想座標5軸を保存し、旧4軸は正規化で補う",
-  app.includes("version: 9") &&
+// 7. 設定保存: version 10・5軸目と票の配分を含み、旧形式は移行する
+check("設定保存: version 10で思想座標5軸と票の配分を保存し、旧形式は正規化で移行する",
+  app.includes("version: 10") &&
   app.includes("ideologyCoords: state.ideologyCoords") &&
-  app.includes("engine.normalizeIdeologyCoords(c.ideologyCoords)"));
+  app.includes("engine.normalizeIdeologyCoords(c.ideologyCoords)") &&
+  app.includes("voteDistributions: state.voteDistributions") &&
+  app.includes("engine.normalizeVoteDistributionSettings(c)") &&
+  !app.includes("voteTransfers: state.voteTransfers"));
+
+// 7b. 候補者調整: 票の配分は自動配分＋配分先ごとのスライダー（譲る相手選択は廃止）
+const candidates = section("candidates");
+check("候補者調整: 説明が自動配分方式で、譲る相手選択の文言が残っていない",
+  candidates.includes("票の配分") &&
+  candidates.includes("残り候補全員へ思想座標の近さで自動配分") &&
+  !candidates.includes("票を譲る相手") &&
+  !app.includes("data-transfer-to"));
+check("候補者調整: 配分内訳・棄権分・配分先ごとのスライダー・自動配分に戻すボタンがある",
+  app.includes("function distributionRowHtml") &&
+  app.includes("data-distribution-from") &&
+  app.includes("data-distribution-summary") &&
+  app.includes("棄権・白票") &&
+  app.includes("自動配分に戻す") &&
+  app.includes("合計100%まで"));
 
 // 8. スタイル: 切替タブ・2段構成（強調はヘッダー紺）
 check("スタイル: 速報／結果切替と2段構成の区切りがある",

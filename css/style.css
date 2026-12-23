@@ -150,7 +150,7 @@ select.cabinet-select { min-width: 220px; padding: 4px; }
 .cabinet-summary h3 { margin: 0 0 6px; font-size: 15px; }
 .cabinet-summary p { margin: 4px 0; }
 
-/* 票の譲渡（候補者調整）・固定票・思想座標（支持率・政策）。強調色はヘッダー紺に統一 */
+/* 票の配分（候補者調整）・固定票・思想座標（支持率・政策）。強調色はヘッダー紺に統一 */
 .transfer-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
   background: #eaf2f8; border-left: 3px solid #1a5276; border-radius: 0 4px 4px 0;
   padding: 6px 10px; margin: 2px 0 6px 46px; font-size: 13px; }
@@ -159,6 +159,17 @@ select.cabinet-select { min-width: 220px; padding: 4px; }
 .transfer-row select { padding: 3px; max-width: 260px; }
 .transfer-row input[type=range] { width: 160px; }
 .transfer-row .val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.distribution-box { background: #eaf2f8; border-left: 3px solid #1a5276;
+  border-radius: 0 4px 4px 0; padding: 6px 10px; margin: 2px 0 6px 46px;
+  font-size: 13px; }
+.distribution-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.distribution-label { font-weight: bold; color: #1a5276; white-space: nowrap; }
+.distribution-head .val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.distribution-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  padding: 2px 0 2px 12px; }
+.distribution-name { min-width: 190px; }
+.distribution-row input[type=range] { width: 160px; }
+.distribution-row .val { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .slider-row .val { line-height: 1.35; }
 .ideology-party { background: #fff; border-radius: 6px; padding: 10px 14px;
   margin-bottom: 8px; }
@@ -172,7 +183,8 @@ select.cabinet-select { min-width: 220px; padding: 4px; }
 @media (max-width: 860px) {
   .ideology-row { grid-template-columns: 110px 1fr 44px; }
   .ideology-pole { display: none; }
-  .transfer-row { margin-left: 0; }
+  .transfer-row, .distribution-box { margin-left: 0; }
+  .distribution-name { min-width: 0; }
 }
 
 /* 開票画面内の速報／結果切替・首班指名画面の2段構成（強調色はヘッダー紺に統一） */
