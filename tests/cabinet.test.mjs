@@ -20,7 +20,7 @@ function check(label, cond, detail = "") {
 
 // 政党カラー・表示名
 const expectedColors = {
-  ldp: "#D32F2F", cdp: "#193F8F", kibou: "#395B3A", komei: "#F06292",
+  ldp: "#D32F2F", cdp: "#193F8F", kibou: "#2E7B4D", komei: "#F06292",
   jcp: "#7957DA", ishin: "#8BC34A", sdp: "#4FC3F7", daichi: "#2E7D32",
   shoha: "#757575", ind: "#BDBDBD",
 };

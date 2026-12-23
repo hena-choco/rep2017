@@ -1239,15 +1239,6 @@
   }
 
   // ---- 兼任表示ヘルパー ----
-  // rows: [{post, name}] または [{post, member}]。氏名 -> 担当ポスト一覧
-  function postCountsByName(rows, nameKey) {
-    var counts = {};
-    (rows || []).forEach(function (row) {
-      var name = row && row[nameKey];
-      if (name) counts[name] = (counts[name] || 0) + 1;
-    });
-    return counts;
-  }
   // 現在編集中の行（excludeIndex）を除いた、氏名 -> 他ポスト一覧。
   // ピッカーで「既に他ポストを兼任中」と分かるようにするために使う。
   function otherPostsByName(rows, nameKey, excludeIndex) {
@@ -1259,10 +1250,6 @@
       (map[name] = map[name] || []).push(row.post);
     });
     return map;
-  }
-  function concurrentBadge(count) {
-    return count > 1
-      ? ' <span class="concurrent-badge">兼任 ' + count + "ポスト</span>" : "";
   }
 
   // ---- 議員ピッカー（ポップアップ式選択）----
@@ -1408,7 +1395,6 @@
     }
     document.getElementById("cabinet-effect").innerHTML = effectHtml;
 
-    var lineupCounts = postCountsByName(lineup, "name");
     var html = '<div class="toolbar"><button id="reset-lineup">史実の第3次安倍第3次改造内閣に戻す</button>' +
       '<span class="meta">ポストは1行ごとに分かれており、同一人物を複数ポストに任命して兼任させることができます（補正計算では兼任者は1人として数えます）。' +
       "「選択」ボタンで議員ピッカー（衆/参・政党・会派・選挙区・能力値で絞り込み）から大臣を選ぶと布陣が変わり、選挙結果に反映されます。" +
@@ -1416,8 +1402,7 @@
       "<table><tr><th>ポスト</th><th>大臣</th><th>政党</th><th class='num'>能力値</th><th></th></tr>";
     lineup.forEach(function (row, i) {
       html += "<tr><td>" + esc(row.post) + "</td><td>" +
-        (row.name ? "<strong>" + esc(row.name) + "</strong>" +
-          concurrentBadge(lineupCounts[row.name]) + " " : "（空席） ") +
+        (row.name ? "<strong>" + esc(row.name) + "</strong> " : "（空席） ") +
         '<button data-pick-lineup="' + i + '">選択</button></td><td>' +
         (row.name ? partyTag(row.group) : "—") +
         "</td><td class='num'>" +
@@ -1690,7 +1675,6 @@
       if (i === 0 && pm.winner && poolNames[pm.winner]) row.member = pm.winner;
     });
 
-    var formationCounts = postCountsByName(state.formationCabinet, "member");
     var html = "<h3>組閣</h3><p>勝者「" + esc(pm.winner || "—") + "」を指名した政党（" +
       (pm.nominatingParties.map(function (gid) { return groupById[gid].name; }).join("・") || "—") +
       "）の当選衆議院議員と参議院議員 " + pool.length + "人から閣僚を選べます。" +
@@ -1699,8 +1683,7 @@
       "<table><tr><th>ポスト</th><th>大臣</th><th></th></tr>";
     state.formationCabinet.forEach(function (row, i) {
       html += "<tr><td>" + esc(row.post) + "</td><td>" +
-        (row.member ? "<strong>" + esc(row.member) + "</strong>" +
-          concurrentBadge(formationCounts[row.member]) + " " : "（空席） ") +
+        (row.member ? "<strong>" + esc(row.member) + "</strong> " : "（空席） ") +
         '<button data-pick-formation="' + i + '">選択</button></td>' +
         '<td><button data-remove-formation-post="' + i + '">ポスト削除</button></td></tr>';
     });
