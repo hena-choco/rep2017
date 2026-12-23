@@ -203,13 +203,34 @@ const abilities = [
   ...data.senateMembers.map((m) =>
     engine.memberAbility(m, data.senateProfiles[m.id], "senate")),
 ];
-// 参院プロフィールの充足率
+// 参院プロフィールの充足率（略歴・読みは242人全員、学歴は241人。
+// アントニオ猪木は朝日2013一覧に学歴の記載がない）
 const senateProfiles = Object.values(data.senateProfiles || {});
-check("参院プロフィール242人分",
-  senateProfiles.length === 242,
+check("参院プロフィール242人分（略歴・読み242人、学歴241人）",
+  senateProfiles.length === 242 &&
+  senateProfiles.filter((p) => p.career).length === 242 &&
+  senateProfiles.filter((p) => p.reading).length === 242 &&
+  senateProfiles.filter((p) => p.education).length === 241 &&
+  senateProfiles.filter((p) => !p.education)
+    .every((p) => p.name === "アントニオ猪木"),
   `(n=${senateProfiles.length}, 略歴=${senateProfiles.filter((p) => p.career).length}, ` +
   `読み=${senateProfiles.filter((p) => p.reading).length}, ` +
   `学歴=${senateProfiles.filter((p) => p.education).length})`);
+// 補完した3人（繰上当選・表記ゆれ・漢字訂正）
+const byName = Object.fromEntries(senateProfiles.map((p) => [p.name, p]));
+check("補完3人のプロフィール（竹内真二・森まさこ・礒崎陽輔）",
+  byName["竹内真二"]?.senateWins === 1 &&
+  byName["竹内真二"]?.statusAtElection === "新" &&
+  byName["竹内真二"]?.education === "早大" &&
+  byName["森まさこ"]?.senateWins === 2 &&
+  byName["森まさこ"]?.statusAtElection === "前" &&
+  byName["森まさこ"]?.recommendation === "公明" &&
+  byName["礒崎陽輔"]?.senateWins === 2 &&
+  byName["礒崎陽輔"]?.statusAtElection === "前" &&
+  byName["礒崎陽輔"]?.recommendation === "公明" &&
+  !byName["磯崎陽輔"] &&
+  data.senateMembers.some((m) => m.name === "礒崎陽輔") &&
+  !data.senateMembers.some((m) => m.name === "磯崎陽輔"));
 const mean = abilities.reduce((a, b) => a + b, 0) / abilities.length;
 const sd = Math.sqrt(abilities.reduce((a, b) => a + (b - mean) ** 2, 0) / abilities.length);
 check("能力値分布: 714人・平均約100・標準偏差約15",

@@ -587,7 +587,7 @@ SENATE_2013 = [
     ("三木亨", "自由民主党", "徳島県"), ("三宅伸吾", "自由民主党", "香川県"),
     ("井原巧", "自由民主党", "愛媛県"), ("高野光二郎", "自由民主党", "高知県"),
     ("山下雄平", "自由民主党", "佐賀県"), ("古賀友一郎", "自由民主党", "長崎県"),
-    ("馬場成志", "自由民主党", "熊本県"), ("磯崎陽輔", "自由民主党", "大分県"),
+    ("馬場成志", "自由民主党", "熊本県"), ("礒崎陽輔", "自由民主党", "大分県"),
     ("長峯誠", "自由民主党", "宮崎県"), ("尾辻秀久", "自由民主党", "鹿児島県"),
     ("糸数慶子", "沖縄社会大衆党", "沖縄県"),
     ("柘植芳文", "自由民主党", "比例"), ("山田俊男", "自由民主党", "比例"),
@@ -652,6 +652,36 @@ def build_senate_members():
     return members
 
 
+# 名寄せエイリアス: 表示名 -> 朝日一覧・抽出原料での別表記
+# 森まさこは朝日2013一覧では「森雅子」表記。礒崎陽輔は正しい漢字が「礒崎」で、
+# 抽出原料（senate2013.json）には「磯崎陽輔」表記で入っている。
+SENATE_NAME_ALIASES = {
+    "森まさこ": ("森雅子",),
+    "礒崎陽輔": ("磯崎陽輔",),
+}
+# 当選者抽出に含まれない議員の補完（朝日候補者詳細ページから）。
+# 竹内真二は2016年比例で次点落選し、長沢広明の辞職に伴い2017-10-13に
+# 繰上当選したため、2016年当選者121人の抽出に含まれない。
+SENATE_PROFILE_SUPPLEMENT = {
+    (2016, "竹内真二"): {
+        "reading": "たけうちしんじ", "age": 52, "status": "新",
+        "recommendation": "", "career": "公明新聞編集局次長兼政治部長",
+        "education": "早大",
+    },
+}
+# 補完・表記訂正した3人の注記と出典URL
+SENATE_PROFILE_NOTES = {
+    "竹内真二": ("2016年比例次点、2017-10-13繰上当選で初当選（当選回数1回）",
+                 "https://www.asahi.com/senkyo/senkyo2016/carta/C000021VL.htm"),
+    "森まさこ": ("当選回数は新顔1回・現職/元職2回の推計"
+                 "（朝日2013一覧では「森雅子」表記）",
+                 "http://www.asahi.com/senkyo/senkyo2013/carta/B00000CTA.htm"),
+    "礒崎陽輔": ("当選回数は新顔1回・現職/元職2回の推計"
+                 "（氏名の漢字は「礒崎」が正）",
+                 "http://www.asahi.com/senkyo/senkyo2013/carta/B000011M7.htm"),
+}
+
+
 def build_senate_profiles(members):
     """朝日2016/2013参院選抽出（あれば）からプロフィールを生成する。
     抽出がない場合は氏名・選挙年のみの最小プロフィールとし、欠落を明記する。"""
@@ -661,10 +691,17 @@ def build_senate_profiles(members):
         if path.exists():
             for name, p in json.loads(path.read_text()).items():
                 extracted[(year, norm(name))] = p
+    for key, p in SENATE_PROFILE_SUPPLEMENT.items():
+        extracted.setdefault(key, p)
     profiles = {}
     for m in members:
         year = 2016 if m["termEndYear"] == 2022 else 2013
         p = extracted.get((year, norm(m["name"])), {})
+        if not p.get("career"):
+            for alias in SENATE_NAME_ALIASES.get(m["name"], ()):
+                p = extracted.get((year, norm(alias)), p)
+                if p.get("career"):
+                    break
         status = p.get("status")
         # 当選回数: 朝日一覧に回数がないため、新顔=1回、現職・元職は推計2回とする
         wins = 1 if status == "新" else 2 if status in ("前", "元") else None
@@ -681,8 +718,11 @@ def build_senate_profiles(members):
             "birthplace": None, "localExperience": local_tags(career),
             "policy": None,
             "source": f"朝日新聞{year}参院選 候補者一覧" if p else "未取得（欠落）",
-            "sourceUrl": None,
-            "note": ("当選回数は新顔1回・現職/元職2回の推計" if wins else "プロフィール未取得"),
+            "sourceUrl": SENATE_PROFILE_NOTES.get(m["name"], (None, None))[1],
+            "note": (SENATE_PROFILE_NOTES[m["name"]][0]
+                     if m["name"] in SENATE_PROFILE_NOTES
+                     else "当選回数は新顔1回・現職/元職2回の推計" if wins
+                     else "プロフィール未取得"),
         }
     return profiles
 

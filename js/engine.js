@@ -206,7 +206,7 @@
   }
 
   // ---- 能力値（平均100・標準偏差15のIQ類似尺度）----
-  var ABILITY_CALIBRATION = { meanRaw: 23.175490, sdRaw: 7.371782 };
+  var ABILITY_CALIBRATION = { meanRaw: 23.202381, sdRaw: 7.356310 };
 
   function careerTier(career) {
     var c = career || "";
