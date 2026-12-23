@@ -29,8 +29,8 @@
   // 政党カラーは指定色に統一（背景が政党カラーの要素の文字色は全政党 #fff）
   var DISPLAY_GROUPS = [
     { id: "ldp", name: "自民党", color: "#D32F2F", text: "#fff" },
-    { id: "cdp", name: "立憲民主党", color: "#1976D2", text: "#fff" },
-    { id: "kibou", name: "希望の党", color: "#49A25A", text: "#fff" },
+    { id: "cdp", name: "立憲民主党", color: "#193F8F", text: "#fff" },
+    { id: "kibou", name: "希望の党", color: "#395B3A", text: "#fff" },
     { id: "komei", name: "公明党", color: "#F06292", text: "#fff" },
     { id: "jcp", name: "共産党", color: "#7957DA", text: "#fff" },
     { id: "ishin", name: "日本維新の会", color: "#8BC34A", text: "#fff" },
