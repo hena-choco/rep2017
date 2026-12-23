@@ -18,7 +18,6 @@ import csv
 import json
 import pathlib
 import re
-import statistics
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WORK = ROOT.parent / "2017-election-game" / "work" / "asahi2017"
@@ -430,56 +429,6 @@ def main():
     for fname, data in outputs.items():
         (OUT / fname).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
         print(fname, len(data))
-
-    # 能力値校正用の経験スコア分布（engine.jsのrawAbilityScoreと同じ定義）
-    raws = []
-    for m in house:
-        prof = profiles.get(m["candidateId2017"]) if m["candidateId2017"] else None
-        raws.append(raw_score_house(prof))
-    for m in senate:
-        prof = senate_profiles.get(m["id"], {})
-        raws.append(raw_score_senate(prof))
-    print(f"ability calibration: n={len(raws)} meanRaw={statistics.mean(raws):.6f} "
-          f"sdRaw={statistics.pstdev(raws):.6f}")
-
-
-def career_tier(career):
-    c = career or ""
-    if re.search(r"(首相|総理)", c):
-        return 14
-    if re.search(r"(大臣|長官)", c):
-        return 10
-    if re.search(r"(委員長|党代表|代表・|幹事長|政調会長)", c):
-        return 7
-    if re.search(r"(副大臣|政務官|知事|市長|教授)", c):
-        return 5
-    if "秘書" in c:
-        return 1
-    return 0
-
-
-def raw_score_house(prof):
-    if not prof:
-        return 10 + 5 * 1.6  # 不出馬現職は当選5回で代替（engineと同じ）
-    score = 10 if prof["status"] == "前" else 6 if prof["status"] == "元" else 0
-    score += min(prof.get("houseWins") or 0, 12) * 1.6
-    score += min(len(prof.get("localExperience") or []), 3) * 1.5
-    if prof.get("recommendation"):
-        score += 1
-    score += career_tier(prof.get("career"))
-    return score
-
-
-def raw_score_senate(prof):
-    wins = prof.get("senateWins")
-    if not isinstance(wins, (int, float)):
-        wins = 1
-    score = 10 + min(wins, 12) * 1.6
-    score += min(len(prof.get("localExperience") or []), 3) * 1.5
-    if prof.get("recommendation"):
-        score += 1
-    score += career_tier(prof.get("career"))
-    return score
 
 
 # 参院議員リスト: 2016年当選121人（任期2022年まで）+ 2013年当選121人（任期2019年まで）。

@@ -33,13 +33,12 @@
        同一人物を複数ポストに任命して兼任させることもできます。
        閣僚は解散前の衆議院議員472人・参議院議員242人から
        自由に選べます。連立の組み合わせも布陣で表現できます（デフォルトは自民＋公明）。</p>
-    <p>閣僚の経験・能力は選挙結果に影響します。能力値はIQに類似した
-       平均100・標準偏差15の尺度で、当選回数・地方経験・閣僚級経験・推薦支持等から
-       算出した経験スコアを解散前衆参議員714人の分布で標準化したものです。
-       布陣の平均能力が史実内閣を上回れば
-       その政党の得票にプラス、下回ればマイナスの補正が掛かります。
-       閣僚本人の選挙区にも補正が掛かります。史実どおりの布陣では補正は
-       ちょうど1.0で、結果は史実どおり（自民281・立憲民主54・希望50・公明29…、届出政党ベース）になります。</p>
+    <p>内閣布陣は選挙結果に影響しません。閣僚を単一の数値で評価することもせず、
+       閣僚候補の人物像は略歴から抽出した特性タグ（閣僚経験・党役員経験・
+       地方首長経験・官僚経験・民間経験・専門分野など）で示します。
+       内閣の構成（平均年齢・初入閣人数・閣僚経験者人数・参院議員人数など）は
+       事実の集計として表示します。布陣への評価は支持率スライダーで表現してください。
+       何もしなければ結果は史実どおり（自民281・立憲民主54・希望50・公明29…、届出政党ベース）になります。</p>
     <div id="cabinet-effect"></div>
     <div id="pre-cabinet"></div>
     <h3>設定の保存・共有</h3>
@@ -110,7 +109,8 @@
     <h2>政党支持率</h2>
     <p>初期値は当時の政党支持率（NHK政治意識月例調査、2017年10月7〜9日。支持なし39.1%）です。
        基準点は史実の比例得票率に校正済みで、スライダーは基準支持率からの変化率として得票率に掛かります。
-       NHK調査に数値がない政党は、史実比例得票率を基準値として表示しています。</p>
+       NHK調査に数値がない政党は、史実比例得票率を基準値として表示しています。
+       内閣布陣への評価も、ここで支持率の変化として表現してください。</p>
     <div id="sliders"></div>
     <button id="reset-support">支持率を初期値に戻す</button>
   </section>
@@ -120,7 +120,7 @@
     <h2>議員データ（参照）</h2>
     <p>解散直前の衆議院議員と、2017年9月時点の参議院議員です。
        内閣編成・組閣の閣僚候補プールとしても使われます。
-       能力値は平均100・標準偏差15の尺度です。</p>
+       特性タグは略歴から判定できる範囲で付けています。</p>
     <div class="toolbar">
       <select id="member-house">
         <option value="house">衆議院（解散前・472人）</option>
@@ -129,10 +129,14 @@
       <input id="member-search" type="search" placeholder="氏名・選挙区で検索">
       <select id="member-group-filter"><option value="">全会派</option></select>
       <select id="member-party-filter"><option value="">全政党</option></select>
+      <select id="member-trait-filter"><option value="">全特性</option></select>
       <select id="member-sort">
-        <option value="ability-desc">能力値の高い順</option>
-        <option value="ability-asc">能力値の低い順</option>
         <option value="name">氏名順</option>
+        <option value="party">政党順</option>
+        <option value="wins-desc">当選回数の多い順</option>
+        <option value="wins-asc">当選回数の少ない順</option>
+        <option value="age-asc">年齢の若い順</option>
+        <option value="age-desc">年齢の高い順</option>
       </select>
       <span id="member-note"></span>
     </div>
@@ -235,13 +239,14 @@
       <select id="picker-party"><option value="">全政党</option></select>
       <select id="picker-caucus"><option value="">全会派</option></select>
       <input id="picker-constituency" type="search" placeholder="選挙区で検索">
-      <label>能力値 <input id="picker-ability-min" type="number" placeholder="下限" style="width:5em">
-        〜 <input id="picker-ability-max" type="number" placeholder="上限" style="width:5em"></label>
+      <select id="picker-trait"><option value="">全特性</option></select>
       <select id="picker-sort">
-        <option value="ability-desc">能力値の高い順</option>
-        <option value="ability-asc">能力値の低い順</option>
         <option value="name">氏名順</option>
         <option value="party">政党順</option>
+        <option value="wins-desc">当選回数の多い順</option>
+        <option value="wins-asc">当選回数の少ない順</option>
+        <option value="age-asc">年齢の若い順</option>
+        <option value="age-desc">年齢の高い順</option>
       </select>
       <span id="picker-note"></span>
     </div>
