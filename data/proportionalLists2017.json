@@ -1,0 +1,8270 @@
+{
+ "hokkaido": {
+  "komei": [
+   {
+    "name": "佐藤英道",
+    "rank": 1,
+    "candidateId": "pr-hokkaido-komei-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "武田久之",
+    "rank": 2,
+    "candidateId": "pr-hokkaido-komei-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "kibou": [
+   {
+    "name": "松木謙公",
+    "rank": 1,
+    "candidateId": "hokkaido-2-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "70.999",
+    "districtName": "北海道第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "高橋美穂",
+    "rank": 1,
+    "candidateId": "hokkaido-4-3",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "30.696",
+    "districtName": "北海道第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "山岡達丸",
+    "rank": 1,
+    "candidateId": "hokkaido-9-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "81.216",
+    "districtName": "北海道第9区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "水上美華",
+    "rank": 1,
+    "candidateId": "hokkaido-12-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "60.158",
+    "districtName": "北海道第12区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "青木和子",
+    "rank": 5,
+    "candidateId": "pr-hokkaido-kibou-5",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "三好新治",
+    "rank": 6,
+    "candidateId": "pr-hokkaido-kibou-6",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "hrp": [
+   {
+    "name": "野市裕司",
+    "rank": 1,
+    "candidateId": "pr-hokkaido-hrp-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "中島秀雄",
+    "rank": 2,
+    "candidateId": "pr-hokkaido-hrp-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "daichi": [
+   {
+    "name": "鈴木宗男",
+    "rank": 1,
+    "candidateId": "pr-hokkaido-daichi-1",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "阿部千里",
+    "rank": 2,
+    "candidateId": "pr-hokkaido-daichi-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "jcp": [
+   {
+    "name": "畠山和也",
+    "rank": 1,
+    "candidateId": "pr-hokkaido-jcp-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "川部竜二",
+    "rank": 2,
+    "candidateId": "pr-hokkaido-jcp-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "金倉昌俊",
+    "rank": 3,
+    "candidateId": "hokkaido-2-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "50.204",
+    "districtName": "北海道第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "本間勝美",
+    "rank": 4,
+    "candidateId": "pr-hokkaido-jcp-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "佐々木明美",
+    "rank": 5,
+    "candidateId": "pr-hokkaido-jcp-5",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ishin": [
+   {
+    "name": "小和田康文",
+    "rank": 1,
+    "candidateId": "hokkaido-2-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "20.646",
+    "districtName": "北海道第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "佐藤暁",
+    "rank": 2,
+    "candidateId": "pr-hokkaido-ishin-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "sdp": [
+   {
+    "name": "豊巻絹子",
+    "rank": 1,
+    "candidateId": "pr-hokkaido-sdp-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "cdp": [
+   {
+    "name": "道下大樹",
+    "rank": 1,
+    "candidateId": "hokkaido-1-1",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": null,
+    "districtName": "北海道第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "荒井聰",
+    "rank": 1,
+    "candidateId": "hokkaido-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "北海道第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "本多平直",
+    "rank": 1,
+    "candidateId": "hokkaido-4-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "87.088",
+    "districtName": "北海道第4区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "池田真紀",
+    "rank": 1,
+    "candidateId": "hokkaido-5-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "95.277",
+    "districtName": "北海道第5区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "神谷裕",
+    "rank": 1,
+    "candidateId": "hokkaido-10-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "99.47",
+    "districtName": "北海道第10区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "石川香織",
+    "rank": 1,
+    "candidateId": "hokkaido-11-1",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": null,
+    "districtName": "北海道第11区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "山崎摩耶",
+    "rank": 7,
+    "candidateId": "pr-hokkaido-cdp-7",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ldp": [
+   {
+    "name": "渡辺孝一",
+    "rank": 1,
+    "candidateId": "pr-hokkaido-ldp-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "鈴木貴子",
+    "rank": 2,
+    "candidateId": "pr-hokkaido-ldp-2",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "船橋利実",
+    "rank": 3,
+    "candidateId": "hokkaido-1-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "86.972",
+    "districtName": "北海道第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "吉川貴盛",
+    "rank": 3,
+    "candidateId": "hokkaido-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "北海道第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "高木宏寿",
+    "rank": 3,
+    "candidateId": "hokkaido-3-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "83.964",
+    "districtName": "北海道第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "中村裕之",
+    "rank": 3,
+    "candidateId": "hokkaido-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "北海道第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "和田義明",
+    "rank": 3,
+    "candidateId": "hokkaido-5-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "北海道第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "今津寛",
+    "rank": 3,
+    "candidateId": "hokkaido-6-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "83.522",
+    "districtName": "北海道第6区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "伊東良孝",
+    "rank": 3,
+    "candidateId": "hokkaido-7-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "北海道第7区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "前田一男",
+    "rank": 3,
+    "candidateId": "hokkaido-8-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "80.497",
+    "districtName": "北海道第8区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "堀井学",
+    "rank": 3,
+    "candidateId": "hokkaido-9-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "北海道第9区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "中川郁子",
+    "rank": 3,
+    "candidateId": "hokkaido-11-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "83.588",
+    "districtName": "北海道第11区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "武部新",
+    "rank": 3,
+    "candidateId": "hokkaido-12-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "北海道第12区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "清水誠一",
+    "rank": 14,
+    "candidateId": "pr-hokkaido-ldp-14",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "金沢知歌子",
+    "rank": 15,
+    "candidateId": "pr-hokkaido-ldp-15",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ]
+ },
+ "tohoku": {
+  "komei": [
+   {
+    "name": "井上義久",
+    "rank": 1,
+    "candidateId": "pr-tohoku-komei-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "真山祐一",
+    "rank": 2,
+    "candidateId": "pr-tohoku-komei-2",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "渡辺大",
+    "rank": 3,
+    "candidateId": "pr-tohoku-komei-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "kibou": [
+   {
+    "name": "寺田学",
+    "rank": 1,
+    "candidateId": "pr-tohoku-kibou-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "升田世喜男",
+    "rank": 2,
+    "candidateId": "aomori-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "62.197",
+    "districtName": "青森第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "工藤武司",
+    "rank": 2,
+    "candidateId": "aomori-2-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "41.941",
+    "districtName": "青森第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "山内崇",
+    "rank": 2,
+    "candidateId": "aomori-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "39.689",
+    "districtName": "青森第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "階猛",
+    "rank": 2,
+    "candidateId": "iwate-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "岩手第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "畑浩治",
+    "rank": 2,
+    "candidateId": "iwate-2-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "76.1",
+    "districtName": "岩手第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "伊藤優太",
+    "rank": 2,
+    "candidateId": "miyagi-1-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "24.017",
+    "districtName": "宮城第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "一條芳弘",
+    "rank": 2,
+    "candidateId": "miyagi-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "43.781",
+    "districtName": "宮城第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "坂東毅彦",
+    "rank": 2,
+    "candidateId": "miyagi-4-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "46.964",
+    "districtName": "宮城第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "松浦大悟",
+    "rank": 2,
+    "candidateId": "akita-1-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "67.786",
+    "districtName": "秋田第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "緑川貴士",
+    "rank": 2,
+    "candidateId": "akita-2-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "97.765",
+    "districtName": "秋田第2区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "村岡敏英",
+    "rank": 2,
+    "candidateId": "akita-3-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "87.26",
+    "districtName": "秋田第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "荒井寛",
+    "rank": 2,
+    "candidateId": "yamagata-1-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "59.876",
+    "districtName": "山形第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "近藤洋介",
+    "rank": 2,
+    "candidateId": "yamagata-2-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "83.706",
+    "districtName": "山形第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "阿部寿一",
+    "rank": 2,
+    "candidateId": "yamagata-3-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "78.585",
+    "districtName": "山形第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "岡部光規",
+    "rank": 2,
+    "candidateId": "fukushima-2-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "61.281",
+    "districtName": "福島第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "小熊慎司",
+    "rank": 2,
+    "candidateId": "fukushima-4-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "98.229",
+    "districtName": "福島第4区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "吉田泉",
+    "rank": 2,
+    "candidateId": "fukushima-5-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "59.538",
+    "districtName": "福島第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "宇佐美登",
+    "rank": 19,
+    "candidateId": "pr-tohoku-kibou-19",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "高松和夫",
+    "rank": 20,
+    "candidateId": "pr-tohoku-kibou-20",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   }
+  ],
+  "hrp": [
+   {
+    "name": "矢内筆勝",
+    "rank": 1,
+    "candidateId": "pr-tohoku-hrp-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "石川幹子",
+    "rank": 2,
+    "candidateId": "pr-tohoku-hrp-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "佐藤純郎",
+    "rank": 3,
+    "candidateId": "pr-tohoku-hrp-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "kokoro": [
+   {
+    "name": "高橋克也",
+    "rank": 1,
+    "candidateId": "pr-tohoku-kokoro-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "jcp": [
+   {
+    "name": "高橋千鶴子",
+    "rank": 1,
+    "candidateId": "pr-tohoku-jcp-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "舩山由美",
+    "rank": 2,
+    "candidateId": "pr-tohoku-jcp-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "吉田恭子",
+    "rank": 3,
+    "candidateId": "iwate-1-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "24.617",
+    "districtName": "岩手第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "松井秀明",
+    "rank": 4,
+    "candidateId": "pr-tohoku-jcp-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ishin": [
+   {
+    "name": "畠山昌樹",
+    "rank": 1,
+    "candidateId": "miyagi-1-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "9.988",
+    "districtName": "宮城第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "西村恵美",
+    "rank": 1,
+    "candidateId": "fukushima-2-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "9.995",
+    "districtName": "福島第2区",
+    "historicalResult": "lost"
+   }
+  ],
+  "sdp": [
+   {
+    "name": "渡辺敏雄",
+    "rank": 1,
+    "candidateId": "fukushima-4-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "11.808",
+    "districtName": "福島第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "遠藤陽子",
+    "rank": 1,
+    "candidateId": "fukushima-5-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "8.311",
+    "districtName": "福島第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "三上武志",
+    "rank": 3,
+    "candidateId": "pr-tohoku-sdp-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "cdp": [
+   {
+    "name": "岡本章子",
+    "rank": 1,
+    "candidateId": "miyagi-1-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "78.607",
+    "districtName": "宮城第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "山崎誠",
+    "rank": 2,
+    "candidateId": "pr-tohoku-cdp-2",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "阿久津幸彦",
+    "rank": 3,
+    "candidateId": "pr-tohoku-cdp-3",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "梶護",
+    "rank": 4,
+    "candidateId": "pr-tohoku-cdp-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ldp": [
+   {
+    "name": "江渡聡徳",
+    "rank": 1,
+    "candidateId": "pr-tohoku-ldp-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "津島淳",
+    "rank": 2,
+    "candidateId": "aomori-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "青森第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "大島理森",
+    "rank": 2,
+    "candidateId": "aomori-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "青森第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "木村次郎",
+    "rank": 2,
+    "candidateId": "aomori-3-1",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": null,
+    "districtName": "青森第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "高橋比奈子",
+    "rank": 2,
+    "candidateId": "iwate-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "65.552",
+    "districtName": "岩手第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "鈴木俊一",
+    "rank": 2,
+    "candidateId": "iwate-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "岩手第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "藤原崇",
+    "rank": 2,
+    "candidateId": "iwate-3-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "74.154",
+    "districtName": "岩手第3区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "土井亨",
+    "rank": 2,
+    "candidateId": "miyagi-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "宮城第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "秋葉賢也",
+    "rank": 2,
+    "candidateId": "miyagi-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "宮城第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "西村明宏",
+    "rank": 2,
+    "candidateId": "miyagi-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "宮城第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "伊藤信太郎",
+    "rank": 2,
+    "candidateId": "miyagi-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "宮城第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "勝沼栄明",
+    "rank": 2,
+    "candidateId": "miyagi-5-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "56.468",
+    "districtName": "宮城第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "小野寺五典",
+    "rank": 2,
+    "candidateId": "miyagi-6-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "宮城第6区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "冨樫博之",
+    "rank": 2,
+    "candidateId": "akita-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "秋田第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "金田勝年",
+    "rank": 2,
+    "candidateId": "akita-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "秋田第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "御法川信英",
+    "rank": 2,
+    "candidateId": "akita-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "秋田第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "遠藤利明",
+    "rank": 2,
+    "candidateId": "yamagata-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "山形第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "鈴木憲和",
+    "rank": 2,
+    "candidateId": "yamagata-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "山形第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "加藤鮎子",
+    "rank": 2,
+    "candidateId": "yamagata-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "山形第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "亀岡偉民",
+    "rank": 2,
+    "candidateId": "fukushima-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "89.618",
+    "districtName": "福島第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "根本匠",
+    "rank": 2,
+    "candidateId": "fukushima-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "福島第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "上杉謙太郎",
+    "rank": 2,
+    "candidateId": "fukushima-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "64.571",
+    "districtName": "福島第3区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "菅家一郎",
+    "rank": 2,
+    "candidateId": "fukushima-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "福島第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "吉野正芳",
+    "rank": 2,
+    "candidateId": "fukushima-5-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "福島第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "橋本英教",
+    "rank": 25,
+    "candidateId": "pr-tohoku-ldp-25",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "村上文人",
+    "rank": 26,
+    "candidateId": "pr-tohoku-ldp-26",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "常盤茂樹",
+    "rank": 27,
+    "candidateId": "pr-tohoku-ldp-27",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ]
+ },
+ "north-kanto": {
+  "komei": [
+   {
+    "name": "石井啓一",
+    "rank": 1,
+    "candidateId": "pr-north-kanto-komei-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "岡本三成",
+    "rank": 2,
+    "candidateId": "pr-north-kanto-komei-2",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "輿水恵一",
+    "rank": 3,
+    "candidateId": "pr-north-kanto-komei-3",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "村上知己",
+    "rank": 4,
+    "candidateId": "pr-north-kanto-komei-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "kibou": [
+   {
+    "name": "福島伸享",
+    "rank": 1,
+    "candidateId": "ibaraki-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "82.116",
+    "districtName": "茨城第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "石津政雄",
+    "rank": 1,
+    "candidateId": "ibaraki-2-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "54.805",
+    "districtName": "茨城第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "樋口舞",
+    "rank": 1,
+    "candidateId": "ibaraki-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "45.158",
+    "districtName": "茨城第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "大熊利昭",
+    "rank": 1,
+    "candidateId": "ibaraki-4-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "30.16",
+    "districtName": "茨城第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "浅野哲",
+    "rank": 1,
+    "candidateId": "ibaraki-5-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "91.29",
+    "districtName": "茨城第5区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "青山大人",
+    "rank": 1,
+    "candidateId": "ibaraki-6-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "94.326",
+    "districtName": "茨城第6区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "柏倉祐司",
+    "rank": 1,
+    "candidateId": "tochigi-1-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "46.841",
+    "districtName": "栃木第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "渡辺美由紀",
+    "rank": 1,
+    "candidateId": "tochigi-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "57.576",
+    "districtName": "栃木第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "藤岡隆雄",
+    "rank": 1,
+    "candidateId": "tochigi-4-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "68.63",
+    "districtName": "栃木第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "大豆生田実",
+    "rank": 1,
+    "candidateId": "tochigi-5-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "46.349",
+    "districtName": "栃木第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "宮崎岳志",
+    "rank": 1,
+    "candidateId": "gunma-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "77.254",
+    "districtName": "群馬第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "石関貴史",
+    "rank": 1,
+    "candidateId": "gunma-2-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "54.411",
+    "districtName": "群馬第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "不破弘樹",
+    "rank": 1,
+    "candidateId": "gunma-4-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "38.779",
+    "districtName": "群馬第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "猪口幸子",
+    "rank": 1,
+    "candidateId": "gunma-5-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "27.525",
+    "districtName": "群馬第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "武正公一",
+    "rank": 1,
+    "candidateId": "saitama-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "70.962",
+    "districtName": "埼玉第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "菅克己",
+    "rank": 1,
+    "candidateId": "saitama-2-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "58.855",
+    "districtName": "埼玉第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "三輪麻美",
+    "rank": 1,
+    "candidateId": "saitama-3-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "31.408",
+    "districtName": "埼玉第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "吉田芳朝",
+    "rank": 1,
+    "candidateId": "saitama-4-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "67.528",
+    "districtName": "埼玉第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "高木秀文",
+    "rank": 1,
+    "candidateId": "saitama-5-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "9.554",
+    "districtName": "埼玉第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "大島敦",
+    "rank": 1,
+    "candidateId": "saitama-6-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "埼玉第6区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "小宮山泰子",
+    "rank": 1,
+    "candidateId": "saitama-7-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "86.086",
+    "districtName": "埼玉第7区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "小野塚勝俊",
+    "rank": 1,
+    "candidateId": "saitama-8-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "66.164",
+    "districtName": "埼玉第8区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "杉村慎治",
+    "rank": 1,
+    "candidateId": "saitama-9-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "51.512",
+    "districtName": "埼玉第9区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "坂本祐之輔",
+    "rank": 1,
+    "candidateId": "saitama-10-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "77.359",
+    "districtName": "埼玉第10区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "三角創太",
+    "rank": 1,
+    "candidateId": "saitama-11-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "31.019",
+    "districtName": "埼玉第11区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "森田俊和",
+    "rank": 1,
+    "candidateId": "saitama-12-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "99.431",
+    "districtName": "埼玉第12区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "北角嘉幸",
+    "rank": 1,
+    "candidateId": "saitama-13-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "55.451",
+    "districtName": "埼玉第13区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "鈴木義弘",
+    "rank": 1,
+    "candidateId": "saitama-14-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "63.725",
+    "districtName": "埼玉第14区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "高山智司",
+    "rank": 1,
+    "candidateId": "saitama-15-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "50.661",
+    "districtName": "埼玉第15区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "永井弥生",
+    "rank": 30,
+    "candidateId": "pr-north-kanto-kibou-30",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "山下崇",
+    "rank": 31,
+    "candidateId": "pr-north-kanto-kibou-31",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "並木正芳",
+    "rank": 32,
+    "candidateId": "pr-north-kanto-kibou-32",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   }
+  ],
+  "hrp": [
+   {
+    "name": "小島一郎",
+    "rank": 1,
+    "candidateId": "pr-north-kanto-hrp-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "森田貴行",
+    "rank": 2,
+    "candidateId": "pr-north-kanto-hrp-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "三觜明美",
+    "rank": 3,
+    "candidateId": "pr-north-kanto-hrp-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "斉藤芳男",
+    "rank": 4,
+    "candidateId": "pr-north-kanto-hrp-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "jcp": [
+   {
+    "name": "塩川鉄也",
+    "rank": 1,
+    "candidateId": "pr-north-kanto-jcp-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "梅村早江子",
+    "rank": 2,
+    "candidateId": "saitama-15-3",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "41.063",
+    "districtName": "埼玉第15区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "大内久美子",
+    "rank": 3,
+    "candidateId": "ibaraki-1-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "21.842",
+    "districtName": "茨城第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "店橋世津子",
+    "rank": 4,
+    "candidateId": "gunma-1-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "27.868",
+    "districtName": "群馬第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "小池一徳",
+    "rank": 5,
+    "candidateId": "pr-north-kanto-jcp-5",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ishin": [
+   {
+    "name": "青柳仁士",
+    "rank": 1,
+    "candidateId": "saitama-4-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "31.448",
+    "districtName": "埼玉第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "小檜山清人",
+    "rank": 2,
+    "candidateId": "saitama-1-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "10.85",
+    "districtName": "埼玉第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "谷古宇勘司",
+    "rank": 2,
+    "candidateId": "saitama-3-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "11.424",
+    "districtName": "埼玉第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "榛野博",
+    "rank": 2,
+    "candidateId": "saitama-14-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "14.146",
+    "districtName": "埼玉第14区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "高橋英明",
+    "rank": 2,
+    "candidateId": "saitama-15-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "15.609",
+    "districtName": "埼玉第15区",
+    "historicalResult": "lost"
+   }
+  ],
+  "sdp": [
+   {
+    "name": "池田万佐代",
+    "rank": 1,
+    "candidateId": "saitama-13-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "35.172",
+    "districtName": "埼玉第13区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "高橋宣之",
+    "rank": 1,
+    "candidateId": "gunma-5-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "12.798",
+    "districtName": "群馬第5区",
+    "historicalResult": "lost"
+   }
+  ],
+  "cdp": [
+   {
+    "name": "長谷川嘉一",
+    "rank": 1,
+    "candidateId": "gunma-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "80.837",
+    "districtName": "群馬第3区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "山川百合子",
+    "rank": 1,
+    "candidateId": "saitama-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "77.029",
+    "districtName": "埼玉第3区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "枝野幸男",
+    "rank": 1,
+    "candidateId": "saitama-5-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "埼玉第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "堀越啓仁",
+    "rank": 4,
+    "candidateId": "pr-north-kanto-cdp-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "大河原雅子",
+    "rank": 5,
+    "candidateId": "pr-north-kanto-cdp-5",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "高木錬太郎",
+    "rank": 6,
+    "candidateId": "pr-north-kanto-cdp-6",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ldp": [
+   {
+    "name": "田所嘉徳",
+    "rank": 1,
+    "candidateId": "ibaraki-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "茨城第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "葉梨康弘",
+    "rank": 1,
+    "candidateId": "ibaraki-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "茨城第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "梶山弘志",
+    "rank": 1,
+    "candidateId": "ibaraki-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "茨城第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "石川昭政",
+    "rank": 1,
+    "candidateId": "ibaraki-5-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "茨城第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "国光文乃",
+    "rank": 1,
+    "candidateId": "ibaraki-6-1",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": null,
+    "districtName": "茨城第6区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "永岡桂子",
+    "rank": 1,
+    "candidateId": "ibaraki-7-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "80.568",
+    "districtName": "茨城第7区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "船田元",
+    "rank": 1,
+    "candidateId": "tochigi-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "栃木第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "簗和生",
+    "rank": 1,
+    "candidateId": "tochigi-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "栃木第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "佐藤勉",
+    "rank": 1,
+    "candidateId": "tochigi-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "栃木第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "茂木敏充",
+    "rank": 1,
+    "candidateId": "tochigi-5-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "栃木第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "尾身朝子",
+    "rank": 1,
+    "candidateId": "gunma-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "群馬第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "井野俊郎",
+    "rank": 1,
+    "candidateId": "gunma-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "群馬第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "笹川博義",
+    "rank": 1,
+    "candidateId": "gunma-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "群馬第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "福田達夫",
+    "rank": 1,
+    "candidateId": "gunma-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "群馬第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "小渕優子",
+    "rank": 1,
+    "candidateId": "gunma-5-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "群馬第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "村井英樹",
+    "rank": 1,
+    "candidateId": "saitama-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "埼玉第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "新藤義孝",
+    "rank": 1,
+    "candidateId": "saitama-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "埼玉第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "黄川田仁志",
+    "rank": 1,
+    "candidateId": "saitama-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "埼玉第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "穂坂泰",
+    "rank": 1,
+    "candidateId": "saitama-4-1",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": null,
+    "districtName": "埼玉第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "牧原秀樹",
+    "rank": 1,
+    "candidateId": "saitama-5-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "64.675",
+    "districtName": "埼玉第5区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "中根一幸",
+    "rank": 1,
+    "candidateId": "saitama-6-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "86.635",
+    "districtName": "埼玉第6区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "神山佐市",
+    "rank": 1,
+    "candidateId": "saitama-7-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "埼玉第7区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "柴山昌彦",
+    "rank": 1,
+    "candidateId": "saitama-8-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "埼玉第8区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "大塚拓",
+    "rank": 1,
+    "candidateId": "saitama-9-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "埼玉第9区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "山口泰明",
+    "rank": 1,
+    "candidateId": "saitama-10-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "埼玉第10区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "野中厚",
+    "rank": 1,
+    "candidateId": "saitama-12-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "埼玉第12区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "土屋品子",
+    "rank": 1,
+    "candidateId": "saitama-13-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "埼玉第13区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "三ツ林裕巳",
+    "rank": 1,
+    "candidateId": "saitama-14-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "埼玉第14区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "田中良生",
+    "rank": 1,
+    "candidateId": "saitama-15-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "埼玉第15区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "中曽根康隆",
+    "rank": 30,
+    "candidateId": "pr-north-kanto-ldp-30",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "佐藤明男",
+    "rank": 31,
+    "candidateId": "pr-north-kanto-ldp-31",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "百武公親",
+    "rank": 32,
+    "candidateId": "pr-north-kanto-ldp-32",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "神田裕",
+    "rank": 33,
+    "candidateId": "pr-north-kanto-ldp-33",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "山脇孝雄",
+    "rank": 34,
+    "candidateId": "pr-north-kanto-ldp-34",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "笹尾憲司",
+    "rank": 35,
+    "candidateId": "pr-north-kanto-ldp-35",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ]
+ },
+ "south-kanto": {
+  "komei": [
+   {
+    "name": "富田茂之",
+    "rank": 1,
+    "candidateId": "pr-south-kanto-komei-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "古屋範子",
+    "rank": 2,
+    "candidateId": "pr-south-kanto-komei-2",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "角田秀穂",
+    "rank": 3,
+    "candidateId": "pr-south-kanto-komei-3",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "布施正行",
+    "rank": 4,
+    "candidateId": "pr-south-kanto-komei-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "井川泰雄",
+    "rank": 5,
+    "candidateId": "pr-south-kanto-komei-5",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "kibou": [
+   {
+    "name": "田嶋要",
+    "rank": 1,
+    "candidateId": "chiba-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "98.361",
+    "districtName": "千葉第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "竹ケ原裕美子",
+    "rank": 1,
+    "candidateId": "chiba-2-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "26.502",
+    "districtName": "千葉第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "櫛渕万里",
+    "rank": 1,
+    "candidateId": "chiba-3-3",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "26.868",
+    "districtName": "千葉第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "岡野純子",
+    "rank": 1,
+    "candidateId": "chiba-5-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "37.386",
+    "districtName": "千葉第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "遠藤宣彦",
+    "rank": 1,
+    "candidateId": "chiba-6-3",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "31.053",
+    "districtName": "千葉第6区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "波多野里奈",
+    "rank": 1,
+    "candidateId": "chiba-7-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "25.668",
+    "districtName": "千葉第7区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "太田和美",
+    "rank": 1,
+    "candidateId": "chiba-8-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "71.385",
+    "districtName": "千葉第8区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "奥野総一郎",
+    "rank": 1,
+    "candidateId": "chiba-9-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "82.807",
+    "districtName": "千葉第9区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "谷田川元",
+    "rank": 1,
+    "candidateId": "chiba-10-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "73.82",
+    "districtName": "千葉第10区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "多ケ谷亮",
+    "rank": 1,
+    "candidateId": "chiba-11-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "43.634",
+    "districtName": "千葉第11区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "樋高剛",
+    "rank": 1,
+    "candidateId": "chiba-12-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "30.456",
+    "districtName": "千葉第12区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "水野智彦",
+    "rank": 1,
+    "candidateId": "chiba-13-3",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "34.257",
+    "districtName": "千葉第13区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "長島一由",
+    "rank": 1,
+    "candidateId": "kanagawa-1-3",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "33.407",
+    "districtName": "神奈川第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "橋本久美",
+    "rank": 1,
+    "candidateId": "kanagawa-2-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "23.239",
+    "districtName": "神奈川第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "勝又恒一郎",
+    "rank": 1,
+    "candidateId": "kanagawa-3-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "45.754",
+    "districtName": "神奈川第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "風間法子",
+    "rank": 1,
+    "candidateId": "kanagawa-4-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "27.779",
+    "districtName": "神奈川第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "吉岡憲史",
+    "rank": 1,
+    "candidateId": "kanagawa-5-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "55.872",
+    "districtName": "神奈川第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "川野案",
+    "rank": 1,
+    "candidateId": "kanagawa-7-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "27.762",
+    "districtName": "神奈川第7区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "笠浩史",
+    "rank": 1,
+    "candidateId": "kanagawa-9-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "神奈川第9区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "市川佳子",
+    "rank": 1,
+    "candidateId": "kanagawa-10-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "51.002",
+    "districtName": "神奈川第10区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "真白リョウ",
+    "rank": 1,
+    "candidateId": "kanagawa-11-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "12.007",
+    "districtName": "神奈川第11区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "原輝雄",
+    "rank": 1,
+    "candidateId": "kanagawa-12-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "34.491",
+    "districtName": "神奈川第12区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "太栄志",
+    "rank": 1,
+    "candidateId": "kanagawa-13-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "49.349",
+    "districtName": "神奈川第13区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "本村賢太郎",
+    "rank": 1,
+    "candidateId": "kanagawa-14-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "89.047",
+    "districtName": "神奈川第14区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "乃木涼介",
+    "rank": 1,
+    "candidateId": "kanagawa-15-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "23.903",
+    "districtName": "神奈川第15区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "後藤祐一",
+    "rank": 1,
+    "candidateId": "kanagawa-16-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "86.987",
+    "districtName": "神奈川第16区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "神山洋介",
+    "rank": 1,
+    "candidateId": "kanagawa-17-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "71.286",
+    "districtName": "神奈川第17区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "三村和也",
+    "rank": 1,
+    "candidateId": "kanagawa-18-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "59.358",
+    "districtName": "神奈川第18区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "井桁亮",
+    "rank": 1,
+    "candidateId": "yamanashi-2-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "13.779",
+    "districtName": "山梨第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "石川藍",
+    "rank": 30,
+    "candidateId": "pr-south-kanto-kibou-30",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "内山正樹",
+    "rank": 31,
+    "candidateId": "pr-south-kanto-kibou-31",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "秋山岳久",
+    "rank": 32,
+    "candidateId": "pr-south-kanto-kibou-32",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "hrp": [
+   {
+    "name": "神武桜子",
+    "rank": 1,
+    "candidateId": "pr-south-kanto-hrp-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "古川裕三",
+    "rank": 2,
+    "candidateId": "pr-south-kanto-hrp-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "長村康博",
+    "rank": 3,
+    "candidateId": "pr-south-kanto-hrp-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "高橋彰",
+    "rank": 4,
+    "candidateId": "pr-south-kanto-hrp-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "与国秀行",
+    "rank": 5,
+    "candidateId": "pr-south-kanto-hrp-5",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "jcp": [
+   {
+    "name": "志位和夫",
+    "rank": 1,
+    "candidateId": "pr-south-kanto-jcp-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "畑野君枝",
+    "rank": 2,
+    "candidateId": "kanagawa-10-3",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "43.316",
+    "districtName": "神奈川第10区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "斉藤和子",
+    "rank": 3,
+    "candidateId": "chiba-13-4",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "22.216",
+    "districtName": "千葉第13区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "岡崎裕",
+    "rank": 4,
+    "candidateId": "kanagawa-13-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "28.791",
+    "districtName": "神奈川第13区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "大西航",
+    "rank": 5,
+    "candidateId": "chiba-12-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "18.473",
+    "districtName": "千葉第12区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "宮内現",
+    "rank": 5,
+    "candidateId": "yamanashi-1-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "19.923",
+    "districtName": "山梨第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "若林靖久",
+    "rank": 5,
+    "candidateId": "kanagawa-18-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "36.17",
+    "districtName": "神奈川第18区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "今村あゆみ",
+    "rank": 8,
+    "candidateId": "pr-south-kanto-jcp-8",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ishin": [
+   {
+    "name": "長谷川豊",
+    "rank": 1,
+    "candidateId": "chiba-1-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "18.124",
+    "districtName": "千葉第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "藤巻健太",
+    "rank": 1,
+    "candidateId": "chiba-2-5",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "13.66",
+    "districtName": "千葉第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "佐藤浩",
+    "rank": 1,
+    "candidateId": "chiba-4-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "9.238",
+    "districtName": "千葉第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "星健太郎",
+    "rank": 1,
+    "candidateId": "chiba-6-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "13.292",
+    "districtName": "千葉第6区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "串田誠一",
+    "rank": 1,
+    "candidateId": "kanagawa-6-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "28.304",
+    "districtName": "神奈川第6区",
+    "historicalResult": "prRevival"
+   }
+  ],
+  "sdp": [
+   {
+    "name": "佐々木克己",
+    "rank": 1,
+    "candidateId": "kanagawa-15-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "23.954",
+    "districtName": "神奈川第15区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "皆川真一郎",
+    "rank": 1,
+    "candidateId": "chiba-12-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "8.921",
+    "districtName": "千葉第12区",
+    "historicalResult": "lost"
+   }
+  ],
+  "cdp": [
+   {
+    "name": "樋口博康",
+    "rank": 1,
+    "candidateId": "chiba-2-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "49.589",
+    "districtName": "千葉第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "岡島一正",
+    "rank": 1,
+    "candidateId": "chiba-3-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "60.867",
+    "districtName": "千葉第3区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "山田厚史",
+    "rank": 1,
+    "candidateId": "chiba-5-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "58.615",
+    "districtName": "千葉第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "生方幸夫",
+    "rank": 1,
+    "candidateId": "chiba-6-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "85.532",
+    "districtName": "千葉第6区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "石塚貞通",
+    "rank": 1,
+    "candidateId": "chiba-7-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "44.738",
+    "districtName": "千葉第7区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "宮川伸",
+    "rank": 1,
+    "candidateId": "chiba-13-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "61.7",
+    "districtName": "千葉第13区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "篠原豪",
+    "rank": 1,
+    "candidateId": "kanagawa-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "75.695",
+    "districtName": "神奈川第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "高橋野枝",
+    "rank": 1,
+    "candidateId": "kanagawa-2-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "38.298",
+    "districtName": "神奈川第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "早稲田夕季",
+    "rank": 1,
+    "candidateId": "kanagawa-4-1",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": null,
+    "districtName": "神奈川第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "青柳陽一郎",
+    "rank": 1,
+    "candidateId": "kanagawa-6-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "神奈川第6区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "中谷一馬",
+    "rank": 1,
+    "candidateId": "kanagawa-7-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "84.993",
+    "districtName": "神奈川第7区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "阿部知子",
+    "rank": 1,
+    "candidateId": "kanagawa-12-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "神奈川第12区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "小林弘幸",
+    "rank": 1,
+    "candidateId": "yamanashi-2-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "32.161",
+    "districtName": "山梨第2区",
+    "historicalResult": "lost"
+   }
+  ],
+  "ldp": [
+   {
+    "name": "宮川典子",
+    "rank": 1,
+    "candidateId": "pr-south-kanto-ldp-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "門山宏哲",
+    "rank": 2,
+    "candidateId": "chiba-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "千葉第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "小林鷹之",
+    "rank": 2,
+    "candidateId": "chiba-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "千葉第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "松野博一",
+    "rank": 2,
+    "candidateId": "chiba-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "千葉第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "木村哲也",
+    "rank": 2,
+    "candidateId": "chiba-4-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "47.169",
+    "districtName": "千葉第4区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "薗浦健太郎",
+    "rank": 2,
+    "candidateId": "chiba-5-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "千葉第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "渡辺博道",
+    "rank": 2,
+    "candidateId": "chiba-6-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "千葉第6区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "斎藤健",
+    "rank": 2,
+    "candidateId": "chiba-7-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "千葉第7区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "桜田義孝",
+    "rank": 2,
+    "candidateId": "chiba-8-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "千葉第8区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "秋本真利",
+    "rank": 2,
+    "candidateId": "chiba-9-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "千葉第9区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "林幹雄",
+    "rank": 2,
+    "candidateId": "chiba-10-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "千葉第10区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "森英介",
+    "rank": 2,
+    "candidateId": "chiba-11-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "千葉第11区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "浜田靖一",
+    "rank": 2,
+    "candidateId": "chiba-12-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "千葉第12区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "白須賀貴樹",
+    "rank": 2,
+    "candidateId": "chiba-13-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "千葉第13区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "松本純",
+    "rank": 2,
+    "candidateId": "kanagawa-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "神奈川第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "菅義偉",
+    "rank": 2,
+    "candidateId": "kanagawa-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "神奈川第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "小此木八郎",
+    "rank": 2,
+    "candidateId": "kanagawa-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "神奈川第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "山本朋広",
+    "rank": 2,
+    "candidateId": "kanagawa-4-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "83.109",
+    "districtName": "神奈川第4区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "坂井学",
+    "rank": 2,
+    "candidateId": "kanagawa-5-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "神奈川第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "鈴木馨祐",
+    "rank": 2,
+    "candidateId": "kanagawa-7-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "神奈川第7区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "三谷英弘",
+    "rank": 2,
+    "candidateId": "kanagawa-8-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "62.138",
+    "districtName": "神奈川第8区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "中山展宏",
+    "rank": 2,
+    "candidateId": "kanagawa-9-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "97.639",
+    "districtName": "神奈川第9区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "田中和徳",
+    "rank": 2,
+    "candidateId": "kanagawa-10-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "神奈川第10区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "星野剛士",
+    "rank": 2,
+    "candidateId": "kanagawa-12-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "96.965",
+    "districtName": "神奈川第12区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "甘利明",
+    "rank": 2,
+    "candidateId": "kanagawa-13-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "神奈川第13区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "赤間二郎",
+    "rank": 2,
+    "candidateId": "kanagawa-14-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "神奈川第14区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "河野太郎",
+    "rank": 2,
+    "candidateId": "kanagawa-15-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "神奈川第15区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "義家弘介",
+    "rank": 2,
+    "candidateId": "kanagawa-16-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "神奈川第16区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "牧島かれん",
+    "rank": 2,
+    "candidateId": "kanagawa-17-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "神奈川第17区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "山際大志郎",
+    "rank": 2,
+    "candidateId": "kanagawa-18-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "神奈川第18区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "中谷真一",
+    "rank": 2,
+    "candidateId": "yamanashi-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "98.943",
+    "districtName": "山梨第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "上野宏史",
+    "rank": 32,
+    "candidateId": "pr-south-kanto-ldp-32",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "出畑実",
+    "rank": 33,
+    "candidateId": "pr-south-kanto-ldp-33",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "外川正明",
+    "rank": 34,
+    "candidateId": "pr-south-kanto-ldp-34",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "小幡和弘",
+    "rank": 35,
+    "candidateId": "pr-south-kanto-ldp-35",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ]
+ },
+ "tokyo": {
+  "komei": [
+   {
+    "name": "高木陽介",
+    "rank": 1,
+    "candidateId": "pr-tokyo-komei-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "高木美智代",
+    "rank": 2,
+    "candidateId": "pr-tokyo-komei-2",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "佐近康昌",
+    "rank": 3,
+    "candidateId": "pr-tokyo-komei-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "星英一郎",
+    "rank": 4,
+    "candidateId": "pr-tokyo-komei-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "kibou": [
+   {
+    "name": "松沢香",
+    "rank": 1,
+    "candidateId": "tokyo-1-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "41.946",
+    "districtName": "東京第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "鳩山太郎",
+    "rank": 1,
+    "candidateId": "tokyo-2-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "37.13",
+    "districtName": "東京第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "松原仁",
+    "rank": 1,
+    "candidateId": "tokyo-3-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "87.625",
+    "districtName": "東京第3区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "難波美智代",
+    "rank": 1,
+    "candidateId": "tokyo-4-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "30.677",
+    "districtName": "東京第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "福田峰之",
+    "rank": 1,
+    "candidateId": "tokyo-5-3",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "45.143",
+    "districtName": "東京第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "植松恵美子",
+    "rank": 1,
+    "candidateId": "tokyo-6-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "42.691",
+    "districtName": "東京第6区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "荒木章博",
+    "rank": 1,
+    "candidateId": "tokyo-7-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "21.799",
+    "districtName": "東京第7区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "木内孝胤",
+    "rank": 1,
+    "candidateId": "tokyo-8-3",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "41.231",
+    "districtName": "東京第8区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "高松智之",
+    "rank": 1,
+    "candidateId": "tokyo-9-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "52.937",
+    "districtName": "東京第9区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "若狭勝",
+    "rank": 1,
+    "candidateId": "tokyo-10-3",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "63.524",
+    "districtName": "東京第10区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "宍戸千絵",
+    "rank": 1,
+    "candidateId": "tokyo-11-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "40.786",
+    "districtName": "東京第11区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "矢作麻子",
+    "rank": 1,
+    "candidateId": "tokyo-14-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "60.722",
+    "districtName": "東京第14区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "柿沢未途",
+    "rank": 1,
+    "candidateId": "tokyo-15-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "69.522",
+    "districtName": "東京第15区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "田村謙治",
+    "rank": 1,
+    "candidateId": "tokyo-16-3",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "59.874",
+    "districtName": "東京第16区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "西田主税",
+    "rank": 1,
+    "candidateId": "tokyo-17-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "38.771",
+    "districtName": "東京第17区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "鴇田敦",
+    "rank": 1,
+    "candidateId": "tokyo-18-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "46.613",
+    "districtName": "東京第18区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "佐々木里加",
+    "rank": 1,
+    "candidateId": "tokyo-19-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "30.908",
+    "districtName": "東京第19区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "鹿野晃",
+    "rank": 1,
+    "candidateId": "tokyo-20-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "46.838",
+    "districtName": "東京第20区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "長島昭久",
+    "rank": 1,
+    "candidateId": "tokyo-21-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第21区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "金ケ崎絵美",
+    "rank": 1,
+    "candidateId": "tokyo-22-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "27.364",
+    "districtName": "東京第22区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "伊藤俊輔",
+    "rank": 1,
+    "candidateId": "tokyo-23-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "69.171",
+    "districtName": "東京第23区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "吉羽美華",
+    "rank": 1,
+    "candidateId": "tokyo-24-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "32.609",
+    "districtName": "東京第24区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "小沢鋭仁",
+    "rank": 1,
+    "candidateId": "tokyo-25-3",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "34.179",
+    "districtName": "東京第25区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "小泉俊明",
+    "rank": 24,
+    "candidateId": "pr-tokyo-kibou-24",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "伊藤正樹",
+    "rank": 25,
+    "candidateId": "pr-tokyo-kibou-25",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "田淵正文",
+    "rank": 26,
+    "candidateId": "pr-tokyo-kibou-26",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "石飛香織",
+    "rank": 27,
+    "candidateId": "pr-tokyo-kibou-27",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "黒川公美",
+    "rank": 28,
+    "candidateId": "pr-tokyo-kibou-28",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "羽田次郎",
+    "rank": 29,
+    "candidateId": "pr-tokyo-kibou-29",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "竹内今日生",
+    "rank": 30,
+    "candidateId": "pr-tokyo-kibou-30",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "栗山由美",
+    "rank": 31,
+    "candidateId": "pr-tokyo-kibou-31",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "竹田光明",
+    "rank": 32,
+    "candidateId": "pr-tokyo-kibou-32",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "森村広",
+    "rank": 33,
+    "candidateId": "pr-tokyo-kibou-33",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "hrp": [
+   {
+    "name": "釈量子",
+    "rank": 1,
+    "candidateId": "pr-tokyo-hrp-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "七海ひろこ",
+    "rank": 2,
+    "candidateId": "pr-tokyo-hrp-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "鈴木豪",
+    "rank": 3,
+    "candidateId": "pr-tokyo-hrp-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "坂本隆一",
+    "rank": 4,
+    "candidateId": "pr-tokyo-hrp-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "shiji": [
+   {
+    "name": "佐野秀光",
+    "rank": 1,
+    "candidateId": "pr-tokyo-shiji-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "本藤昭子",
+    "rank": 2,
+    "candidateId": "pr-tokyo-shiji-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "中村治",
+    "rank": 3,
+    "candidateId": "pr-tokyo-shiji-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "大槻文彦",
+    "rank": 4,
+    "candidateId": "pr-tokyo-shiji-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "kokoro": [
+   {
+    "name": "赤尾由美",
+    "rank": 1,
+    "candidateId": "pr-tokyo-kokoro-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "jcp": [
+   {
+    "name": "笠井亮",
+    "rank": 1,
+    "candidateId": "pr-tokyo-jcp-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "宮本徹",
+    "rank": 2,
+    "candidateId": "tokyo-20-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "53.619",
+    "districtName": "東京第20区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "池内沙織",
+    "rank": 3,
+    "candidateId": "tokyo-12-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "74.197",
+    "districtName": "東京第12区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "谷川智行",
+    "rank": 4,
+    "candidateId": "pr-tokyo-jcp-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "原純子",
+    "rank": 5,
+    "candidateId": "tokyo-9-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "46.973",
+    "districtName": "東京第9区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "飯田美弥子",
+    "rank": 6,
+    "candidateId": "tokyo-24-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "19.904",
+    "districtName": "東京第24区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "坂井和歌子",
+    "rank": 7,
+    "candidateId": "pr-tokyo-jcp-7",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "冨田直樹",
+    "rank": 8,
+    "candidateId": "pr-tokyo-jcp-8",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "石沢憲之",
+    "rank": 9,
+    "candidateId": "pr-tokyo-jcp-9",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "岸武志",
+    "rank": 10,
+    "candidateId": "pr-tokyo-jcp-10",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ishin": [
+   {
+    "name": "木村剛司",
+    "rank": 1,
+    "candidateId": "pr-tokyo-ishin-1",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "小林学",
+    "rank": 2,
+    "candidateId": "pr-tokyo-ishin-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "中津川博郷",
+    "rank": 3,
+    "candidateId": "pr-tokyo-ishin-3",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   }
+  ],
+  "sdp": [
+   {
+    "name": "小糸健介",
+    "rank": 1,
+    "candidateId": "tokyo-21-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "41.356",
+    "districtName": "東京第21区",
+    "historicalResult": "lost"
+   }
+  ],
+  "cdp": [
+   {
+    "name": "海江田万里",
+    "rank": 1,
+    "candidateId": "tokyo-1-1",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": null,
+    "districtName": "東京第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "松尾明弘",
+    "rank": 1,
+    "candidateId": "tokyo-2-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "80.739",
+    "districtName": "東京第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "井戸正枝",
+    "rank": 1,
+    "candidateId": "tokyo-4-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "46.407",
+    "districtName": "東京第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "手塚仁雄",
+    "rank": 1,
+    "candidateId": "tokyo-5-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "97.895",
+    "districtName": "東京第5区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "落合貴之",
+    "rank": 1,
+    "candidateId": "tokyo-6-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第6区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "長妻昭",
+    "rank": 1,
+    "candidateId": "tokyo-7-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第7区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "吉田晴美",
+    "rank": 1,
+    "candidateId": "tokyo-8-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "76.387",
+    "districtName": "東京第8区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "鈴木庸介",
+    "rank": 1,
+    "candidateId": "tokyo-10-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "76.983",
+    "districtName": "東京第10区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "前田順一郎",
+    "rank": 1,
+    "candidateId": "tokyo-11-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "57.632",
+    "districtName": "東京第11区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "北條智彦",
+    "rank": 1,
+    "candidateId": "tokyo-13-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "55.547",
+    "districtName": "東京第13区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "初鹿明博",
+    "rank": 1,
+    "candidateId": "tokyo-16-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "84.545",
+    "districtName": "東京第16区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "菅直人",
+    "rank": 1,
+    "candidateId": "tokyo-18-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第18区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "末松義規",
+    "rank": 1,
+    "candidateId": "tokyo-19-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "94.088",
+    "districtName": "東京第19区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "山花郁夫",
+    "rank": 1,
+    "candidateId": "tokyo-22-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "82.424",
+    "districtName": "東京第22区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "高橋斉久",
+    "rank": 1,
+    "candidateId": "tokyo-24-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "50.225",
+    "districtName": "東京第24区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "山下容子",
+    "rank": 1,
+    "candidateId": "tokyo-25-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "40.069",
+    "districtName": "東京第25区",
+    "historicalResult": "lost"
+   }
+  ],
+  "ldp": [
+   {
+    "name": "山田美樹",
+    "rank": 1,
+    "candidateId": "tokyo-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "96.862",
+    "districtName": "東京第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "辻清人",
+    "rank": 1,
+    "candidateId": "tokyo-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "石原宏高",
+    "rank": 1,
+    "candidateId": "tokyo-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "平将明",
+    "rank": 1,
+    "candidateId": "tokyo-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "若宮健嗣",
+    "rank": 1,
+    "candidateId": "tokyo-5-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "越智隆雄",
+    "rank": 1,
+    "candidateId": "tokyo-6-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "98.029",
+    "districtName": "東京第6区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "松本文明",
+    "rank": 1,
+    "candidateId": "tokyo-7-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "72.836",
+    "districtName": "東京第7区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "石原伸晃",
+    "rank": 1,
+    "candidateId": "tokyo-8-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第8区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "菅原一秀",
+    "rank": 1,
+    "candidateId": "tokyo-9-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第9区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "鈴木隼人",
+    "rank": 1,
+    "candidateId": "tokyo-10-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第10区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "下村博文",
+    "rank": 1,
+    "candidateId": "tokyo-11-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第11区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "鴨下一郎",
+    "rank": 1,
+    "candidateId": "tokyo-13-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第13区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "松島みどり",
+    "rank": 1,
+    "candidateId": "tokyo-14-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第14区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "秋元司",
+    "rank": 1,
+    "candidateId": "tokyo-15-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第15区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "大西英男",
+    "rank": 1,
+    "candidateId": "tokyo-16-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第16区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "平沢勝栄",
+    "rank": 1,
+    "candidateId": "tokyo-17-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第17区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "松本洋平",
+    "rank": 1,
+    "candidateId": "tokyo-19-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第19区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "木原誠二",
+    "rank": 1,
+    "candidateId": "tokyo-20-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第20区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "小田原潔",
+    "rank": 1,
+    "candidateId": "tokyo-21-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "95.527",
+    "districtName": "東京第21区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "伊藤達也",
+    "rank": 1,
+    "candidateId": "tokyo-22-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第22区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "小倉将信",
+    "rank": 1,
+    "candidateId": "tokyo-23-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第23区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "萩生田光一",
+    "rank": 1,
+    "candidateId": "tokyo-24-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第24区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "井上信治",
+    "rank": 1,
+    "candidateId": "tokyo-25-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "東京第25区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "安藤高夫",
+    "rank": 24,
+    "candidateId": "pr-tokyo-ldp-24",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "高木啓",
+    "rank": 25,
+    "candidateId": "pr-tokyo-ldp-25",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "与謝野信",
+    "rank": 26,
+    "candidateId": "pr-tokyo-ldp-26",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "前川恵",
+    "rank": 27,
+    "candidateId": "pr-tokyo-ldp-27",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "西田譲",
+    "rank": 28,
+    "candidateId": "pr-tokyo-ldp-28",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   }
+  ]
+ },
+ "hokuriku-shinetsu": {
+  "komei": [
+   {
+    "name": "太田昌孝",
+    "rank": 1,
+    "candidateId": "pr-hokuriku-shinetsu-komei-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "高橋秀明",
+    "rank": 2,
+    "candidateId": "pr-hokuriku-shinetsu-komei-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "kibou": [
+   {
+    "name": "柴田巧",
+    "rank": 1,
+    "candidateId": "toyama-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "44.08",
+    "districtName": "富山第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "田中美絵子",
+    "rank": 1,
+    "candidateId": "ishikawa-1-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "54.865",
+    "districtName": "石川第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "柴田未来",
+    "rank": 1,
+    "candidateId": "ishikawa-2-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "49.116",
+    "districtName": "石川第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "近藤和也",
+    "rank": 1,
+    "candidateId": "ishikawa-3-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "97.376",
+    "districtName": "石川第3区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "鈴木宏治",
+    "rank": 1,
+    "candidateId": "fukui-1-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "54.788",
+    "districtName": "福井第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "斉木武志",
+    "rank": 1,
+    "candidateId": "fukui-2-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "68.653",
+    "districtName": "福井第2区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "下条みつ",
+    "rank": 1,
+    "candidateId": "nagano-2-1",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": null,
+    "districtName": "長野第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "井出庸生",
+    "rank": 1,
+    "candidateId": "nagano-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "長野第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "寺島義幸",
+    "rank": 1,
+    "candidateId": "nagano-4-3",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "59.503",
+    "districtName": "長野第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "中嶋康介",
+    "rank": 1,
+    "candidateId": "nagano-5-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "47.437",
+    "districtName": "長野第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "宮沢隆仁",
+    "rank": 11,
+    "candidateId": "pr-hokuriku-shinetsu-kibou-11",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "吉田治",
+    "rank": 12,
+    "candidateId": "pr-hokuriku-shinetsu-kibou-12",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "三枝英彦",
+    "rank": 13,
+    "candidateId": "pr-hokuriku-shinetsu-kibou-13",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "hrp": [
+   {
+    "name": "吉田かをる",
+    "rank": 1,
+    "candidateId": "pr-hokuriku-shinetsu-hrp-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "白川康之",
+    "rank": 2,
+    "candidateId": "pr-hokuriku-shinetsu-hrp-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "原伸次",
+    "rank": 3,
+    "candidateId": "pr-hokuriku-shinetsu-hrp-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "jcp": [
+   {
+    "name": "藤野保史",
+    "rank": 1,
+    "candidateId": "pr-hokuriku-shinetsu-jcp-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "西沢博",
+    "rank": 2,
+    "candidateId": "pr-hokuriku-shinetsu-jcp-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "長瀬由希子",
+    "rank": 3,
+    "candidateId": "pr-hokuriku-shinetsu-jcp-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "坂本洋史",
+    "rank": 4,
+    "candidateId": "toyama-3-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "12.482",
+    "districtName": "富山第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "伊藤誠",
+    "rank": 5,
+    "candidateId": "pr-hokuriku-shinetsu-jcp-5",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ishin": [
+   {
+    "name": "吉田豊史",
+    "rank": 1,
+    "candidateId": "toyama-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "51.043",
+    "districtName": "富山第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "橋本将之",
+    "rank": 1,
+    "candidateId": "nagano-1-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "17.3",
+    "districtName": "長野第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "手塚大輔",
+    "rank": 1,
+    "candidateId": "nagano-2-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "43.492",
+    "districtName": "長野第2区",
+    "historicalResult": "lost"
+   }
+  ],
+  "sdp": [
+   {
+    "name": "山崎彰",
+    "rank": 1,
+    "candidateId": "toyama-2-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "34.381",
+    "districtName": "富山第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "中川博司",
+    "rank": 1,
+    "candidateId": "nagano-2-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "52.683",
+    "districtName": "長野第2区",
+    "historicalResult": "lost"
+   }
+  ],
+  "cdp": [
+   {
+    "name": "西村智奈美",
+    "rank": 1,
+    "candidateId": "niigata-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "新潟第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "松平浩一",
+    "rank": 2,
+    "candidateId": "pr-hokuriku-shinetsu-cdp-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "山本和嘉子",
+    "rank": 3,
+    "candidateId": "pr-hokuriku-shinetsu-cdp-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ldp": [
+   {
+    "name": "山本拓",
+    "rank": 1,
+    "candidateId": "pr-hokuriku-shinetsu-ldp-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "石崎徹",
+    "rank": 2,
+    "candidateId": "niigata-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "88.285",
+    "districtName": "新潟第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "細田健一",
+    "rank": 2,
+    "candidateId": "niigata-2-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "83.536",
+    "districtName": "新潟第2区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "斎藤洋明",
+    "rank": 2,
+    "candidateId": "niigata-3-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "99.947",
+    "districtName": "新潟第3区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "金子恵美",
+    "rank": 2,
+    "candidateId": "niigata-4-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "77.73",
+    "districtName": "新潟第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "泉田裕彦",
+    "rank": 2,
+    "candidateId": "niigata-5-1",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": null,
+    "districtName": "新潟第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "高鳥修一",
+    "rank": 2,
+    "candidateId": "niigata-6-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "新潟第6区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "田畑裕明",
+    "rank": 2,
+    "candidateId": "toyama-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "富山第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "宮腰光寛",
+    "rank": 2,
+    "candidateId": "toyama-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "富山第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "橘慶一郎",
+    "rank": 2,
+    "candidateId": "toyama-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "富山第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "馳浩",
+    "rank": 2,
+    "candidateId": "ishikawa-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "石川第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "佐々木紀",
+    "rank": 2,
+    "candidateId": "ishikawa-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "石川第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "西田昭二",
+    "rank": 2,
+    "candidateId": "ishikawa-3-1",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": null,
+    "districtName": "石川第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "稲田朋美",
+    "rank": 2,
+    "candidateId": "fukui-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "福井第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "高木毅",
+    "rank": 2,
+    "candidateId": "fukui-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "福井第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "小松裕",
+    "rank": 2,
+    "candidateId": "nagano-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "64.799",
+    "districtName": "長野第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "務台俊介",
+    "rank": 2,
+    "candidateId": "nagano-2-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "85.789",
+    "districtName": "長野第2区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "木内均",
+    "rank": 2,
+    "candidateId": "nagano-3-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "58.586",
+    "districtName": "長野第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "後藤茂之",
+    "rank": 2,
+    "candidateId": "nagano-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "長野第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "宮下一郎",
+    "rank": 2,
+    "candidateId": "nagano-5-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "長野第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "若林健太",
+    "rank": 21,
+    "candidateId": "pr-hokuriku-shinetsu-ldp-21",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "中原八一",
+    "rank": 22,
+    "candidateId": "pr-hokuriku-shinetsu-ldp-22",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "助田重義",
+    "rank": 23,
+    "candidateId": "pr-hokuriku-shinetsu-ldp-23",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "栗原洋志",
+    "rank": 24,
+    "candidateId": "pr-hokuriku-shinetsu-ldp-24",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "小林靖",
+    "rank": 25,
+    "candidateId": "pr-hokuriku-shinetsu-ldp-25",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ]
+ },
+ "tokai": {
+  "komei": [
+   {
+    "name": "大口善徳",
+    "rank": 1,
+    "candidateId": "pr-tokai-komei-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "伊藤渉",
+    "rank": 2,
+    "candidateId": "pr-tokai-komei-2",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "中川康洋",
+    "rank": 3,
+    "candidateId": "pr-tokai-komei-3",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "井筒伸幸",
+    "rank": 4,
+    "candidateId": "pr-tokai-komei-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "越野優一",
+    "rank": 5,
+    "candidateId": "pr-tokai-komei-5",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "kibou": [
+   {
+    "name": "阪口直人",
+    "rank": 1,
+    "candidateId": "gifu-3-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "53.731",
+    "districtName": "岐阜第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "今井雅人",
+    "rank": 1,
+    "candidateId": "gifu-4-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "85.947",
+    "districtName": "岐阜第4区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "阿知波吉信",
+    "rank": 1,
+    "candidateId": "gifu-5-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "62.946",
+    "districtName": "岐阜第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "小池政就",
+    "rank": 1,
+    "candidateId": "shizuoka-1-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "58.12",
+    "districtName": "静岡第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "松尾勉",
+    "rank": 1,
+    "candidateId": "shizuoka-2-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "57.903",
+    "districtName": "静岡第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "鈴木望",
+    "rank": 1,
+    "candidateId": "shizuoka-3-3",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "41.353",
+    "districtName": "静岡第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "田中健",
+    "rank": 1,
+    "candidateId": "shizuoka-4-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "59.828",
+    "districtName": "静岡第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "渡辺周",
+    "rank": 1,
+    "candidateId": "shizuoka-6-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "静岡第6区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "福村隆",
+    "rank": 1,
+    "candidateId": "shizuoka-7-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "23.099",
+    "districtName": "静岡第7区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "源馬謙太郎",
+    "rank": 1,
+    "candidateId": "shizuoka-8-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "77.091",
+    "districtName": "静岡第8区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "佐藤夕子",
+    "rank": 1,
+    "candidateId": "aichi-1-3",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "65.456",
+    "districtName": "愛知第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "古川元久",
+    "rank": 1,
+    "candidateId": "aichi-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "愛知第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "余語冴耶香",
+    "rank": 1,
+    "candidateId": "aichi-3-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "36.118",
+    "districtName": "愛知第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "牧義夫",
+    "rank": 1,
+    "candidateId": "aichi-4-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "82.681",
+    "districtName": "愛知第4区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "野々部尚昭",
+    "rank": 1,
+    "candidateId": "aichi-5-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "35.33",
+    "districtName": "愛知第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "森本和義",
+    "rank": 1,
+    "candidateId": "aichi-6-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "65.337",
+    "districtName": "愛知第6区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "岡本充功",
+    "rank": 1,
+    "candidateId": "aichi-9-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "86.103",
+    "districtName": "愛知第9区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "安井美沙子",
+    "rank": 1,
+    "candidateId": "aichi-10-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "75.489",
+    "districtName": "愛知第10区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "古本伸一郎",
+    "rank": 1,
+    "candidateId": "aichi-11-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "愛知第11区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "大西健介",
+    "rank": 1,
+    "candidateId": "aichi-13-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "愛知第13区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "田中克典",
+    "rank": 1,
+    "candidateId": "aichi-14-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "63.295",
+    "districtName": "愛知第14区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "関健一郎",
+    "rank": 1,
+    "candidateId": "aichi-15-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "80.805",
+    "districtName": "愛知第15区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "藤田大助",
+    "rank": 1,
+    "candidateId": "mie-4-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "69.257",
+    "districtName": "三重第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "中根康浩",
+    "rank": 24,
+    "candidateId": "pr-tokai-kibou-24",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "中瀬博之",
+    "rank": 25,
+    "candidateId": "pr-tokai-kibou-25",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "hrp": [
+   {
+    "name": "森国英和",
+    "rank": 1,
+    "candidateId": "pr-tokai-hrp-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "中根裕美",
+    "rank": 2,
+    "candidateId": "pr-tokai-hrp-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "加納有輝彦",
+    "rank": 3,
+    "candidateId": "pr-tokai-hrp-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "江頭俊満",
+    "rank": 4,
+    "candidateId": "pr-tokai-hrp-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "加藤龍義",
+    "rank": 5,
+    "candidateId": "pr-tokai-hrp-5",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "jcp": [
+   {
+    "name": "本村伸子",
+    "rank": 1,
+    "candidateId": "pr-tokai-jcp-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "島津幸広",
+    "rank": 2,
+    "candidateId": "pr-tokai-jcp-2",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "中野武史",
+    "rank": 3,
+    "candidateId": "pr-tokai-jcp-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "大野宙光",
+    "rank": 4,
+    "candidateId": "pr-tokai-jcp-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "山越徹",
+    "rank": 5,
+    "candidateId": "pr-tokai-jcp-5",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ishin": [
+   {
+    "name": "杉本和巳",
+    "rank": 1,
+    "candidateId": "aichi-10-3",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "50.195",
+    "districtName": "愛知第10区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "喜多義典",
+    "rank": 2,
+    "candidateId": "pr-tokai-ishin-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "sdp": [
+   {
+    "name": "平山良平",
+    "rank": 1,
+    "candidateId": "aichi-6-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "11.109",
+    "districtName": "愛知第6区",
+    "historicalResult": "lost"
+   }
+  ],
+  "cdp": [
+   {
+    "name": "青山雅幸",
+    "rank": 1,
+    "candidateId": "shizuoka-1-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "39.928",
+    "districtName": "静岡第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "日吉雄太",
+    "rank": 1,
+    "candidateId": "shizuoka-7-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "20.378",
+    "districtName": "静岡第7区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "吉田統彦",
+    "rank": 1,
+    "candidateId": "aichi-1-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "77.767",
+    "districtName": "愛知第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "近藤昭一",
+    "rank": 1,
+    "candidateId": "aichi-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "愛知第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "赤松広隆",
+    "rank": 1,
+    "candidateId": "aichi-5-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "愛知第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "松田功",
+    "rank": 6,
+    "candidateId": "pr-tokai-cdp-6",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ldp": [
+   {
+    "name": "野田聖子",
+    "rank": 1,
+    "candidateId": "gifu-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "岐阜第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "棚橋泰文",
+    "rank": 1,
+    "candidateId": "gifu-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "岐阜第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "武藤容治",
+    "rank": 1,
+    "candidateId": "gifu-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "岐阜第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "金子俊平",
+    "rank": 1,
+    "candidateId": "gifu-4-1",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": null,
+    "districtName": "岐阜第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "古屋圭司",
+    "rank": 1,
+    "candidateId": "gifu-5-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "岐阜第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "上川陽子",
+    "rank": 1,
+    "candidateId": "shizuoka-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "静岡第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "井林辰憲",
+    "rank": 1,
+    "candidateId": "shizuoka-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "静岡第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "宮沢博行",
+    "rank": 1,
+    "candidateId": "shizuoka-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "静岡第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "望月義夫",
+    "rank": 1,
+    "candidateId": "shizuoka-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "静岡第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "吉川赳",
+    "rank": 1,
+    "candidateId": "shizuoka-5-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "67.237",
+    "districtName": "静岡第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "勝俣孝明",
+    "rank": 1,
+    "candidateId": "shizuoka-6-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "99.419",
+    "districtName": "静岡第6区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "城内実",
+    "rank": 1,
+    "candidateId": "shizuoka-7-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "静岡第7区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "塩谷立",
+    "rank": 1,
+    "candidateId": "shizuoka-8-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "静岡第8区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "熊田裕通",
+    "rank": 1,
+    "candidateId": "aichi-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "愛知第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "田畑毅",
+    "rank": 1,
+    "candidateId": "aichi-2-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "71.945",
+    "districtName": "愛知第2区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "池田佳隆",
+    "rank": 1,
+    "candidateId": "aichi-3-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "77.306",
+    "districtName": "愛知第3区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "工藤彰三",
+    "rank": 1,
+    "candidateId": "aichi-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "愛知第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "神田憲次",
+    "rank": 1,
+    "candidateId": "aichi-5-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "79.765",
+    "districtName": "愛知第5区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "丹羽秀樹",
+    "rank": 1,
+    "candidateId": "aichi-6-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "愛知第6区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "鈴木淳司",
+    "rank": 1,
+    "candidateId": "aichi-7-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "99.349",
+    "districtName": "愛知第7区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "伊藤忠彦",
+    "rank": 1,
+    "candidateId": "aichi-8-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "愛知第8区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "長坂康正",
+    "rank": 1,
+    "candidateId": "aichi-9-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "愛知第9区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "八木哲也",
+    "rank": 1,
+    "candidateId": "aichi-11-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "71.996",
+    "districtName": "愛知第11区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "青山周平",
+    "rank": 1,
+    "candidateId": "aichi-12-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "70.066",
+    "districtName": "愛知第12区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "大見正",
+    "rank": 1,
+    "candidateId": "aichi-13-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "94.084",
+    "districtName": "愛知第13区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "今枝宗一郎",
+    "rank": 1,
+    "candidateId": "aichi-14-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "愛知第14区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "根本幸典",
+    "rank": 1,
+    "candidateId": "aichi-15-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "愛知第15区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "田村憲久",
+    "rank": 1,
+    "candidateId": "mie-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "三重第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "川崎二郎",
+    "rank": 1,
+    "candidateId": "mie-2-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "85.522",
+    "districtName": "三重第2区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "島田佳和",
+    "rank": 1,
+    "candidateId": "mie-3-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "43.058",
+    "districtName": "三重第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "嶋田幸司",
+    "rank": 31,
+    "candidateId": "pr-tokai-ldp-31",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "今村洋史",
+    "rank": 32,
+    "candidateId": "pr-tokai-ldp-32",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "藤井孝男",
+    "rank": 33,
+    "candidateId": "pr-tokai-ldp-33",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "川田隆",
+    "rank": 34,
+    "candidateId": "pr-tokai-ldp-34",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "西田和伸",
+    "rank": 35,
+    "candidateId": "pr-tokai-ldp-35",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ]
+ },
+ "kinki": {
+  "komei": [
+   {
+    "name": "竹内譲",
+    "rank": 1,
+    "candidateId": "pr-kinki-komei-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "浮島智子",
+    "rank": 2,
+    "candidateId": "pr-kinki-komei-2",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "浜村進",
+    "rank": 3,
+    "candidateId": "pr-kinki-komei-3",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "鰐淵洋子",
+    "rank": 4,
+    "candidateId": "pr-kinki-komei-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "田丸義高",
+    "rank": 5,
+    "candidateId": "pr-kinki-komei-5",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "鷲岡秀明",
+    "rank": 6,
+    "candidateId": "pr-kinki-komei-6",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "高橋雅也",
+    "rank": 7,
+    "candidateId": "pr-kinki-komei-7",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "田中博之",
+    "rank": 8,
+    "candidateId": "pr-kinki-komei-8",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "kibou": [
+   {
+    "name": "樽床伸二",
+    "rank": 1,
+    "candidateId": "pr-kinki-kibou-1",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "井上一徳",
+    "rank": 2,
+    "candidateId": "kyoto-5-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "32.493",
+    "districtName": "京都第5区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "田島一成",
+    "rank": 3,
+    "candidateId": "shiga-2-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "79.678",
+    "districtName": "滋賀第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "小川泰江",
+    "rank": 3,
+    "candidateId": "shiga-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "60.995",
+    "districtName": "滋賀第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "徳永久志",
+    "rank": 3,
+    "candidateId": "shiga-4-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "80.656",
+    "districtName": "滋賀第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "嶋村聖子",
+    "rank": 3,
+    "candidateId": "kyoto-1-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "41.011",
+    "districtName": "京都第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "泉健太",
+    "rank": 3,
+    "candidateId": "kyoto-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "京都第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "北神圭朗",
+    "rank": 3,
+    "candidateId": "kyoto-4-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "85.33",
+    "districtName": "京都第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "山井和則",
+    "rank": 3,
+    "candidateId": "kyoto-6-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "98.392",
+    "districtName": "京都第6区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "井坂信彦",
+    "rank": 3,
+    "candidateId": "hyogo-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "82.368",
+    "districtName": "兵庫第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "横畑和幸",
+    "rank": 3,
+    "candidateId": "hyogo-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "39.611",
+    "districtName": "兵庫第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "野口威光",
+    "rank": 3,
+    "candidateId": "hyogo-4-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "31.071",
+    "districtName": "兵庫第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "梶原康弘",
+    "rank": 3,
+    "candidateId": "hyogo-5-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "56.232",
+    "districtName": "兵庫第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "幾村奈応子",
+    "rank": 3,
+    "candidateId": "hyogo-6-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "23.859",
+    "districtName": "兵庫第6区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "畠中光成",
+    "rank": 3,
+    "candidateId": "hyogo-7-3",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "43.135",
+    "districtName": "兵庫第7区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "川戸康嗣",
+    "rank": 3,
+    "candidateId": "hyogo-9-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "25.352",
+    "districtName": "兵庫第9区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "柘植厚人",
+    "rank": 3,
+    "candidateId": "hyogo-10-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "40.413",
+    "districtName": "兵庫第10区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "長安豊",
+    "rank": 3,
+    "candidateId": "hyogo-11-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "34.542",
+    "districtName": "兵庫第11区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "池畑浩太朗",
+    "rank": 3,
+    "candidateId": "hyogo-12-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "39.105",
+    "districtName": "兵庫第12区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "馬淵澄夫",
+    "rank": 3,
+    "candidateId": "nara-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "97.265",
+    "districtName": "奈良第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "松本昌之",
+    "rank": 3,
+    "candidateId": "nara-2-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "42.072",
+    "districtName": "奈良第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "前川清成",
+    "rank": 3,
+    "candidateId": "nara-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "45.545",
+    "districtName": "奈良第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "岸本周平",
+    "rank": 3,
+    "candidateId": "wakayama-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "和歌山第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "坂田隆徳",
+    "rank": 3,
+    "candidateId": "wakayama-2-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "28.236",
+    "districtName": "和歌山第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "大沢千恵子",
+    "rank": 25,
+    "candidateId": "pr-kinki-kibou-25",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "野中幸市",
+    "rank": 26,
+    "candidateId": "pr-kinki-kibou-26",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "白石純子",
+    "rank": 27,
+    "candidateId": "pr-kinki-kibou-27",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "請田修一",
+    "rank": 28,
+    "candidateId": "pr-kinki-kibou-28",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "hrp": [
+   {
+    "name": "松島弘典",
+    "rank": 1,
+    "candidateId": "pr-kinki-hrp-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "湊侑子",
+    "rank": 2,
+    "candidateId": "pr-kinki-hrp-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "西本篤",
+    "rank": 3,
+    "candidateId": "pr-kinki-hrp-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "田中孝子",
+    "rank": 4,
+    "candidateId": "pr-kinki-hrp-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "泉章子",
+    "rank": 5,
+    "candidateId": "pr-kinki-hrp-5",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "油浅頌子",
+    "rank": 6,
+    "candidateId": "pr-kinki-hrp-6",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "jcp": [
+   {
+    "name": "穀田恵二",
+    "rank": 1,
+    "candidateId": "kyoto-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "70.299",
+    "districtName": "京都第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "宮本岳志",
+    "rank": 2,
+    "candidateId": "pr-kinki-jcp-2",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "清水忠史",
+    "rank": 3,
+    "candidateId": "osaka-4-3",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "45.983",
+    "districtName": "大阪第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "堀内照文",
+    "rank": 4,
+    "candidateId": "hyogo-8-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "57.337",
+    "districtName": "兵庫第8区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "渡部結",
+    "rank": 5,
+    "candidateId": "osaka-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "65.498",
+    "districtName": "大阪第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "平松順子",
+    "rank": 6,
+    "candidateId": "hyogo-2-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "44.21",
+    "districtName": "兵庫第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "地坂拓晃",
+    "rank": 6,
+    "candidateId": "kyoto-2-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "43.677",
+    "districtName": "京都第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "井上良子",
+    "rank": 6,
+    "candidateId": "nara-1-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "24.053",
+    "districtName": "奈良第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "原矢寸久",
+    "rank": 6,
+    "candidateId": "wakayama-1-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "19.818",
+    "districtName": "和歌山第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "斉藤幸子",
+    "rank": 10,
+    "candidateId": "pr-kinki-jcp-10",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "三和智之",
+    "rank": 11,
+    "candidateId": "pr-kinki-jcp-11",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ishin": [
+   {
+    "name": "森夏枝",
+    "rank": 1,
+    "candidateId": "kyoto-3-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "26.202",
+    "districtName": "京都第3区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "井上英孝",
+    "rank": 2,
+    "candidateId": "osaka-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "98.166",
+    "districtName": "大阪第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "椎木保",
+    "rank": 2,
+    "candidateId": "osaka-2-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "75.289",
+    "districtName": "大阪第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "美延映夫",
+    "rank": 2,
+    "candidateId": "osaka-4-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "90.463",
+    "districtName": "大阪第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "奥下剛光",
+    "rank": 2,
+    "candidateId": "osaka-7-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "81.105",
+    "districtName": "大阪第7区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "木下智彦",
+    "rank": 2,
+    "candidateId": "osaka-8-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "85.284",
+    "districtName": "大阪第8区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "足立康史",
+    "rank": 2,
+    "candidateId": "osaka-9-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "97.82",
+    "districtName": "大阪第9区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "松浪健太",
+    "rank": 2,
+    "candidateId": "osaka-10-3",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "59.294",
+    "districtName": "大阪第10区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "伊東信久",
+    "rank": 2,
+    "candidateId": "osaka-11-3",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "81.239",
+    "districtName": "大阪第11区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "藤田文武",
+    "rank": 2,
+    "candidateId": "osaka-12-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "90.108",
+    "districtName": "大阪第12区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "青野剛暁",
+    "rank": 2,
+    "candidateId": "osaka-13-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "69.691",
+    "districtName": "大阪第13区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "谷畑孝",
+    "rank": 2,
+    "candidateId": "osaka-14-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "97.912",
+    "districtName": "大阪第14区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "浦野靖人",
+    "rank": 2,
+    "candidateId": "osaka-15-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "90.728",
+    "districtName": "大阪第15区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "馬場伸幸",
+    "rank": 2,
+    "candidateId": "osaka-17-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "大阪第17区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "遠藤敬",
+    "rank": 2,
+    "candidateId": "osaka-18-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "大阪第18区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "丸山穂高",
+    "rank": 2,
+    "candidateId": "osaka-19-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "大阪第19区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "梅村聡",
+    "rank": 2,
+    "candidateId": "hyogo-1-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "41.274",
+    "districtName": "兵庫第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "松木秀一郎",
+    "rank": 2,
+    "candidateId": "hyogo-3-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "36.08",
+    "districtName": "兵庫第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "市村浩一郎",
+    "rank": 2,
+    "candidateId": "hyogo-6-3",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "41.013",
+    "districtName": "兵庫第6区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "三木圭恵",
+    "rank": 2,
+    "candidateId": "hyogo-7-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "43.252",
+    "districtName": "兵庫第7区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "吉野忠男",
+    "rank": 2,
+    "candidateId": "nara-1-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "23.724",
+    "districtName": "奈良第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "栄隆則",
+    "rank": 2,
+    "candidateId": "wakayama-2-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "21.348",
+    "districtName": "和歌山第2区",
+    "historicalResult": "lost"
+   }
+  ],
+  "sdp": [
+   {
+    "name": "服部良一",
+    "rank": 1,
+    "candidateId": "osaka-9-3",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "47.701",
+    "districtName": "大阪第9区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "小坂淑子",
+    "rank": 1,
+    "candidateId": "shiga-1-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "15.863",
+    "districtName": "滋賀第1区",
+    "historicalResult": "lost"
+   }
+  ],
+  "cdp": [
+   {
+    "name": "村上賀厚",
+    "rank": 1,
+    "candidateId": "osaka-1-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "38.584",
+    "districtName": "大阪第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "尾辻かな子",
+    "rank": 1,
+    "candidateId": "osaka-2-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "52.513",
+    "districtName": "大阪第2区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "長尾秀樹",
+    "rank": 1,
+    "candidateId": "osaka-5-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "49.514",
+    "districtName": "大阪第5区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "村上史好",
+    "rank": 1,
+    "candidateId": "osaka-6-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "63.944",
+    "districtName": "大阪第6区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "松井博史",
+    "rank": 1,
+    "candidateId": "osaka-8-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "46.525",
+    "districtName": "大阪第8区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "辻元清美",
+    "rank": 1,
+    "candidateId": "osaka-10-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "大阪第10区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "姜英紀",
+    "rank": 1,
+    "candidateId": "osaka-13-5",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "19.511",
+    "districtName": "大阪第13区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "森山浩行",
+    "rank": 1,
+    "candidateId": "osaka-16-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "85.058",
+    "districtName": "大阪第16区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "桜井周",
+    "rank": 1,
+    "candidateId": "hyogo-6-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "74.638",
+    "districtName": "兵庫第6区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "塩見俊次",
+    "rank": 10,
+    "candidateId": "pr-kinki-cdp-10",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ldp": [
+   {
+    "name": "奥野信亮",
+    "rank": 1,
+    "candidateId": "pr-kinki-ldp-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "大岡敏孝",
+    "rank": 2,
+    "candidateId": "shiga-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "滋賀第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "上野賢一郎",
+    "rank": 2,
+    "candidateId": "shiga-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "滋賀第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "武村展英",
+    "rank": 2,
+    "candidateId": "shiga-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "滋賀第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "小寺裕雄",
+    "rank": 2,
+    "candidateId": "shiga-4-1",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": null,
+    "districtName": "滋賀第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "繁本護",
+    "rank": 2,
+    "candidateId": "kyoto-2-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "61.6",
+    "districtName": "京都第2区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "木村弥生",
+    "rank": 2,
+    "candidateId": "kyoto-3-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "89.717",
+    "districtName": "京都第3区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "田中英之",
+    "rank": 2,
+    "candidateId": "kyoto-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "京都第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "本田太郎",
+    "rank": 2,
+    "candidateId": "kyoto-5-1",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": null,
+    "districtName": "京都第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "安藤裕",
+    "rank": 2,
+    "candidateId": "kyoto-6-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "京都第6区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "大西宏幸",
+    "rank": 2,
+    "candidateId": "osaka-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "大阪第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "左藤章",
+    "rank": 2,
+    "candidateId": "osaka-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "大阪第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "中山泰秀",
+    "rank": 2,
+    "candidateId": "osaka-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "大阪第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "渡嘉敷奈緒美",
+    "rank": 2,
+    "candidateId": "osaka-7-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "大阪第7区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "大塚高司",
+    "rank": 2,
+    "candidateId": "osaka-8-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "大阪第8区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "原田憲治",
+    "rank": 2,
+    "candidateId": "osaka-9-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "大阪第9区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "大隈和英",
+    "rank": 2,
+    "candidateId": "osaka-10-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "74.527",
+    "districtName": "大阪第10区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "佐藤ゆかり",
+    "rank": 2,
+    "candidateId": "osaka-11-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "91.098",
+    "districtName": "大阪第11区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "北川知克",
+    "rank": 2,
+    "candidateId": "osaka-12-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "大阪第12区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "宗清皇一",
+    "rank": 2,
+    "candidateId": "osaka-13-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "大阪第13区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "長尾敬",
+    "rank": 2,
+    "candidateId": "osaka-14-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "大阪第14区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "岡下昌平",
+    "rank": 2,
+    "candidateId": "osaka-17-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "89.464",
+    "districtName": "大阪第17区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "神谷昇",
+    "rank": 2,
+    "candidateId": "osaka-18-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "92.107",
+    "districtName": "大阪第18区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "谷川とむ",
+    "rank": 2,
+    "candidateId": "osaka-19-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "86.69",
+    "districtName": "大阪第19区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "盛山正仁",
+    "rank": 2,
+    "candidateId": "hyogo-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "兵庫第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "関芳弘",
+    "rank": 2,
+    "candidateId": "hyogo-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "兵庫第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "藤井比早之",
+    "rank": 2,
+    "candidateId": "hyogo-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "兵庫第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "谷公一",
+    "rank": 2,
+    "candidateId": "hyogo-5-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "兵庫第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "大串正樹",
+    "rank": 2,
+    "candidateId": "hyogo-6-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "兵庫第6区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "山田賢司",
+    "rank": 2,
+    "candidateId": "hyogo-7-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "兵庫第7区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "西村康稔",
+    "rank": 2,
+    "candidateId": "hyogo-9-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "兵庫第9区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "渡海紀三朗",
+    "rank": 2,
+    "candidateId": "hyogo-10-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "兵庫第10区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "松本剛明",
+    "rank": 2,
+    "candidateId": "hyogo-11-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "兵庫第11区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "山口壮",
+    "rank": 2,
+    "candidateId": "hyogo-12-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "兵庫第12区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "小林茂樹",
+    "rank": 2,
+    "candidateId": "nara-1-1",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": null,
+    "districtName": "奈良第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "高市早苗",
+    "rank": 2,
+    "candidateId": "nara-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "奈良第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "田野瀬太道",
+    "rank": 2,
+    "candidateId": "nara-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "奈良第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "門博文",
+    "rank": 2,
+    "candidateId": "wakayama-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "78.755",
+    "districtName": "和歌山第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "石田真敏",
+    "rank": 2,
+    "candidateId": "wakayama-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "和歌山第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "湯峯理之",
+    "rank": 40,
+    "candidateId": "pr-kinki-ldp-40",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ]
+ },
+ "chugoku": {
+  "komei": [
+   {
+    "name": "斉藤鉄夫",
+    "rank": 1,
+    "candidateId": "pr-chugoku-komei-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "桝屋敬悟",
+    "rank": 2,
+    "candidateId": "pr-chugoku-komei-2",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "日下正喜",
+    "rank": 3,
+    "candidateId": "pr-chugoku-komei-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "kibou": [
+   {
+    "name": "湯原俊二",
+    "rank": 1,
+    "candidateId": "tottori-2-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "73.203",
+    "districtName": "鳥取第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "蜂谷弘美",
+    "rank": 1,
+    "candidateId": "okayama-1-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "24.694",
+    "districtName": "岡山第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "津村啓介",
+    "rank": 1,
+    "candidateId": "okayama-2-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "74.628",
+    "districtName": "岡山第2区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "内山晃",
+    "rank": 1,
+    "candidateId": "okayama-3-3",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "36.931",
+    "districtName": "岡山第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "柚木道義",
+    "rank": 1,
+    "candidateId": "okayama-4-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "77.576",
+    "districtName": "岡山第4区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "樽井良和",
+    "rank": 1,
+    "candidateId": "okayama-5-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "26.711",
+    "districtName": "岡山第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "松本大輔",
+    "rank": 1,
+    "candidateId": "hiroshima-2-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "70.626",
+    "districtName": "広島第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "上野寛治",
+    "rank": 1,
+    "candidateId": "hiroshima-4-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "25.886",
+    "districtName": "広島第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "橋本琴絵",
+    "rank": 1,
+    "candidateId": "hiroshima-5-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "32.383",
+    "districtName": "広島第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "佐藤公治",
+    "rank": 1,
+    "candidateId": "hiroshima-6-1",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": null,
+    "districtName": "広島第6区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "佐藤広典",
+    "rank": 1,
+    "candidateId": "hiroshima-7-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "49.66",
+    "districtName": "広島第7区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "大内一也",
+    "rank": 1,
+    "candidateId": "yamaguchi-1-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "27.459",
+    "districtName": "山口第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "藤田時雄",
+    "rank": 1,
+    "candidateId": "yamaguchi-4-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "17.712",
+    "districtName": "山口第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "山口克也",
+    "rank": 14,
+    "candidateId": "pr-chugoku-kibou-14",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "hrp": [
+   {
+    "name": "国領豊太",
+    "rank": 1,
+    "candidateId": "pr-chugoku-hrp-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "佐伯知子",
+    "rank": 2,
+    "candidateId": "pr-chugoku-hrp-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "加藤健太",
+    "rank": 3,
+    "candidateId": "pr-chugoku-hrp-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "jcp": [
+   {
+    "name": "大平喜信",
+    "rank": 1,
+    "candidateId": "pr-chugoku-jcp-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "垣内京美",
+    "rank": 2,
+    "candidateId": "okayama-2-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "18.479",
+    "districtName": "岡山第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "藤本一規",
+    "rank": 3,
+    "candidateId": "pr-chugoku-jcp-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "岩田剛",
+    "rank": 4,
+    "candidateId": "pr-chugoku-jcp-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ishin": [
+   {
+    "name": "灰岡香奈",
+    "rank": 1,
+    "candidateId": "hiroshima-2-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "18.743",
+    "districtName": "広島第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "今枝仁",
+    "rank": 2,
+    "candidateId": "hiroshima-3-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "28.65",
+    "districtName": "広島第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "空本誠喜",
+    "rank": 2,
+    "candidateId": "hiroshima-4-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "44.001",
+    "districtName": "広島第4区",
+    "historicalResult": "lost"
+   }
+  ],
+  "sdp": [
+   {
+    "name": "福原宗男",
+    "rank": 1,
+    "candidateId": "shimane-2-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "28.845",
+    "districtName": "島根第2区",
+    "historicalResult": "lost"
+   }
+  ],
+  "cdp": [
+   {
+    "name": "亀井亜紀子",
+    "rank": 1,
+    "candidateId": "shimane-1-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "68.351",
+    "districtName": "島根第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "高井崇志",
+    "rank": 1,
+    "candidateId": "okayama-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "65.034",
+    "districtName": "岡山第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "坂本史子",
+    "rank": 1,
+    "candidateId": "yamaguchi-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "40.22",
+    "districtName": "山口第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "秋葉忠利",
+    "rank": 4,
+    "candidateId": "pr-chugoku-cdp-4",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ldp": [
+   {
+    "name": "石破茂",
+    "rank": 1,
+    "candidateId": "tottori-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "鳥取第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "赤沢亮正",
+    "rank": 1,
+    "candidateId": "tottori-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "鳥取第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "竹下亘",
+    "rank": 1,
+    "candidateId": "shimane-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "島根第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "逢沢一郎",
+    "rank": 1,
+    "candidateId": "okayama-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "岡山第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "山下貴司",
+    "rank": 1,
+    "candidateId": "okayama-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "岡山第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "橋本岳",
+    "rank": 1,
+    "candidateId": "okayama-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "岡山第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "加藤勝信",
+    "rank": 1,
+    "candidateId": "okayama-5-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "岡山第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "岸田文雄",
+    "rank": 1,
+    "candidateId": "hiroshima-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "広島第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "平口洋",
+    "rank": 1,
+    "candidateId": "hiroshima-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "広島第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "河井克行",
+    "rank": 1,
+    "candidateId": "hiroshima-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "広島第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "新谷正義",
+    "rank": 1,
+    "candidateId": "hiroshima-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "広島第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "寺田稔",
+    "rank": 1,
+    "candidateId": "hiroshima-5-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "広島第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "小島敏文",
+    "rank": 1,
+    "candidateId": "hiroshima-6-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "80.836",
+    "districtName": "広島第6区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "小林史明",
+    "rank": 1,
+    "candidateId": "hiroshima-7-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "広島第7区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "高村正大",
+    "rank": 1,
+    "candidateId": "yamaguchi-1-1",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": null,
+    "districtName": "山口第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "岸信夫",
+    "rank": 1,
+    "candidateId": "yamaguchi-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "山口第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "杉田水脈",
+    "rank": 17,
+    "candidateId": "pr-chugoku-ldp-17",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "池田道孝",
+    "rank": 18,
+    "candidateId": "pr-chugoku-ldp-18",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "古田圭一",
+    "rank": 19,
+    "candidateId": "pr-chugoku-ldp-19",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "三浦靖",
+    "rank": 20,
+    "candidateId": "pr-chugoku-ldp-20",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "畦元将吾",
+    "rank": 21,
+    "candidateId": "pr-chugoku-ldp-21",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "徳村純一郎",
+    "rank": 22,
+    "candidateId": "pr-chugoku-ldp-22",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "井桜康司",
+    "rank": 23,
+    "candidateId": "pr-chugoku-ldp-23",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ]
+ },
+ "shikoku": {
+  "komei": [
+   {
+    "name": "石田祝稔",
+    "rank": 1,
+    "candidateId": "pr-shikoku-komei-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "高村宗男",
+    "rank": 2,
+    "candidateId": "pr-shikoku-komei-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "kibou": [
+   {
+    "name": "仁木博文",
+    "rank": 1,
+    "candidateId": "tokushima-1-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "76.917",
+    "districtName": "徳島第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "小川淳也",
+    "rank": 1,
+    "candidateId": "kagawa-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "97.323",
+    "districtName": "香川第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "玉木雄一郎",
+    "rank": 1,
+    "candidateId": "kagawa-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "香川第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "富永喜代",
+    "rank": 1,
+    "candidateId": "ehime-1-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "37.722",
+    "districtName": "愛媛第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "横山博幸",
+    "rank": 1,
+    "candidateId": "ehime-2-3",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "33.661",
+    "districtName": "愛媛第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "白石洋一",
+    "rank": 1,
+    "candidateId": "ehime-3-1",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": null,
+    "districtName": "愛媛第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "桜内文城",
+    "rank": 1,
+    "candidateId": "ehime-4-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "70.457",
+    "districtName": "愛媛第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "大石宗",
+    "rank": 1,
+    "candidateId": "kochi-1-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "55.329",
+    "districtName": "高知第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "藤岡佳代子",
+    "rank": 9,
+    "candidateId": "pr-shikoku-kibou-9",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "鎌江一平",
+    "rank": 10,
+    "candidateId": "pr-shikoku-kibou-10",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "hrp": [
+   {
+    "name": "中西利恵",
+    "rank": 1,
+    "candidateId": "pr-shikoku-hrp-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "桃田妙子",
+    "rank": 2,
+    "candidateId": "pr-shikoku-hrp-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "jcp": [
+   {
+    "name": "白川容子",
+    "rank": 1,
+    "candidateId": "pr-shikoku-jcp-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "島崎保臣",
+    "rank": 2,
+    "candidateId": "pr-shikoku-jcp-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ishin": [
+   {
+    "name": "西岡新",
+    "rank": 1,
+    "candidateId": "ehime-2-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "54.216",
+    "districtName": "愛媛第2区",
+    "historicalResult": "lost"
+   }
+  ],
+  "sdp": [
+   {
+    "name": "藤田伸二",
+    "rank": 1,
+    "candidateId": "kagawa-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "44.73",
+    "districtName": "香川第3区",
+    "historicalResult": "lost"
+   }
+  ],
+  "cdp": [
+   {
+    "name": "武内則男",
+    "rank": 1,
+    "candidateId": "pr-shikoku-cdp-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ldp": [
+   {
+    "name": "福井照",
+    "rank": 1,
+    "candidateId": "pr-shikoku-ldp-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "福山守",
+    "rank": 2,
+    "candidateId": "pr-shikoku-ldp-2",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "後藤田正純",
+    "rank": 3,
+    "candidateId": "tokushima-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "徳島第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "山口俊一",
+    "rank": 3,
+    "candidateId": "tokushima-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "徳島第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "平井卓也",
+    "rank": 3,
+    "candidateId": "kagawa-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "香川第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "瀬戸隆一",
+    "rank": 3,
+    "candidateId": "kagawa-2-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "72.802",
+    "districtName": "香川第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "大野敬太郎",
+    "rank": 3,
+    "candidateId": "kagawa-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "香川第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "塩崎恭久",
+    "rank": 3,
+    "candidateId": "ehime-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "愛媛第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "村上誠一郎",
+    "rank": 3,
+    "candidateId": "ehime-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "愛媛第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "白石寛樹",
+    "rank": 3,
+    "candidateId": "ehime-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "75.952",
+    "districtName": "愛媛第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "山本公一",
+    "rank": 3,
+    "candidateId": "ehime-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "愛媛第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "中谷元",
+    "rank": 3,
+    "candidateId": "kochi-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "高知第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "山本有二",
+    "rank": 3,
+    "candidateId": "kochi-2-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "77.055",
+    "districtName": "高知第2区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "二川弘康",
+    "rank": 14,
+    "candidateId": "pr-shikoku-ldp-14",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "林潤",
+    "rank": 15,
+    "candidateId": "pr-shikoku-ldp-15",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   }
+  ]
+ },
+ "kyushu": {
+  "komei": [
+   {
+    "name": "江田康幸",
+    "rank": 1,
+    "candidateId": "pr-kyushu-komei-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "遠山清彦",
+    "rank": 2,
+    "candidateId": "pr-kyushu-komei-2",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "浜地雅一",
+    "rank": 3,
+    "candidateId": "pr-kyushu-komei-3",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "吉田宣弘",
+    "rank": 4,
+    "candidateId": "pr-kyushu-komei-4",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "上地崇",
+    "rank": 5,
+    "candidateId": "pr-kyushu-komei-5",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "吉田久美子",
+    "rank": 6,
+    "candidateId": "pr-kyushu-komei-6",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "kibou": [
+   {
+    "name": "中山成彬",
+    "rank": 1,
+    "candidateId": "pr-kyushu-kibou-1",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "石井英俊",
+    "rank": 2,
+    "candidateId": "fukuoka-1-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "36.685",
+    "districtName": "福岡第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "稲富修二",
+    "rank": 2,
+    "candidateId": "fukuoka-2-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "92.52",
+    "districtName": "福岡第2区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "楠田大蔵",
+    "rank": 2,
+    "candidateId": "fukuoka-5-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "78.116",
+    "districtName": "福岡第5区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "原圭助",
+    "rank": 2,
+    "candidateId": "fukuoka-7-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "52.679",
+    "districtName": "福岡第7区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "緒方林太郎",
+    "rank": 2,
+    "candidateId": "fukuoka-9-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "86.317",
+    "districtName": "福岡第9区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "城井崇",
+    "rank": 2,
+    "candidateId": "fukuoka-10-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "91.33",
+    "districtName": "福岡第10区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "村上智信",
+    "rank": 2,
+    "candidateId": "fukuoka-11-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "52.182",
+    "districtName": "福岡第11区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "大串博志",
+    "rank": 2,
+    "candidateId": "saga-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "佐賀第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "西岡秀子",
+    "rank": 2,
+    "candidateId": "nagasaki-1-1",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": null,
+    "districtName": "長崎第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "山口初實",
+    "rank": 2,
+    "candidateId": "nagasaki-2-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "58.787",
+    "districtName": "長崎第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "末次精一",
+    "rank": 2,
+    "candidateId": "nagasaki-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "42.33",
+    "districtName": "長崎第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "宮島大典",
+    "rank": 2,
+    "candidateId": "nagasaki-4-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "82.73",
+    "districtName": "長崎第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "松野頼久",
+    "rank": 2,
+    "candidateId": "kumamoto-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "78.079",
+    "districtName": "熊本第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "吉良州司",
+    "rank": 2,
+    "candidateId": "oita-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "96.649",
+    "districtName": "大分第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "外山斎",
+    "rank": 2,
+    "candidateId": "miyazaki-1-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "60.188",
+    "districtName": "宮崎第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "花輪智史",
+    "rank": 2,
+    "candidateId": "miyazaki-3-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "28.86",
+    "districtName": "宮崎第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "斎藤佳代",
+    "rank": 2,
+    "candidateId": "kagoshima-2-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "44.331",
+    "districtName": "鹿児島第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "野間健",
+    "rank": 2,
+    "candidateId": "kagoshima-3-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "88.038",
+    "districtName": "鹿児島第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "並木浩一",
+    "rank": 20,
+    "candidateId": "pr-kyushu-kibou-20",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "森田俊文",
+    "rank": 21,
+    "candidateId": "pr-kyushu-kibou-21",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "hrp": [
+   {
+    "name": "江夏正敏",
+    "rank": 1,
+    "candidateId": "pr-kyushu-hrp-1",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "吉冨和枝",
+    "rank": 2,
+    "candidateId": "pr-kyushu-hrp-2",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "富川昇",
+    "rank": 3,
+    "candidateId": "pr-kyushu-hrp-3",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "前田浩一",
+    "rank": 4,
+    "candidateId": "pr-kyushu-hrp-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "jcp": [
+   {
+    "name": "赤嶺政賢",
+    "rank": 1,
+    "candidateId": "okinawa-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "沖縄第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "田村貴昭",
+    "rank": 2,
+    "candidateId": "fukuoka-10-3",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "35.121",
+    "districtName": "福岡第10区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "真島省三",
+    "rank": 3,
+    "candidateId": "fukuoka-9-3",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "32.448",
+    "districtName": "福岡第9区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "松岡勝",
+    "rank": 4,
+    "candidateId": "pr-kyushu-jcp-4",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "山下魁",
+    "rank": 5,
+    "candidateId": "pr-kyushu-jcp-5",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "益田牧子",
+    "rank": 6,
+    "candidateId": "pr-kyushu-jcp-6",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ishin": [
+   {
+    "name": "河野正美",
+    "rank": 1,
+    "candidateId": "fukuoka-4-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "49.105",
+    "districtName": "福岡第4区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "口石竜三",
+    "rank": 1,
+    "candidateId": "nagasaki-3-4",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "10.083",
+    "districtName": "長崎第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "山之内毅",
+    "rank": 1,
+    "candidateId": "kagoshima-1-3",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "35.065",
+    "districtName": "鹿児島第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "下地幹郎",
+    "rank": 1,
+    "candidateId": "okinawa-1-3",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "56.455",
+    "districtName": "沖縄第1区",
+    "historicalResult": "prRevival"
+   }
+  ],
+  "sdp": [
+   {
+    "name": "照屋寛徳",
+    "rank": 1,
+    "candidateId": "okinawa-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "沖縄第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "吉川元",
+    "rank": 1,
+    "candidateId": "oita-2-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "78.78",
+    "districtName": "大分第2区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "竹内信昭",
+    "rank": 1,
+    "candidateId": "fukuoka-11-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "28.13",
+    "districtName": "福岡第11区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "和田要",
+    "rank": 1,
+    "candidateId": "kumamoto-2-3",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "30.309",
+    "districtName": "熊本第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "野呂正和",
+    "rank": 1,
+    "candidateId": "kagoshima-4-2",
+    "dual": true,
+    "status": "新",
+    "filedSekihairitsu": "41.284",
+    "districtName": "鹿児島第4区",
+    "historicalResult": "lost"
+   }
+  ],
+  "cdp": [
+   {
+    "name": "山本剛正",
+    "rank": 1,
+    "candidateId": "fukuoka-1-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "52.223",
+    "districtName": "福岡第1区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "山内康一",
+    "rank": 1,
+    "candidateId": "fukuoka-3-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "69.43",
+    "districtName": "福岡第3区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "矢上雅義",
+    "rank": 1,
+    "candidateId": "kumamoto-4-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "59.34",
+    "districtName": "熊本第4区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "横光克彦",
+    "rank": 1,
+    "candidateId": "oita-3-2",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": "84.63",
+    "districtName": "大分第3区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "川内博史",
+    "rank": 1,
+    "candidateId": "kagoshima-1-1",
+    "dual": true,
+    "status": "元",
+    "filedSekihairitsu": null,
+    "districtName": "鹿児島第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "仲間昌信",
+    "rank": 6,
+    "candidateId": "pr-kyushu-cdp-6",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "藤田一枝",
+    "rank": 7,
+    "candidateId": "pr-kyushu-cdp-7",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   }
+  ],
+  "ldp": [
+   {
+    "name": "園田博之",
+    "rank": 1,
+    "candidateId": "pr-kyushu-ldp-1",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "宮路拓馬",
+    "rank": 2,
+    "candidateId": "pr-kyushu-ldp-2",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "今村雅弘",
+    "rank": 3,
+    "candidateId": "pr-kyushu-ldp-3",
+    "dual": false,
+    "status": "前",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "井上貴博",
+    "rank": 4,
+    "candidateId": "fukuoka-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "福岡第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "鬼木誠",
+    "rank": 4,
+    "candidateId": "fukuoka-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "福岡第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "古賀篤",
+    "rank": 4,
+    "candidateId": "fukuoka-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "福岡第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "宮内秀樹",
+    "rank": 4,
+    "candidateId": "fukuoka-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "福岡第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "原田義昭",
+    "rank": 4,
+    "candidateId": "fukuoka-5-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "福岡第5区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "鳩山二郎",
+    "rank": 4,
+    "candidateId": "fukuoka-6-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "福岡第6区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "藤丸敏",
+    "rank": 4,
+    "candidateId": "fukuoka-7-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "福岡第7区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "三原朝彦",
+    "rank": 4,
+    "candidateId": "fukuoka-9-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "福岡第9区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "山本幸三",
+    "rank": 4,
+    "candidateId": "fukuoka-10-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "福岡第10区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "武田良太",
+    "rank": 4,
+    "candidateId": "fukuoka-11-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "福岡第11区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "岩田和親",
+    "rank": 4,
+    "candidateId": "saga-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "74.864",
+    "districtName": "佐賀第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "古川康",
+    "rank": 4,
+    "candidateId": "saga-2-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "93.563",
+    "districtName": "佐賀第2区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "冨岡勉",
+    "rank": 4,
+    "candidateId": "nagasaki-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "88.384",
+    "districtName": "長崎第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "加藤寛治",
+    "rank": 4,
+    "candidateId": "nagasaki-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "長崎第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "北村誠吾",
+    "rank": 4,
+    "candidateId": "nagasaki-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "長崎第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "木原稔",
+    "rank": 4,
+    "candidateId": "kumamoto-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "熊本第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "穴見陽一",
+    "rank": 4,
+    "candidateId": "oita-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "大分第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "岩屋毅",
+    "rank": 4,
+    "candidateId": "oita-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "大分第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "武井俊輔",
+    "rank": 4,
+    "candidateId": "miyazaki-1-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "宮崎第1区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "江藤拓",
+    "rank": 4,
+    "candidateId": "miyazaki-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "宮崎第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "古川禎久",
+    "rank": 4,
+    "candidateId": "miyazaki-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "宮崎第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "金子万寿夫",
+    "rank": 4,
+    "candidateId": "kagoshima-2-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "鹿児島第2区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "小里泰弘",
+    "rank": 4,
+    "candidateId": "kagoshima-3-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "鹿児島第3区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "森山裕",
+    "rank": 4,
+    "candidateId": "kagoshima-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "鹿児島第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "国場幸之助",
+    "rank": 4,
+    "candidateId": "okinawa-1-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "89.873",
+    "districtName": "沖縄第1区",
+    "historicalResult": "prRevival"
+   },
+   {
+    "name": "宮崎政久",
+    "rank": 4,
+    "candidateId": "okinawa-2-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "69.666",
+    "districtName": "沖縄第2区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "比嘉奈津美",
+    "rank": 4,
+    "candidateId": "okinawa-3-2",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": "69.649",
+    "districtName": "沖縄第3区",
+    "historicalResult": "lost"
+   },
+   {
+    "name": "西銘恒三郎",
+    "rank": 4,
+    "candidateId": "okinawa-4-1",
+    "dual": true,
+    "status": "前",
+    "filedSekihairitsu": null,
+    "districtName": "沖縄第4区",
+    "historicalResult": "smd"
+   },
+   {
+    "name": "湯川一行",
+    "rank": 32,
+    "candidateId": "pr-kyushu-ldp-32",
+    "dual": false,
+    "status": "元",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "西村俊隆",
+    "rank": 33,
+    "candidateId": "pr-kyushu-ldp-33",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "大久保秀典",
+    "rank": 34,
+    "candidateId": "pr-kyushu-ldp-34",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   },
+   {
+    "name": "川上健",
+    "rank": 35,
+    "candidateId": "pr-kyushu-ldp-35",
+    "dual": false,
+    "status": "新",
+    "filedSekihairitsu": null
+   }
+  ]
+ }
+}

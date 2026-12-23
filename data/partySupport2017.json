@@ -1,0 +1,109 @@
+{
+ "title": "2017年衆院選 政党支持率とスライダー基準値",
+ "note": "基準支持率はNHK政治意識月例調査（2017年10月7〜9日）。スライダーの基準点（増減ゼロ）は史実比例得票率に校正し、スライダーは基準支持率からの変化率で得票率を動かす（2012年版と同じ方式）。",
+ "displayGroups": {
+  "ldp": "自民党",
+  "cdp": "立憲民主党",
+  "kibou": "希望の党",
+  "komei": "公明党",
+  "jcp": "共産党",
+  "ishin": "日本維新の会",
+  "sdp": "社民党",
+  "daichi": "新党大地",
+  "hrp": "諸派",
+  "kokoro": "諸派",
+  "shiji": "諸派",
+  "other": "諸派",
+  "ind": "無所属"
+ },
+ "partyNames": {
+  "ldp": "自由民主党",
+  "cdp": "立憲民主党",
+  "kibou": "希望の党",
+  "komei": "公明党",
+  "jcp": "日本共産党",
+  "ishin": "日本維新の会",
+  "sdp": "社会民主党",
+  "daichi": "新党大地",
+  "hrp": "幸福実現党",
+  "kokoro": "日本のこころ",
+  "shiji": "支持政党なし",
+  "other": "諸派（その他）",
+  "ind": "無所属"
+ },
+ "polls": [
+  {
+   "id": "nhk-2017-10-07-09-support",
+   "org": "NHK",
+   "kind": "support",
+   "dates": "2017-10-07/2017-10-09",
+   "values": {
+    "ldp": 31.2,
+    "kibou": 4.8,
+    "cdp": 4.4,
+    "komei": 3.8,
+    "jcp": 2.7,
+    "ishin": 1.3,
+    "sdp": 0.5,
+    "minshin": 1.6,
+    "kokoro": 0.0
+   },
+   "noParty": 39.1,
+   "undecided": 10.0,
+   "note": "民進党1.6%・日本のこころ0.0%。新党大地・幸福実現党・支持政党なしは未公表のため、スライダー基準値は史実比例得票率で代替する。無所属は小選挙区無所属得票率7.79%で代替。",
+   "source": "NHK政治意識月例調査（2017年10月）"
+  }
+ ],
+ "actualPrVoteShare": {
+  "ldp": 33.279,
+  "komei": 12.514,
+  "kibou": 17.356,
+  "ishin": 6.075,
+  "cdp": 19.881,
+  "jcp": 7.899,
+  "sdp": 1.688,
+  "daichi": 0.406,
+  "hrp": 0.524,
+  "kokoro": 0.153,
+  "shiji": 0.224
+ },
+ "recommendedBaseline": {
+  "kind": "calibrated_actual_pr_share",
+  "description": "スライダーの基準点（増減ゼロ）では実際の比例得票率を使い、史実の議席配分を再現する。支持率スライダーを動かした場合は、基準支持率からの変化率を実際の得票率に掛ける。",
+  "values": {
+   "ldp": 33.279,
+   "komei": 12.514,
+   "kibou": 17.356,
+   "ishin": 6.075,
+   "cdp": 19.881,
+   "jcp": 7.899,
+   "sdp": 1.688,
+   "daichi": 0.406,
+   "hrp": 0.524,
+   "kokoro": 0.153,
+   "shiji": 0.224
+  },
+  "sliderReferenceSupport": {
+   "description": "NHK政治意識月例調査 2017年10月7〜9日の政党支持率（%）。支持なし39.1%、不明10.0%。",
+   "values": {
+    "ldp": 31.2,
+    "kibou": 4.8,
+    "cdp": 4.4,
+    "komei": 3.8,
+    "jcp": 2.7,
+    "ishin": 1.3,
+    "sdp": 0.5
+   },
+   "noParty": 39.1
+  },
+  "calibrationFactorFromSupport": {
+   "ldp": 1.0666,
+   "kibou": 3.6158,
+   "cdp": 4.5184,
+   "komei": 3.2932,
+   "jcp": 2.9256,
+   "ishin": 4.6731,
+   "sdp": 3.376
+  }
+ }
+}
