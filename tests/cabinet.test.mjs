@@ -182,6 +182,18 @@ check("投票先変更で組閣の母体が変わる",
   pm2.nominatingParties.includes("ldp") && pm2.nominatingParties.includes("komei"),
   JSON.stringify(pm2.nominatingParties));
 
+// 連立デフォルト: 公明党は安倍晋三を指名し、自民＋公明が組閣母体
+check("首班指名デフォルト: 公明は安倍晋三を指名",
+  engine.PM_COALITION_DEFAULTS.komei === "安倍晋三",
+  JSON.stringify(engine.PM_COALITION_DEFAULTS));
+const pmCoalition = engine.pmElection(houseTally, senateTally,
+  { ...votes, ...engine.PM_COALITION_DEFAULTS }, {});
+check("連立指名: 安倍晋三310票・組閣母体は自民＋公明",
+  pmCoalition.winner === "安倍晋三" &&
+  pmCoalition.house.round1["安倍晋三"] === 310 &&
+  ["ldp", "komei"].every((g) => pmCoalition.nominatingParties.includes(g)),
+  JSON.stringify(pmCoalition.nominatingParties));
+
 // 決選投票: 過半数に届かない場合は上位2名で相対多数
 const pm3 = engine.pmElection(
   { ldp: 200, cdp: 150, ishin: 115 }, { ldp: 80, cdp: 90, ishin: 72 },
