@@ -73,7 +73,8 @@
   };
 
   // 首班指名のデフォルト投票先（連立相手は連立の首相候補を指名する）。
-  // 2017年は自民党・公明党の連立で、公明党も安倍晋三を指名した。
+  // 2017年は自民党・公明党の連立で、公明党も安倍晋三を指名した
+  // （公明党代表・山口那津男は参院議員で、手動では指名できる）。
   var PM_COALITION_DEFAULTS = { komei: "安倍晋三" };
 
   // ---- 固定票・浮動票（仮定値。支持率・政策画面で政党ごとに変更可能）----
@@ -868,8 +869,12 @@
       options.nominatingParties.forEach(function (g) { eligible[g] = true; });
     }
     var poolByName = {};
+    var winnerEntry = null;
     (options.pool || []).forEach(function (m) {
       if (!m || !m.name) return;
+      if (options.winner && m.name === options.winner && !winnerEntry) {
+        winnerEntry = m;
+      }
       if (eligible && !eligible[m.group]) return;
       if (!poolByName[m.name]) poolByName[m.name] = m;
     });
@@ -880,9 +885,11 @@
     rows.forEach(function (row) {
       if (!rowByPost[row.post]) rowByPost[row.post] = row;
     });
-    // 1. 首相は首班指名の勝者
+    // 1. 首相は首班指名の勝者。勝者が参院議員で組閣母体（勝者を指名した
+    // 政党）に含まれない場合も、pool に含まれていれば首相ポストに置く
+    // （他のポストの再任・自動提案は母体内の議員に限る）。
     var pmRow = rowByPost["内閣総理大臣"];
-    if (pmRow && options.winner && poolByName[options.winner]) {
+    if (pmRow && options.winner && (poolByName[options.winner] || winnerEntry)) {
       pmRow.member = options.winner;
       pmRow.source = "winner";
       pmRow.reason = "首班指名の勝者";
@@ -1136,7 +1143,7 @@
    * votes: {groupId: 投票先候補者名}（第1回投票）
    * runoffVotes: {groupId: 投票先候補者名}（決選投票。省略時は第1回と同じで、
    *   脱落候補へ投票した政党は棄権として扱う）
-   * 過半数は衆議院233・参議院122。過半数に届かなければ上位2名の決選投票で
+   * 過半数は衆議院233（定数465）・参議院122（実数242人）。過半数に届かなければ上位2名の決選投票で
    * 相対多数により決める。両院で結果が異なれば憲法の規定により衆議院の議決が優先する。
    * 戻り値: {house: {round1, runoff, winner, decisiveRound},
    *          senate: 同様, winner, nominatingParties}

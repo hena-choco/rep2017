@@ -107,9 +107,9 @@ check("支持率・政策: スライダー構造（支持率・固定票・思�
   ["sliders", "fixed-vote-sliders", "ideology-sliders", "transfer-example",
    "reset-support"].every((id) => support.includes(`id="${id}"`)));
 
-// 7. 設定保存: version 11・思想座標4軸と票の配分を含み、旧形式は移行する
-check("設定保存: version 11で思想座標4軸と票の配分を保存し、旧形式はversion付き正規化で移行する",
-  app.includes("version: 11") &&
+// 7. 設定保存: version 12・思想座標4軸と票の配分を含み、旧形式は移行する
+check("設定保存: version 12で思想座標4軸と票の配分を保存し、旧形式はversion付き正規化で移行する",
+  app.includes("version: 12") &&
   app.includes("ideologyCoords: state.ideologyCoords") &&
   app.includes("engine.normalizeIdeologyCoords(c.ideologyCoords, c.version)") &&
   app.includes("voteDistributions: state.voteDistributions") &&
