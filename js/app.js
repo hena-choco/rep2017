@@ -53,7 +53,7 @@
     fixedVoteShares: defaultFixedVoteShares(), // groupId -> 固定票割合%（仮定値。indは比例用グループ値）
     shohaFixedVoteShares: defaultShohaFixedVoteShares(), // 諸派の政党コード -> 固定票割合%
     independentFixedVoteShares: {}, // 無所属候補candidateId -> 固定票割合%（上書きのみ）
-    ideologyCoords: defaultIdeologyCoords(),   // groupId -> 5軸座標（暫定評価）
+    ideologyCoords: defaultIdeologyCoords(),   // groupId -> 4軸座標（暫定評価）
     voteDistributions: {}, // 不出馬candidateId -> {manual:true, shares:{配分先id:配分率%}}（手動分のみ。なければ自動配分）
     withdrawn: {},
     placement: {},      // candidateId -> districtId
@@ -128,8 +128,8 @@
       //   無所属の候補者別の固定票割合を追加。version 6以前の設定では、
       //   旧初期値のままの項目は新しい初期値へ移行し、変更済みの項目は保持する
       //   （engine.normalizeFixedVoteSettings）。
-      // version 8: 思想座標に5軸目（エネルギー）を追加。旧設定（4軸）では
-      //   エネルギー軸に初期値を補う（engine.normalizeIdeologyCoords）。
+      // version 8: 思想座標にエネルギー軸を追加（当時は5要素）。
+      //   旧設定ではエネルギー軸に初期値を補う。
       // version 9: 組閣の初期配置（再任引き継ぎ＋専門タグ自動提案）と
       //   配置の根拠（formationCabinet の source/reason）を追加。旧設定の
       //   組閣行は engine.normalizeFormationCabinet で補完する。
@@ -138,7 +138,12 @@
       //   voteTransfers を voteDistributions に置き換えた。旧設定の
       //   譲る相手指定は、その相手への一本化配分として移行する
       //   （engine.normalizeVoteDistributionSettings）。
-      version: 10, support: state.support,
+      // version 11: 思想座標から1軸を廃止し4軸（経済・安全保障・価値観・
+      //   エネルギー）にした。旧設定の座標は廃止した軸（2番目の要素）を
+      //   除いて読み込み、エネルギー軸追加前の旧設定ではエネルギー軸に
+      //   初期値を補う（engine.normalizeIdeologyCoords に version を渡す）。
+      //   手動配分は変更しない。
+      version: 11, support: state.support,
       fixedVoteShares: state.fixedVoteShares,
       shohaFixedVoteShares: state.shohaFixedVoteShares,
       independentFixedVoteShares: state.independentFixedVoteShares,
@@ -168,8 +173,9 @@
     state.fixedVoteShares = fixedSettings.fixedVoteShares;
     state.shohaFixedVoteShares = fixedSettings.shohaFixedVoteShares;
     state.independentFixedVoteShares = fixedSettings.independentFixedVoteShares;
-    // 旧設定（4軸）の思想座標は、5軸目（エネルギー）に初期値を補って読み込む
-    state.ideologyCoords = engine.normalizeIdeologyCoords(c.ideologyCoords);
+    // 旧設定の思想座標は廃止した軸を除いて読み込む（エネルギー軸追加前の
+    // 旧設定ではエネルギー軸に初期値を補う）。判別には version が要る。
+    state.ideologyCoords = engine.normalizeIdeologyCoords(c.ideologyCoords, c.version);
     // 票の配分（version 10で自動配分＋手動調整に変更）。旧設定の
     // 譲る相手指定（voteTransfers）は、その相手への一本化配分として移行する。
     state.voteDistributions = engine.normalizeVoteDistributionSettings(c);

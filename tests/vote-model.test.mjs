@@ -51,34 +51,33 @@ check("無所属候補の固定票割合の初期値（現職70・前職60・元
   engine.independentFixedVoteShareDefault({ status: "前", isExtra: true }) === 60 &&
   engine.independentFixedVoteShareDefault({ status: "元" }) === 55 &&
   engine.independentFixedVoteShareDefault({ status: "新" }) === 40);
-check("思想座標の初期値（5軸・自民・立憲・希望・公明・共産・維新・社民・大地の8党）",
-  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.ldp) === "[-1,3,5,-3,-4]" &&
-  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.cdp) === "[3,1,-4,4,4]" &&
-  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.kibou) === "[1,-2,2,-2,3]" &&
-  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.komei) === "[2,1,-1,1,1]" &&
-  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.jcp) === "[5,4,-5,4,5]" &&
-  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.ishin) === "[-2,-4,3,-2,1]" &&
-  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.sdp) === "[4,3,-5,5,5]" &&
-  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.daichi) === "[2,4,-1,0,0]" &&
+check("思想座標の初期値（4軸・自民・立憲・希望・公明・共産・維新・社民・大地の8党）",
+  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.ldp) === "[-1,5,-3,-4]" &&
+  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.cdp) === "[3,-4,4,4]" &&
+  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.kibou) === "[1,2,-2,3]" &&
+  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.komei) === "[2,-1,1,1]" &&
+  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.jcp) === "[5,-5,4,5]" &&
+  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.ishin) === "[-2,3,-2,1]" &&
+  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.sdp) === "[4,-5,5,5]" &&
+  JSON.stringify(engine.DEFAULT_IDEOLOGY_COORDS.daichi) === "[2,-1,0,0]" &&
   !engine.DEFAULT_IDEOLOGY_COORDS.ind && !engine.DEFAULT_IDEOLOGY_COORDS.shoha);
-check("思想座標の軸ラベル（経済・市場介入・安全保障・価値観・エネルギー）",
+check("思想座標の軸ラベル（経済・安全保障・価値観・エネルギー）",
   JSON.stringify(engine.IDEOLOGY_AXES.map((a) => [a.name, a.negative, a.positive])) ===
     JSON.stringify([
       ["経済", "市場重視", "再分配"],
-      ["市場介入", "民間主導", "国家主導"],
       ["安全保障", "護憲", "改憲"],
       ["価値観", "保守", "リベラル"],
       ["エネルギー", "原発推進", "脱原発"]
     ]));
 check("エネルギー軸の初期値（自民-4・立憲+4・希望+3・公明+1・共産+5・維新+1・社民+5・大地0）",
-  engine.DEFAULT_IDEOLOGY_COORDS.ldp[4] === -4 &&
-  engine.DEFAULT_IDEOLOGY_COORDS.cdp[4] === 4 &&
-  engine.DEFAULT_IDEOLOGY_COORDS.kibou[4] === 3 &&
-  engine.DEFAULT_IDEOLOGY_COORDS.komei[4] === 1 &&
-  engine.DEFAULT_IDEOLOGY_COORDS.jcp[4] === 5 &&
-  engine.DEFAULT_IDEOLOGY_COORDS.ishin[4] === 1 &&
-  engine.DEFAULT_IDEOLOGY_COORDS.sdp[4] === 5 &&
-  engine.DEFAULT_IDEOLOGY_COORDS.daichi[4] === 0);
+  engine.DEFAULT_IDEOLOGY_COORDS.ldp[3] === -4 &&
+  engine.DEFAULT_IDEOLOGY_COORDS.cdp[3] === 4 &&
+  engine.DEFAULT_IDEOLOGY_COORDS.kibou[3] === 3 &&
+  engine.DEFAULT_IDEOLOGY_COORDS.komei[3] === 1 &&
+  engine.DEFAULT_IDEOLOGY_COORDS.jcp[3] === 5 &&
+  engine.DEFAULT_IDEOLOGY_COORDS.ishin[3] === 1 &&
+  engine.DEFAULT_IDEOLOGY_COORDS.sdp[3] === 5 &&
+  engine.DEFAULT_IDEOLOGY_COORDS.daichi[3] === 0);
 
 // 2. 固定票の効き方: 得票倍率 = 固定票割合 + 浮動票割合 × 支持率変化率
 check("固定票: 変化率1.0では固定票割合によらず倍率1.0（史実再現）",
@@ -229,62 +228,91 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
     roundTrip.independentFixedVoteShares["cand-c"] === 0);
 }
 
-// 2d. 思想座標の設定保存（5軸）と旧設定（4軸）の読み込み
+// 2d. 思想座標の設定保存（4軸）と旧設定の読み込み
 {
-  const five = engine.normalizeIdeologyCoords({
-    cdp: [1, 2, 3, 4, -5], ldp: [9, 0, 0, 0, 0]
-  });
-  check("設定保存: 5軸目のエネルギー軸が往復し、範囲外は-5〜+5に落とす",
-    JSON.stringify(five.cdp) === "[1,2,3,4,-5]" && five.ldp[0] === 5 &&
+  // 現行形式（version 11・4要素 [経済, 安全保障, 価値観, エネルギー]）の往復
+  const four = engine.normalizeIdeologyCoords({
+    cdp: [1, 3, 4, -5], ldp: [9, 0, 0, 0]
+  }, 11);
+  check("設定保存: version 11の4軸座標が往復し、範囲外は-5〜+5に落とす",
+    JSON.stringify(four.cdp) === "[1,3,4,-5]" && four.ldp[0] === 5 &&
     JSON.stringify(engine.normalizeIdeologyCoords(
-      JSON.parse(JSON.stringify(five)))) === JSON.stringify(five));
+      JSON.parse(JSON.stringify(four)), 11)) === JSON.stringify(four));
+  // 旧設定（version 10以前・5要素）は2番目の要素（廃止した軸）を除く
+  const old5 = engine.normalizeIdeologyCoords({
+    cdp: [1, 2, 3, 4, -5], ldp: [-1, 3, 5, -3, -4],
+    jcp: [5, 4, -5, 4, 5]
+  }, 10);
+  check("設定移行: 旧設定（5要素）では2番目の要素を除いて4軸にする",
+    JSON.stringify(old5.cdp) === "[1,3,4,-5]" &&
+    JSON.stringify(old5.ldp) === "[-1,5,-3,-4]" &&
+    JSON.stringify(old5.jcp) === "[5,-5,4,5]" &&
+    JSON.stringify(old5.kibou) === "[1,2,-2,3]");
+  // 旧設定（エネルギー軸追加前・version 7以前の4要素
+  // [経済, 廃止した軸, 安全保障, 価値観]）は2番目を除きエネルギーに初期値補完
   const old4 = engine.normalizeIdeologyCoords({
     ldp: [-1, 3, 5, -3], cdp: [0, 0, 0, 0], kibou: [1, -2, 2, -2]
-  });
-  check("設定移行: 旧設定（4軸）ではエネルギー軸に初期値を補う",
-    JSON.stringify(old4.ldp) === "[-1,3,5,-3,-4]" &&
-    JSON.stringify(old4.cdp) === "[0,0,0,0,4]" &&
-    JSON.stringify(old4.kibou) === "[1,-2,2,-2,3]" &&
-    JSON.stringify(old4.jcp) === "[5,4,-5,4,5]");
-  check("設定移行: 4軸上書きでも配分の重みは5軸（補った初期値）で計算される",
+  }, 7);
+  check("設定移行: 旧設定（エネルギー軸追加前の4要素）では2番目を除きエネルギーに初期値を補う",
+    JSON.stringify(old4.ldp) === "[-1,5,-3,-4]" &&
+    JSON.stringify(old4.cdp) === "[0,0,0,4]" &&
+    JSON.stringify(old4.kibou) === "[1,2,-2,3]" &&
+    JSON.stringify(old4.jcp) === "[5,-5,4,5]");
+  // 同じ4要素でも version で意味が変わる（現行形式を旧形式と誤認しない）
+  check("設定移行: 4要素配列はversionで判別する（version 11は現行、7は旧形式）",
+    JSON.stringify(engine.normalizeIdeologyCoords({ cdp: [1, 2, 3, 4] }, 11).cdp) ===
+      "[1,2,3,4]" &&
+    JSON.stringify(engine.normalizeIdeologyCoords({ cdp: [1, 2, 3, 4] }, 7).cdp) ===
+      "[1,3,4,4]");
+  check("設定移行: 旧形式（5要素・旧4要素）の上書きでも配分の重みは現行4軸で計算される",
     near(engine.transferRate("cdp", "jcp", {
-      ideologyCoords: { cdp: [3, 1, -4, 4], jcp: [5, 4, -5, 4] },
+      ideologyCoords: engine.normalizeIdeologyCoords({
+        cdp: [3, 1, -4, 4, 4], jcp: [5, 4, -5, 4, 5]
+      }, 10),
+      coalitionPairs: [], recommended: false
+    }), engine.transferRate("cdp", "jcp", {
+      coalitionPairs: [], recommended: false
+    }), 0.001) &&
+    near(engine.transferRate("cdp", "jcp", {
+      ideologyCoords: engine.normalizeIdeologyCoords({
+        cdp: [3, 1, -4, 4], jcp: [5, 4, -5, 4]
+      }, 7),
       coalitionPairs: [], recommended: false
     }), engine.transferRate("cdp", "jcp", {
       coalitionPairs: [], recommended: false
     }), 0.001));
 }
 
-// 3. 配分の重み（従来の配分の重み式）の自動計算（5軸RMS）
+// 3. 配分の重み（従来の配分の重み式）の自動計算（4軸RMS）
 {
   const rate = engine.transferRate("cdp", "jcp");
-  console.log(`  立憲→共産の配分の重み: ${rate.toFixed(1)}%（代表例・約67%）`);
-  check("配分の重み代表例: 立憲→共産は約67.1%（5軸RMS）", near(rate, 67.1, 0.5));
-  check("配分の重み: 距離は5軸差のRMS（立憲-共産で√3≈1.73）",
-    near(engine.ideologyDistance("cdp", "jcp"), Math.sqrt(15 / 5), 0.001));
-  check("配分の重み: 推薦関係の共産→立憲は+15で約82.1%（方向あり）",
-    near(engine.transferRate("jcp", "cdp"), rate + 15, 0.5) &&
-    near(engine.transferRate("jcp", "cdp"), 82.1, 0.5));
+  console.log(`  立憲→共産の配分の重み: ${rate.toFixed(1)}%（代表例・約70.9%）`);
+  check("配分の重み代表例: 立憲→共産は70.9%（4軸RMS）", near(rate, 70.9, 0.05));
+  check("配分の重み: 距離は4軸差のRMS（立憲-共産で√1.5≈1.22）",
+    near(engine.ideologyDistance("cdp", "jcp"), Math.sqrt(6 / 4), 0.001));
+  check("配分の重み: 推薦関係の共産→立憲は+15で上限85.0%（方向あり）",
+    near(engine.transferRate("jcp", "cdp"), 85.0, 0.05) &&
+    engine.transferRateDetail("jcp", "cdp").bonus === 15);
   const coalition = engine.transferRateDetail("ldp", "komei");
   const noBonus = engine.transferRate("ldp", "komei", {
     coalitionPairs: [], recommended: false
   });
   console.log(`  自民→公明の配分の重み: ${coalition.rate.toFixed(1)}%` +
     `（基礎${coalition.baseRate.toFixed(1)}%+連立・推薦15）`);
-  check("配分の重み代表例: 自民→公明は基礎約39.1%+15で約54.1%（上乗せは一度だけ）",
+  check("配分の重み代表例: 自民→公明は基礎約34.6%+15で約49.6%（上乗せは一度だけ）",
     coalition.coalition && coalition.bonus === 15 &&
-    near(coalition.distance, Math.sqrt(90 / 5), 0.001) &&
-    near(noBonus, 39.1, 0.5) && near(coalition.rate, 54.1, 0.5) &&
+    near(coalition.distance, Math.sqrt(86 / 4), 0.001) &&
+    near(noBonus, 34.6, 0.5) && near(coalition.rate, 49.6, 0.5) &&
     near(coalition.rate, noBonus + 15, 0.001));
   const kibouCdp = engine.transferRateDetail("kibou", "cdp");
   console.log(`  希望→立憲の配分の重み: ${kibouCdp.rate.toFixed(1)}%（上乗せなし）`);
-  check("配分の重み代表例: 希望→立憲は約40.2%（5軸RMS・上乗せなし）",
+  check("配分の重み代表例: 希望→立憲は約37.4%（4軸RMS・上乗せなし）",
     kibouCdp.bonus === 0 &&
-    near(kibouCdp.distance, Math.sqrt(86 / 5), 0.001) &&
-    near(kibouCdp.rate, 40.2, 0.5));
+    near(kibouCdp.distance, Math.sqrt(77 / 4), 0.001) &&
+    near(kibouCdp.rate, 37.4, 0.5));
   check("配分の重み: 連立・推薦の上乗せは上限85%",
     engine.transferRate("cdp", "sdp", {
-      ideologyCoords: { cdp: [0, 0, 0, 0, 0], sdp: [0, 0, 0, 0, 0] }
+      ideologyCoords: { cdp: [0, 0, 0, 0], sdp: [0, 0, 0, 0] }
     }) === 85);
   check("配分の重み: 同政党内は90%",
     engine.transferRate("cdp", "cdp") === 90 &&
@@ -296,11 +324,11 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
     engine.transferRate("ind", "ind") === 30);
   check("配分の重み: 座標を近づけると配分の重みが上がる（座標は変更可能）",
     engine.transferRate("ldp", "cdp", {
-      ideologyCoords: { ldp: [3, 1, -4, 4, 4] }
+      ideologyCoords: { ldp: [3, -4, 4, 4] }
     }) > engine.transferRate("ldp", "cdp"));
-  check("配分の重み: エネルギー軸だけ近づけても配分の重みが上がる（5軸目が効く）",
+  check("配分の重み: エネルギー軸だけ近づけても配分の重みが上がる（4軸目が効く）",
     engine.transferRate("ldp", "cdp", {
-      ideologyCoords: { ldp: [-1, 3, 5, -3, 4] },
+      ideologyCoords: { ldp: [-1, 5, -3, 4] },
       coalitionPairs: [], recommended: false
     }) > engine.transferRate("ldp", "cdp", {
       coalitionPairs: [], recommended: false
@@ -347,13 +375,13 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
       near(a.share / applied.totalShare, a.weight / applied.weightTotal, 1e-9)) &&
     near(allocOf(applied, jcp).share / allocOf(applied, ldp).share,
       allocOf(applied, jcp).weight / allocOf(applied, ldp).weight, 1e-9));
-  // 代表例: 千葉2区・樋口博康（立憲）撤退（重み合計約152%→合計80%へ比例縮小）
-  check("代表例: 千葉2区・樋口博康撤退は共産35.3/希望21.1/維新14.3/自民9.3/棄権20.0前後",
+  // 代表例: 千葉2区・樋口博康（立憲）撤退（重み合計約148%→合計80%へ比例縮小）
+  check("代表例: 千葉2区・樋口博康撤退は共産38.3/希望20.2/維新14.2/自民7.3/棄権20.0前後",
     district.districtName === "千葉第2区" && cdp.name === "樋口博康" &&
-    near(allocOf(applied, jcp).share, 35.3, 0.15) &&
-    near(allocOf(applied, kibou).share, 21.1, 0.15) &&
-    near(allocOf(applied, ishin).share, 14.3, 0.15) &&
-    near(allocOf(applied, ldp).share, 9.3, 0.15) &&
+    near(allocOf(applied, jcp).share, 38.3, 0.15) &&
+    near(allocOf(applied, kibou).share, 20.2, 0.15) &&
+    near(allocOf(applied, ishin).share, 14.2, 0.15) &&
+    near(allocOf(applied, ldp).share, 7.3, 0.15) &&
     near(applied.abstentionShare, 20.0, 0.15));
   check("自動配分: 思想座標が近い政党ほど配分が多い（共産>希望>維新>自民）",
     allocOf(applied, jcp).share > allocOf(applied, kibou).share &&
@@ -475,7 +503,7 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
     near(allocOf(over.voteDistributionsApplied[0], jcp).share, 50, 1e-9) &&
     near(allocOf(over.voteDistributionsApplied[0], ldp).share, 50, 1e-9));
   // 手動配分は思想座標を変更しても上書きされず、自動配分は追従する
-  const coordsMoved = { ideologyCoords: { cdp: [-5, -5, 5, -5, -5] } };
+  const coordsMoved = { ideologyCoords: { cdp: [-5, 5, -5, -5] } };
   const manualAfterCoords = engine.simulate(data, {
     withdrawn: { [cdp.id]: true }, ...coordsMoved,
     voteDistributions: { [cdp.id]: { manual: true, shares: { [jcp.id]: 50 } } }
@@ -507,19 +535,20 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
 
   // 配分先が後から不出馬になった場合
   // 自動配分: 残存候補で再計算し、上限80%を適用する（千葉2区で共産が
-  // 不出馬になると重み合計は約84.9%で、合計80%・棄権20%へ再正規化される）
+  // 不出馬になると重み合計は約77.3%で80%以下のため、配分率は重みのまま
+  // 変わらず、共産の分は棄権・白票になる）
   const autoRecipientGone = engine.simulate(data, {
     withdrawn: { [cdp.id]: true, [jcp.id]: true }
   });
   const cdpApplied = autoRecipientGone.voteDistributionsApplied
     .find((d) => d.fromCandidateId === cdp.id);
-  check("配分先不出馬（自動）: 残存候補で再計算し、重み合計80%超では合計80%・棄権20%へ再正規化",
+  check("配分先不出馬（自動）: 残存候補で再計算し、重み合計80%以下では配分率不変・その分は棄権",
     cdpApplied.allocations.every((a) => a.toCandidateId !== jcp.id) &&
-    cdpApplied.weightTotal > 80 && cdpApplied.normalized &&
-    near(cdpApplied.totalShare, 80, 1e-9) &&
-    near(cdpApplied.abstentionShare, 20, 1e-9) &&
+    near(cdpApplied.weightTotal, 77.3, 0.15) && !cdpApplied.normalized &&
+    near(cdpApplied.totalShare, cdpApplied.weightTotal, 1e-9) &&
+    near(cdpApplied.abstentionShare, 100 - cdpApplied.weightTotal, 1e-9) &&
     near(allocOf(cdpApplied, kibou).share,
-      allocOf(cdpApplied, kibou).weight * 80 / cdpApplied.weightTotal, 1e-9) &&
+      allocOf(cdpApplied, kibou).weight, 1e-9) &&
     allocOf(cdpApplied, kibou).share > allocOf(applied, kibou).share);
   // 自動配分で重み合計が80%超のままなら、残存候補へ再正規化される
   {
@@ -600,7 +629,7 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
     total(running) === 465 && running.tally.ldp.total === 281);
 }
 
-// 5. 設定保存・読み込み（version 10）と旧設定（譲る相手指定）の移行
+// 5. 設定保存・読み込み（version 11）と旧設定（譲る相手指定）の移行
 {
   const district = data.constituencies.find((d) =>
     d.candidates.some((c) => c.party === "cdp") &&
@@ -664,7 +693,7 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
 
   // 新形式の保存・読み込み往復と不正値の処理
   const saved = {
-    version: 10,
+    version: 11,
     voteDistributions: {
       [cdp.id]: { manual: true, shares: { [jcp.id]: 40, "someone-else": 10 } },
       "auto-candidate": { manual: false, shares: { [jcp.id]: 90 } },
@@ -674,7 +703,7 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
   };
   const roundTrip = engine.normalizeVoteDistributionSettings(
     JSON.parse(JSON.stringify(saved)));
-  check("設定保存: version 10の手動配分が往復し、自動配分はキーを持たない",
+  check("設定保存: version 11の手動配分が往復し、自動配分はキーを持たない",
     JSON.stringify(roundTrip[cdp.id]) ===
       JSON.stringify(saved.voteDistributions[cdp.id]) &&
     !("auto-candidate" in roundTrip));
