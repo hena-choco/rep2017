@@ -35,7 +35,7 @@ function buildPool(result, nominatingParties) {
     if (!dr.winner || elected.has(dr.winner.id)) continue;
     const prof = data.profiles[dr.winner.id];
     elected.set(dr.winner.id, {
-      name: dr.winner.name, house: "衆",
+      name: dr.winner.name, house: "衆", candidateId: dr.winner.id,
       group: engine.PARTY_TO_GROUP[dr.winner.party] || "shoha",
       tags: engine.traitTags(prof),
       wins: prof && typeof prof.houseWins === "number" ? prof.houseWins : null
@@ -45,7 +45,7 @@ function buildPool(result, nominatingParties) {
     if (elected.has(id)) continue;
     const prof = data.profiles[id];
     elected.set(id, {
-      name: w.entry.name, house: "衆",
+      name: w.entry.name, house: "衆", candidateId: id,
       group: engine.PARTY_TO_GROUP[w.party] || "shoha",
       tags: engine.traitTags(prof),
       wins: prof && typeof prof.houseWins === "number" ? prof.houseWins : null
@@ -57,7 +57,7 @@ function buildPool(result, nominatingParties) {
     if (!eligible.has(group)) continue;
     const prof = data.senateProfiles[m.id];
     pool.push({
-      name: m.name, house: "参", group,
+      name: m.name, house: "参", group, senateId: m.id,
       tags: engine.traitTags(prof),
       wins: prof && typeof prof.senateWins === "number" ? prof.senateWins : null
     });
@@ -181,8 +181,9 @@ check("旧形式の組閣行を正規化できる（由来不明は根拠表示�
   normalized[0].member === "安倍晋三" && normalized[0].source === "" &&
   normalized[1].source === "" && normalized[1].reason === "" &&
   normalized[2].member === "");
-check("設定保存は version 12 で組閣の根拠を含み、旧設定を正規化して読む",
-  app.includes("version: 12") &&
+check("設定保存は version 13 で組閣の根拠と同名別人区別用IDを含み、旧設定を正規化して読む",
+  app.includes("version: 13") &&
+  app.includes("memberCandidateId") &&
   app.includes("formationCabinet: state.formationCabinet") &&
   app.includes("engine.normalizeFormationCabinet(maybeExpand(formation))"));
 check("画面に自動提案の明記と再適用・空欄化ボタンがある",

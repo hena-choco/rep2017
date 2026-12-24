@@ -228,10 +228,15 @@ check("特性タグ代表例: 山添拓（弁護士・法務分野）／今井�
   tagsOf("山添拓").includes("弁護士") && tagsOf("山添拓").includes("法務分野") &&
   tagsOf("今井絵理子").includes("芸能・スポーツ経験"),
   `${tagsOf("山添拓").join("・")} / ${tagsOf("今井絵理子").join("・")}`);
-// 副大臣・政務官・首相補佐官・○○相秘書官は閣僚経験に数えない
-check("副大臣・政務官・首相補佐官は閣僚経験に数えない（世耕弘成・吉川貴盛）",
-  !tagsOf("世耕弘成").includes("閣僚経験") &&
+// 副大臣・政務官・首相補佐官・○○相秘書官は閣僚経験に数えない。
+// ただし史実内閣の参院閣僚（世耕弘成・中川雅治・松山政司）は、参院略歴が
+// 入閣前の記載でも閣僚経験タグが付く（世耕弘成は2016年8月から経済産業大臣
+// で再任。なお略歴に根拠がないため経済産業分野タグは付かない）。
+check("史実内閣の参院閣僚3人に閣僚経験タグが付く（世耕・中川・松山）",
+  ["世耕弘成", "中川雅治", "松山政司"]
+    .every((n) => tagsOf(n).includes("閣僚経験")) &&
   tagsOf("世耕弘成").includes("副大臣・政務官等経験") &&
+  !tagsOf("世耕弘成").includes("経済産業分野") &&
   !tagsOf("吉川貴盛").includes("閣僚経験"),
   `${tagsOf("世耕弘成").join("・")} / ${tagsOf("吉川貴盛").join("・")}`);
 // プロフィールのない引退・不出馬議員にはタグを付けない
@@ -250,9 +255,9 @@ for (const prof of poolProfiles) {
   if (!tags.length) noTagCount++;
   for (const t of tags) tagCounts[t] = (tagCounts[t] || 0) + 1;
 }
-check("特性タグ付与人数（714人中、閣僚経験113人・地方首長経験31人・タグなし31人）",
+check("特性タグ付与人数（714人中、閣僚経験116人・地方首長経験31人・タグなし31人）",
   poolProfiles.length === 714 &&
-  tagCounts["閣僚経験"] === 113 && tagCounts["地方首長経験"] === 31 &&
+  tagCounts["閣僚経験"] === 116 && tagCounts["地方首長経験"] === 31 &&
   tagCounts["首相経験"] === 4 && noTagCount === 31,
   JSON.stringify(tagCounts));
 
@@ -281,9 +286,9 @@ check("構成サマリー: 史実内閣は53ポスト・20人（衆16・参4）"
 check("構成サマリー: 史実内閣の平均年齢61.95歳（20人全員判明）",
   histSummary.ageKnown === 20 && Math.abs(histSummary.averageAge - 61.95) < 1e-9,
   `(平均=${histSummary.averageAge})`);
-check("構成サマリー: 閣僚経験者17人・初入閣3人（略歴判定、20人中）",
+check("構成サマリー: 閣僚経験者20人・初入閣0人（略歴判定、20人中）",
   histSummary.experienceJudged === 20 &&
-  histSummary.ministerExperienced === 17 && histSummary.firstTimeCabinet === 3,
+  histSummary.ministerExperienced === 20 && histSummary.firstTimeCabinet === 0,
   JSON.stringify(histSummary));
 // 判定できない人は分母から除く（プロフィールなし・年齢不明・プール外）
 const mixedSummary = engine.cabinetSummary([

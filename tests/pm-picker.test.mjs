@@ -48,12 +48,20 @@ for (const id of Object.keys(result.prWinners)) {
 }
 check("当選議員は465人",
   electedNames.length === 465, `(${electedNames.length}人)`);
-// 指名対象は衆院当選議員465人＋参議院議員242人＝707人
+// 指名対象は衆院当選議員465人＋参議院議員242人＝707人。
+// 人物の同一性は氏名ではなく候補者ID・参院IDで数える（同名の別人は
+// 別人として両方入り、参院→衆院転身者は参院側から除かれる。
+// 2017年は転身者0人のため707人のまま）。
 const senateNames = data.senateMembers.map((m) => m.name);
 const nomineeNames = [...electedNames, ...senateNames];
-check("首班指名の指名対象は衆465＋参242＝707人（同名重複なし）",
+const nomineeKeys = [
+  ...[...seen].map((id) => engine.personKey({ candidateId: id })),
+  ...data.senateMembers.map((m) => engine.personKey({ senateId: m.id })),
+];
+check("首班指名の指名対象は衆465＋参242＝707人（人物キーで重複なし）",
   senateNames.length === 242 && nomineeNames.length === 707 &&
-  new Set(nomineeNames).size === 707,
+  nomineeKeys.length === 707 && new Set(nomineeKeys).size === 707 &&
+  Object.keys(engine.SENATE_CANDIDATE_LINKS).length === 0,
   `(${electedNames.length}+${senateNames.length})`);
 // 参院議員の党首級は指名対象。非議員の党首・落選者は対象外
 check("片山虎之助・福島瑞穂・山口那津男（参院議員）は指名対象",
@@ -97,7 +105,8 @@ check("ピッカーフィルタ初期値は全政党・全会派",
 check("首班指名・決選投票のpoolは指名対象全員707人（政党で絞らない）",
   (app.match(/pool: nominees,/g) || []).length === 2 &&
   app.includes("function nomineeMembers(result)") &&
-  app.includes('if (m.house === "参") list.push(m);') &&
+  app.includes("engine.postElectionSenateMembers(") &&
+  app.includes("engine.dedupePersonPool(elected.concat(senate))") &&
   app.includes('data-pick-pm-vote') && app.includes('data-pick-pm-runoff'));
 
 // 参議院集計（cabinet.test.mjs と同じ区分）
@@ -189,7 +198,7 @@ check("参院過半数122票: 121票は決選投票、122票は第1回で決定�
   pmSenate121.senate.decisiveRound === 2 &&
   pmSenate122.senate.decisiveRound === 1 &&
   pmSenate122.senate.winner === "安倍晋三" &&
-  app.includes('pmGraphHtml("参議院 第1回投票", pm.senate.breakdown1, 242, 122)'),
+  app.includes('pmGraphHtml("参議院 第1回投票", pm.senate.breakdown1, senateTotal, 122, labelForKey)'),
   JSON.stringify(pmSenate121.senate.round1));
 // 勝者が参院議員で組閣母体に含まれない場合も首相ポストに置ける
 const formationYamaguchi = engine.suggestFormationCabinet({
@@ -254,18 +263,65 @@ check("決選投票の他党指名: 自民党が枝野幸男へ投票（150+200=
   JSON.stringify(pmRunoffLdp.house.runoff));
 
 // 設定保存・読み込みで投票先（参院議員・他党候補含む）を保持する
-check("設定保存・読み込みで投票先を保持（pmVotes/pmRunoffVotes往復・version 12）",
-  app.includes("version: 12") &&
-  app.includes("pmVotes: state.pmVotes, pmRunoffVotes: state.pmRunoffVotes") &&
+check("設定保存・読み込みで投票先を保持（氏名＋同名別人区別用ID往復・version 13）",
+  app.includes("version: 13") &&
+  app.includes("pmVotes: state.pmVotes, pmVoteIds: state.pmVoteIds") &&
+  app.includes("pmRunoffVotes: state.pmRunoffVotes, pmRunoffVoteIds: state.pmRunoffVoteIds") &&
   app.includes("state.pmVotes = c.pmVotes || {};") &&
-  app.includes("state.pmRunoffVotes = c.pmRunoffVotes || {};"));
+  app.includes("state.pmVoteIds = c.pmVoteIds || {};") &&
+  app.includes("state.pmRunoffVotes = c.pmRunoffVotes || {};") &&
+  app.includes("state.pmRunoffVoteIds = c.pmRunoffVoteIds || {};"));
 // 指名対象（衆院当選＋参院）である限り、保存済みの投票先は上書きされない
-check("参院議員への投票先はデフォルトで上書きされない",
-  app.includes("if (!state.pmVotes[g.id] || !nomineeNames[state.pmVotes[g.id]])"));
+check("参院議員への投票先はデフォルトで上書きされない（ID・一意な氏名で解決）",
+  app.includes("resolveVoteEntry(") &&
+  app.includes("state.pmVotes[g.id], state.pmVoteIds[g.id], nominees"));
 // 旧設定（version 11以前）の旧デフォルトだけを新デフォルトへ移行する
 check("旧設定移行: 旧デフォルト（谷畑孝・照屋寛徳）を破棄し手動選択は保持",
-  app.includes('if (state.pmVotes.ishin === "谷畑孝") delete state.pmVotes.ishin;') &&
-  app.includes('if (state.pmVotes.sdp === "照屋寛徳") delete state.pmVotes.sdp;'));
+  app.includes('if (state.pmVotes.ishin === "谷畑孝") {') &&
+  app.includes("delete state.pmVotes.ishin; delete state.pmVoteIds.ishin;") &&
+  app.includes('if (state.pmVotes.sdp === "照屋寛徳") {') &&
+  app.includes("delete state.pmVotes.sdp; delete state.pmVoteIds.sdp;"));
+
+// PM_LEADERS の全エントリが指名対象プール（無変更時の衆院当選議員＋
+// 参院議員）で自党区分として解決できるか。氏名表記のずれがあると
+// デフォルト投票先が黙って代替候補に落ちるため、ここで検出する。
+// 例外は比例北海道で落選し議席0の鈴木宗男のみ。
+{
+  const pmLeaders = Object.fromEntries(
+    [...app.match(/var PM_LEADERS = \{[^}]+\};/)[0]
+      .matchAll(/(\w+):\s*"([^"]+)"/g)].map((m) => [m[1], m[2]]));
+  const memberPartyGroup = Object.fromEntries(
+    [...app.match(/var MEMBER_PARTY_GROUP = \{[^}]+\};/)[0]
+      .matchAll(/"([^"]+)":\s*"([^"]+)"/g)].map((m) => [m[1], m[2]]));
+  const nomineePool = [];
+  const nomineeSeen = new Set();
+  for (const dr of result.districtResults) {
+    if (dr.winner && !nomineeSeen.has(dr.winner.id)) {
+      nomineeSeen.add(dr.winner.id);
+      nomineePool.push({ name: dr.winner.name,
+        group: engine.PARTY_TO_GROUP[dr.winner.party] || "shoha" });
+    }
+  }
+  for (const [id, w] of Object.entries(result.prWinners)) {
+    if (!nomineeSeen.has(id)) {
+      nomineeSeen.add(id);
+      nomineePool.push({ name: w.entry.name,
+        group: engine.PARTY_TO_GROUP[w.party] || "shoha" });
+    }
+  }
+  for (const m of data.senateMembers) {
+    nomineePool.push({ name: m.name,
+      group: memberPartyGroup[m.party] || "ind" });
+  }
+  const unresolvedLeaders = Object.entries(pmLeaders)
+    .filter(([g, name]) => !nomineePool.some(
+      (m) => m.name === name && m.group === g))
+    .map(([g, name]) => `${g}:${name}`);
+  check("PM_LEADERSが指名対象プールで自党区分として解決できる（既知の落選例外を除く）",
+    JSON.stringify(unresolvedLeaders) ===
+      JSON.stringify(["daichi:鈴木宗男"]),
+    `(未解決=${unresolvedLeaders.join(",") || "なし"})`);
+}
 
 console.log(ok ? "\n首班指名ピッカー検証: 全項目OK" : "\n首班指名ピッカー検証: NGあり");
 process.exit(ok ? 0 : 1);

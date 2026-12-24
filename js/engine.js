@@ -682,15 +682,132 @@
     { post: "東京オリンピック競技大会・東京パラリンピック競技大会担当大臣", name: "鈴木俊一", group: "ldp", candidateId: "iwate-2-1" }
   ];
 
-  // 閣僚エントリの人物キー。衆参714人の氏名に重複はないため氏名を主キーとし、
-  // 氏名がない場合は候補者ID・参院IDで識別する。空席は null。
-  function ministerKey(entry) {
+  // ---- 人物の同一性（同名別人・参院→衆院転身）----
+  // 氏名は人物キーにしない。2017年版には同名の別人がいる
+  // （金子恵美2人: 福島・無所属52歳と新潟・自民39歳、伊藤達也2人:
+  // 群馬・共産34歳と東京・自民56歳）ため、候補者ID・参院IDを優先し、
+  // IDのない旧形式データだけ氏名をフォールバックにする。
+  //
+  // 参院ID -> 候補者ID の対応表。参議院議員が衆院選へ転身した同一人物を
+  // 明示的に結び付けるためのもので、氏名の一致では決して自動対応させない
+  // （同名でも別人の場合があるため）。2017年は参院→衆院転身者が0人のため
+  // 空だが、仕組み自体は他年版と揃えて持ち、将来のデータ差し替えで
+  // 転身者が現れたらここへ1行追加するだけで、首班指名・決選投票・
+  // 組閣プールの重複排除と参院集計からの除外が効く。
+  var SENATE_CANDIDATE_LINKS = {};
+  var CANDIDATE_SENATE_LINKS = {};
+  Object.keys(SENATE_CANDIDATE_LINKS).forEach(function (senateId) {
+    CANDIDATE_SENATE_LINKS[SENATE_CANDIDATE_LINKS[senateId]] = senateId;
+  });
+  function linkedCandidateId(senateId) {
+    return (senateId && SENATE_CANDIDATE_LINKS[senateId]) || null;
+  }
+  function linkedSenateId(candidateId) {
+    return (candidateId && CANDIDATE_SENATE_LINKS[candidateId]) || null;
+  }
+
+  // 人物キー。候補者ID・参院IDを優先し、転身者は候補者ID側へ正規化する
+  // （参院議員として選ばれた布陣と衆院当選者としての布陣が同一人物になる）。
+  // IDのないエントリ・氏名文字列は "name:氏名"、空席は null。
+  // 組閣行の memberCandidateId / memberSenateId も同じIDとして扱う。
+  function personKey(entry) {
     if (!entry) return null;
+    if (typeof entry === "string") {
+      if (entry.indexOf("candidate:") === 0) return entry;
+      if (entry.indexOf("senate:") === 0) {
+        var linked = linkedCandidateId(entry.slice("senate:".length));
+        return linked ? "candidate:" + linked : entry;
+      }
+      if (entry.indexOf("name:") === 0) return entry;
+      return "name:" + entry;
+    }
+    var candidateId = entry.candidateId || entry.memberCandidateId;
+    if (candidateId) return "candidate:" + candidateId;
+    var senateId = entry.senateId || entry.memberSenateId;
+    if (senateId) {
+      var linkedId = linkedCandidateId(senateId);
+      return linkedId ? "candidate:" + linkedId : "senate:" + senateId;
+    }
+    if (entry.personKey) return personKey(entry.personKey);
     var name = entry.name || entry.member;
-    if (name) return "name:" + name;
-    if (entry.candidateId) return "candidate:" + entry.candidateId;
-    if (entry.senateId) return "senate:" + entry.senateId;
-    return null;
+    return name ? "name:" + name : null;
+  }
+  function hasPersonId(entry) {
+    return !!(entry && typeof entry === "object" &&
+      (entry.candidateId || entry.memberCandidateId ||
+       entry.senateId || entry.memberSenateId));
+  }
+  // 氏名だけで人物を引くのは、その氏名がプール内で一意な場合に限る。
+  // 同名の別人が複数いる場合は別人を取り違えないよう null を返す。
+  function resolveUniquePersonByName(pool, name) {
+    if (!name) return null;
+    var matches = (pool || []).filter(function (m) {
+      return m && (m.name || m.member) === name;
+    });
+    return matches.length === 1 ? matches[0] : null;
+  }
+  // プールの重複人物を1人に寄せる。転身者が衆院当選者と参院議員の両方に
+  // 現れる場合は衆院側（当選後の姿）を残し、同名の別人はIDが違うため
+  // 両方残る。並び順は最初に現れた位置を保つ。
+  function dedupePersonPool(pool) {
+    var indexByKey = {}, out = [];
+    (pool || []).forEach(function (m) {
+      if (!m) return;
+      var key = personKey(m);
+      if (!key) return;
+      if (!(key in indexByKey)) {
+        indexByKey[key] = out.length;
+        out.push(m);
+      } else if (out[indexByKey[key]].house === "参" && m.house === "衆") {
+        out[indexByKey[key]] = m;
+      }
+    });
+    return out;
+  }
+  // 当選候補者IDの集合（配列・Set・{candidateId:true}・当選者エントリ配列可）。
+  function electedCandidateIdSet(ids) {
+    var set = {};
+    if (!ids) return set;
+    if (typeof ids.forEach === "function") {
+      ids.forEach(function (id) {
+        if (!id) return;
+        if (typeof id === "object") {
+          if (id.candidateId) set[id.candidateId] = true;
+        } else {
+          set[id] = true;
+        }
+      });
+      return set;
+    }
+    Object.keys(ids).forEach(function (id) {
+      if (ids[id]) set[id] = true;
+    });
+    return set;
+  }
+  // 参院→衆院転身者が衆院に当選した場合、その人は参議院議員ではないため
+  // 参院側（首班指名の指名対象・組閣プール・参院集計）からは除外する。
+  // 落選した場合は参院議員として残る扱いとする（簡略化。2017年は該当0人）。
+  function isPostElectionSenateExcluded(entry, electedCandidateIds) {
+    if (!entry) return false;
+    var senateId = typeof entry === "string"
+      ? entry : (entry.senateId || entry.memberSenateId ||
+        // 参院議員データ（senateMembers）の id は参院IDそのもの
+        (entry.id && String(entry.id).indexOf("senate-") === 0
+          ? entry.id : null));
+    var candidateId = linkedCandidateId(senateId);
+    if (!candidateId) return false;
+    return !!electedCandidateIdSet(electedCandidateIds)[candidateId];
+  }
+  function postElectionSenateMembers(members, electedCandidateIds) {
+    var elected = electedCandidateIdSet(electedCandidateIds);
+    return (members || []).filter(function (m) {
+      return !isPostElectionSenateExcluded(m, elected);
+    });
+  }
+
+  // 閣僚エントリの人物キー（personKey と同じ。候補者ID・参院ID優先）。
+  function ministerKey(entry) {
+    return personKey(entry);
   }
 
   // 兼任者を1人として数えるための一意化（最初に現れたエントリを残す）。
@@ -852,13 +969,35 @@
     return null;
   }
 
-  // options: {posts:[ポスト名]（省略時は基本15ポスト）, winner:勝者氏名,
-  //   preCabinet:解散前内閣 [{post,name,...}],
+  // 組閣行へ人物を配置する。氏名（member）を主表示として保存し、同名の
+  // 別人を区別できるよう候補者ID・参院IDも併記する（旧設定にはIDがなく、
+  // その場合は氏名がプール内で一意なときに限り同一人物として扱う）。
+  function assignFormationRow(row, entry, source, reason) {
+    row.member = entry ? (entry.name || entry.member || "") : "";
+    row.source = source;
+    row.reason = reason;
+    var candidateId = entry && (entry.candidateId || entry.memberCandidateId);
+    var senateId = entry && (entry.senateId || entry.memberSenateId);
+    if (candidateId) row.memberCandidateId = candidateId;
+    else delete row.memberCandidateId;
+    if (senateId) row.memberSenateId = senateId;
+    else delete row.memberSenateId;
+    return row;
+  }
+
+  // options: {posts:[ポスト名]（省略時は基本15ポスト）,
+  //   winner:勝者（氏名・人物キー・プール要素のいずれか。同名の別人が
+  //     プールに複数いる場合は氏名だけでは特定できず首相ポストは空欄になるため、
+  //     呼び出し側はID付きの要素を渡す）,
+  //   preCabinet:解散前内閣 [{post,name,candidateId?,senateId?,...}],
   //   pool:組閣母体の当選衆院議員＋参院議員
-  //     [{name, group, house, tags, wins}],
+  //     [{name, group, house, tags, wins, candidateId?, senateId?}],
   //   nominatingParties:[groupId]（省略時は pool 全員が母体内とみなす）}
-  // 戻り値: [{post, member, source, reason}]
+  // 戻り値: [{post, member, memberCandidateId?, memberSenateId?, source, reason}]
   //   source: "winner"|"reappointed"|"suggested"|""（空欄）
+  // 人物の照合は候補者ID・参院IDを優先する。解散前内閣の氏名表記が
+  // プール側と違っていてもIDが一致すれば再任として引き継ぎ、表示は
+  // プール側の現在の氏名にする。同名でもIDが違う別人へは引き継がない。
   function suggestFormationCabinet(options) {
     options = options || {};
     var posts = (options.posts && options.posts.length
@@ -868,16 +1007,30 @@
       eligible = {};
       options.nominatingParties.forEach(function (g) { eligible[g] = true; });
     }
-    var poolByName = {};
-    var winnerEntry = null;
-    (options.pool || []).forEach(function (m) {
-      if (!m || !m.name) return;
-      if (options.winner && m.name === options.winner && !winnerEntry) {
-        winnerEntry = m;
-      }
-      if (eligible && !eligible[m.group]) return;
-      if (!poolByName[m.name]) poolByName[m.name] = m;
+    // 転身者の二重掲載（衆院当選者＋参院議員）を1人に寄せ、同名の別人は残す。
+    var poolAll = dedupePersonPool((options.pool || []).filter(function (m) {
+      return m && m.name;
+    }));
+    var poolList = poolAll.filter(function (m) {
+      return !eligible || eligible[m.group];
     });
+    var poolByKey = {};
+    poolList.forEach(function (m) { poolByKey[personKey(m)] = m; });
+    // 勝者の特定。ID付きなら人物キーで、氏名だけなら一意な場合に限る。
+    var winnerEntry = null;
+    if (options.winner) {
+      var winnerKey = personKey(options.winner);
+      if (winnerKey && winnerKey.indexOf("name:") !== 0) {
+        winnerEntry = poolAll.filter(function (m) {
+          return personKey(m) === winnerKey;
+        })[0] || null;
+      } else {
+        winnerEntry = resolveUniquePersonByName(poolAll,
+          typeof options.winner === "string"
+            ? options.winner
+            : (options.winner.name || options.winner.member));
+      }
+    }
     var rows = posts.map(function (post) {
       return { post: post, member: "", source: "", reason: "" };
     });
@@ -889,29 +1042,38 @@
     // 政党）に含まれない場合も、pool に含まれていれば首相ポストに置く
     // （他のポストの再任・自動提案は母体内の議員に限る）。
     var pmRow = rowByPost["内閣総理大臣"];
-    if (pmRow && options.winner && (poolByName[options.winner] || winnerEntry)) {
-      pmRow.member = options.winner;
-      pmRow.source = "winner";
-      pmRow.reason = "首班指名の勝者";
+    if (pmRow && winnerEntry) {
+      assignFormationRow(pmRow, winnerEntry, "winner", "首班指名の勝者");
     }
-    // 2. 解散前内閣から再任として引き継ぐ（同じポスト・兼任も含む）
+    // 2. 解散前内閣から再任として引き継ぐ（同じポスト・兼任も含む）。
+    // 照合はID優先で、IDのない旧形式の行だけ氏名の一意照合に落とす。
     (options.preCabinet || []).forEach(function (e) {
       if (!e || !e.post || e.post === "内閣総理大臣") return;
       var row = rowByPost[e.post];
-      var name = e.name || e.member;
-      if (!row || row.member || !name || !poolByName[name]) return;
-      row.member = name;
-      row.source = "reappointed";
-      row.reason = "再任（解散前内閣から引き継ぎ）";
+      if (!row || row.member) return;
+      var entry = null;
+      if (hasPersonId(e)) {
+        entry = poolByKey[personKey(e)] || null;
+      } else {
+        entry = resolveUniquePersonByName(poolList, e.name || e.member);
+      }
+      if (!entry) return;
+      assignFormationRow(row, entry, "reappointed",
+        "再任（解散前内閣から引き継ぎ）");
     });
-    // 3. 空いたポストへ専門タグで自動提案（重複配置なし）
+    // 3. 空いたポストへ専門タグで自動提案（同一人物の重複配置なし。
+    // 同名の別人同士はIDが違うため別ポストへそれぞれ提案できる）
     var used = {};
-    rows.forEach(function (row) { if (row.member) used[row.member] = true; });
-    var poolList = Object.keys(poolByName).map(function (n) { return poolByName[n]; });
+    rows.forEach(function (row) {
+      var key = personKey(row);
+      if (row.member && key) used[key] = true;
+    });
     rows.forEach(function (row) {
       if (row.member || row.post === "内閣総理大臣") return;
       var tag = formationPreferredTag(row.post);
-      var candidates = poolList.filter(function (m) { return !used[m.name]; })
+      var candidates = poolList.filter(function (m) {
+          return !used[personKey(m)];
+        })
         .map(function (m) {
           var tags = m.tags || [];
           var tagMatch = !!(tag && tags.indexOf(tag) >= 0);
@@ -930,27 +1092,44 @@
           var ha = a.member.house === "参" ? 1 : 0;
           var hb = b.member.house === "参" ? 1 : 0;
           if (ha !== hb) return ha - hb;
-          return String(a.member.name).localeCompare(String(b.member.name), "ja");
+          var byName = String(a.member.name)
+            .localeCompare(String(b.member.name), "ja");
+          if (byName) return byName;
+          return String(personKey(a.member))
+            .localeCompare(String(personKey(b.member)));
         });
       if (!candidates.length) return;
       var chosen = candidates[0];
-      row.member = chosen.member.name;
-      row.source = "suggested";
-      row.reason = "自動提案（" +
+      assignFormationRow(row, chosen.member, "suggested",
+        "自動提案（" +
         (chosen.tagMatch ? tag + "タグ一致" : "") +
         (chosen.tagMatch && chosen.minister ? "・" : "") +
-        (chosen.minister ? "閣僚経験者" : "") + "）";
-      used[row.member] = true;
+        (chosen.minister ? "閣僚経験者" : "") + "）");
+      used[personKey(chosen.member)] = true;
     });
     return rows;
   }
 
   // 「空欄に戻す」: 首相（勝者）以外を空欄化する。ポスト自体は残す。
+  // winner は氏名・人物キー・プール要素のいずれでもよい（ID付き要素なら
+  // 同名の別人のうち勝者本人を首相ポストへ残す）。
   function clearFormationCabinet(rows, winner) {
+    var winnerEntry = null;
+    if (winner && typeof winner === "object") {
+      winnerEntry = winner;
+    } else if (winner) {
+      var winnerKey = personKey(winner);
+      winnerEntry = (rows || []).filter(function (row) {
+        return row && row.member && personKey(row) === winnerKey;
+      })[0] || null;
+      if (!winnerEntry && winnerKey.indexOf("name:") === 0) {
+        winnerEntry = { name: winner };
+      }
+    }
     return (rows || []).map(function (row) {
-      if (row && row.post === "内閣総理大臣" && winner) {
-        return { post: row.post, member: winner,
-                 source: "winner", reason: "首班指名の勝者" };
+      if (row && row.post === "内閣総理大臣" && winnerEntry) {
+        return assignFormationRow({ post: row.post }, winnerEntry,
+          "winner", "首班指名の勝者");
       }
       return { post: row && row.post, member: "", source: "", reason: "" };
     });
@@ -958,18 +1137,32 @@
 
   // 旧設定の組閣行（source/reason なし）も壊れず読めるよう正規化する。
   // 由来不明の配置は手動扱いにせず、根拠表示なし（source:""）のまま残す。
+  // 同名別人の区別用ID（memberCandidateId / memberSenateId。旧形式の
+  // candidateId / senateId 表記も受ける）は氏名と併せて保持し、
+  // 空席行では落とす。
   var FORMATION_SOURCES = ["winner", "reappointed", "suggested", "manual", ""];
   function normalizeFormationCabinet(rows) {
     if (!Array.isArray(rows)) return rows;
     return rows.filter(function (row) { return row && row.post; })
       .map(function (row) {
         var source = FORMATION_SOURCES.indexOf(row.source) >= 0 ? row.source : "";
-        return {
+        var member = typeof row.member === "string" ? row.member
+          : (typeof row.name === "string" ? row.name : "");
+        var out = {
           post: row.post,
-          member: typeof row.member === "string" ? row.member : "",
-          source: row.member ? source : "",
-          reason: row.member && typeof row.reason === "string" ? row.reason : ""
+          member: member,
+          source: member ? source : "",
+          reason: member && typeof row.reason === "string" ? row.reason : ""
         };
+        var candidateId = row.memberCandidateId || row.candidateId;
+        var senateId = row.memberSenateId || row.senateId;
+        if (member && typeof candidateId === "string" && candidateId) {
+          out.memberCandidateId = candidateId;
+        }
+        if (member && typeof senateId === "string" && senateId) {
+          out.memberSenateId = senateId;
+        }
+        return out;
       });
   }
 
@@ -1032,12 +1225,46 @@
     ["環境分野", /環境/]
   ];
 
-  // profile: {career} を含むプロフィール（候補者・参院とも可）。
-  // 戻り値: 特性タグの配列（表示順）。略歴がなければ空配列。
+  // 解散時点の史実内閣の閣僚。参院議員の略歴は直近の参院選時点の
+  // 記載で入閣前のものがあるため、略歴に閣僚ポストがなくても閣僚経験者
+  // として扱う（2009・2026年版と同じ扱い）。照合は候補者ID・参院IDを
+  // 優先し、同名の別人へ閣僚経験タグを付けない。氏名表記が違っていても
+  // IDが一致すれば本人として扱い、IDのないプロフィールだけ氏名で引く。
+  var HISTORICAL_MINISTER_CANDIDATE_IDS = {};
+  var HISTORICAL_MINISTER_SENATE_IDS = {};
+  var HISTORICAL_MINISTER_NAMES = {};
+  HISTORICAL_CABINET.forEach(function (e) {
+    if (e.candidateId) HISTORICAL_MINISTER_CANDIDATE_IDS[e.candidateId] = true;
+    if (e.senateId) HISTORICAL_MINISTER_SENATE_IDS[e.senateId] = true;
+    if (e.name) HISTORICAL_MINISTER_NAMES[e.name] = true;
+  });
+  function isHistoricalMinister(profile) {
+    if (!profile) return false;
+    var candidateId = profile.candidateId || profile.memberCandidateId;
+    var senateId = profile.senateId || profile.memberSenateId;
+    if (candidateId || senateId) {
+      return !!((candidateId &&
+                  HISTORICAL_MINISTER_CANDIDATE_IDS[candidateId]) ||
+                (senateId && HISTORICAL_MINISTER_SENATE_IDS[senateId]) ||
+                // 転身者: 参院閣僚が衆院候補者として現れた場合も本人
+                (candidateId && linkedSenateId(candidateId) &&
+                  HISTORICAL_MINISTER_SENATE_IDS[linkedSenateId(candidateId)]) ||
+                (senateId && linkedCandidateId(senateId) &&
+                  HISTORICAL_MINISTER_CANDIDATE_IDS[linkedCandidateId(senateId)]));
+    }
+    return !!(profile.name && HISTORICAL_MINISTER_NAMES[profile.name]);
+  }
+
+  // profile: {name, career} を含むプロフィール（候補者・参院とも可）。
+  // 戻り値: 特性タグの配列（表示順）。略歴がなければ空配列
+  // （ただし史実内閣の閣僚は閣僚経験タグのみ付く）。
   function traitTags(profile) {
     var tokens = careerTokens(profile && profile.career);
-    if (!tokens.length) return [];
     var has = {};
+    if (isHistoricalMinister(profile))
+      has["閣僚経験"] = true;
+    if (!tokens.length)
+      return has["閣僚経験"] ? ["閣僚経験"] : [];
     function anyToken(re) {
       return tokens.some(function (t) { return re.test(t); });
     }
@@ -1092,14 +1319,16 @@
   }
 
   // 内閣の構成サマリー（事実の集計のみ。点数化せず、選挙結果にも影響しない）。
-  // lineup: [{post, name|member, ...}]（兼任者は1人として数える）
+  // lineup: [{post, name|member, candidateId?, senateId?,
+  //   memberCandidateId?, memberSenateId?}]（兼任者は人物キーで1人として
+  //   数え、同名の別人はIDが違えば別人として数える）
   // lookup: (entry) -> {age, house:"衆"|"参", tags:[...], profileKnown:bool} | null
   //   age が数値でない人は平均年齢の分母から除く。profileKnown が false の人は
   //   閣僚経験・初入閣の判定対象から除く（判定できない項目は数えない）。
   // 性別はデータにないため集計しない。
   function cabinetSummary(lineup, lookup) {
     var people = uniqueMinisters(lineup).filter(function (e) {
-      return e && (e.name || e.member);
+      return e && personKey(e);
     });
     var summary = {
       posts: (lineup || []).length,
@@ -1137,23 +1366,48 @@
     return summary;
   }
 
+  // 首班指名の投票先の正規化。投票先は氏名文字列（旧形式）のほか、
+  // 人物キー文字列（"candidate:..." / "senate:..."）やID付き要素でも
+  // 渡せる。ID付きの投票は同名の別人と合算せず別人として数え、
+  // 転身者は候補者ID側へ正規化される。氏名だけの投票は従来どおり
+  // 氏名そのものをキーとする（旧設定・旧テストとの互換）。
+  function pmVoteKey(vote) {
+    if (!vote) return null;
+    if (typeof vote === "object") {
+      var key = personKey(vote);
+      return key && key.indexOf("name:") === 0 ? key.slice("name:".length) : key;
+    }
+    var s = String(vote);
+    if (s.indexOf("candidate:") === 0 || s.indexOf("senate:") === 0) {
+      return personKey(s);
+    }
+    if (s.indexOf("name:") === 0) return s.slice("name:".length);
+    return s;
+  }
+
   /**
    * 首班指名選挙の計算。
    * houseTally / senateTally: {groupId: 議席数}
-   * votes: {groupId: 投票先候補者名}（第1回投票）
-   * runoffVotes: {groupId: 投票先候補者名}（決選投票。省略時は第1回と同じで、
+   *   senateTally は転身当選者を除いた参院集計を渡す想定
+   *   （postElectionSenateMembers で除外する。2017年は該当0人で242人）。
+   * votes: {groupId: 投票先}（第1回投票。投票先は氏名・人物キー・ID付き要素）
+   * runoffVotes: {groupId: 投票先}（決選投票。省略時は第1回と同じで、
    *   脱落候補へ投票した政党は棄権として扱う）
    * 過半数は衆議院233（定数465）・参議院122（実数242人）。過半数に届かなければ上位2名の決選投票で
    * 相対多数により決める。両院で結果が異なれば憲法の規定により衆議院の議決が優先する。
    * 戻り値: {house: {round1, runoff, winner, decisiveRound},
    *          senate: 同様, winner, nominatingParties}
+   *   得票のキーは投票先の正規化キー（氏名投票なら氏名、ID投票なら人物キー）。
    * nominatingParties は、衆議院の決定的な投票で勝者を指名した政党（組閣の母体）。
    */
   function pmElection(houseTally, senateTally, votes, runoffVotes) {
+    function voteOf(voteMap, g) {
+      return pmVoteKey(voteMap && voteMap[g]);
+    }
     function count(tally, voteMap, allowed) {
       var totals = {};
       Object.keys(tally || {}).forEach(function (g) {
-        var cand = voteMap && voteMap[g];
+        var cand = voteOf(voteMap, g);
         if (!cand || !(tally[g] > 0)) return;
         if (allowed && allowed.indexOf(cand) < 0) return; // 脱落候補への投票は棄権
         totals[cand] = (totals[cand] || 0) + tally[g];
@@ -1166,7 +1420,7 @@
       var out = {};
       Object.keys(tally || {}).forEach(function (g) {
         if (!(tally[g] > 0)) return;
-        var cand = voteMap && voteMap[g];
+        var cand = voteOf(voteMap, g);
         var key = cand && (!allowed || allowed.indexOf(cand) >= 0) ? cand : "棄権";
         if (!out[key]) out[key] = { total: 0, byParty: {} };
         out[key].total += tally[g];
@@ -1204,12 +1458,13 @@
     var winner = house.winner; // 衆議院の優越
     var decisiveVotes = {};
     Object.keys(houseTally || {}).forEach(function (g) {
-      decisiveVotes[g] = house.decisiveRound === 2
+      decisiveVotes[g] = pmVoteKey(house.decisiveRound === 2
         ? ((runoffVotes && runoffVotes[g]) || (votes && votes[g]))
-        : (votes && votes[g]);
+        : (votes && votes[g]));
     });
     var nominatingParties = Object.keys(houseTally || {}).filter(function (g) {
-      return houseTally[g] > 0 && decisiveVotes && decisiveVotes[g] === winner;
+      return houseTally[g] > 0 && decisiveVotes[g] &&
+        decisiveVotes[g] === winner;
     });
     return { house: house, senate: senate, winner: winner, nominatingParties: nominatingParties };
   }
@@ -1599,6 +1854,16 @@
     PARTY_TO_GROUP: PARTY_TO_GROUP,
     HISTORICAL_CABINET: HISTORICAL_CABINET,
     HISTORICAL_MINISTER_COUNT: HISTORICAL_MINISTER_COUNT,
+    SENATE_CANDIDATE_LINKS: SENATE_CANDIDATE_LINKS,
+    CANDIDATE_SENATE_LINKS: CANDIDATE_SENATE_LINKS,
+    linkedCandidateId: linkedCandidateId,
+    linkedSenateId: linkedSenateId,
+    personKey: personKey,
+    hasPersonId: hasPersonId,
+    resolveUniquePersonByName: resolveUniquePersonByName,
+    dedupePersonPool: dedupePersonPool,
+    isPostElectionSenateExcluded: isPostElectionSenateExcluded,
+    postElectionSenateMembers: postElectionSenateMembers,
     ministerKey: ministerKey,
     uniqueMinisters: uniqueMinisters,
     splitCabinetPost: splitCabinetPost,
@@ -1613,7 +1878,9 @@
     normalizeFormationCabinet: normalizeFormationCabinet,
     correction: correction,
     traitTags: traitTags,
+    isHistoricalMinister: isHistoricalMinister,
     cabinetSummary: cabinetSummary,
+    pmVoteKey: pmVoteKey,
     pmElection: pmElection,
     PM_COALITION_DEFAULTS: PM_COALITION_DEFAULTS,
     DEFAULT_FIXED_VOTE_SHARES: DEFAULT_FIXED_VOTE_SHARES,
