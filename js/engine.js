@@ -25,15 +25,17 @@
  *     重み = 5 + 70 × exp(-(距離÷5)²)（%）、距離は5軸差のRMS。
  *   連立相手・推薦関係なら+15（上限85）、同政党内は90、
  *   無所属・諸派が関わる場合は一律30。
- *   重みの合計が100%を超える場合のみ比例縮小して合計100%とし（棄権0%）、
- *   合計が100%以下の場合はそのまま配分して残りを棄権・白票として消す。
- *   配分先ごとに手動調整もでき（合計100%まで）、手動配分は思想座標の
- *   変更で上書きされない。自動配分のままなら座標変更に追従する。
+ *   自動配分は合計80%を上限とし、最低20%は棄権・白票として消す。
+ *   重みの合計が80%を超える場合は配分比率を保ったまま比例縮小して
+ *   合計80%とし、合計が80%以下の場合はそのまま配分して残りを棄権・
+ *   白票として消す（例: 重み合計60%なら配分合計60%・棄権40%）。
+ *   配分先ごとに手動調整もでき（合計100%まで、一本化も可能）、手動配分は
+ *   思想座標の変更で上書きされない。自動配分のままなら座標変更に追従する。
  *   複数候補が撤退した場合はそれぞれ独立に配分して合算する。
  *   配分先が後から不出馬になった場合、自動配分は残存候補で再計算する
- *   （重み合計が100%超なら再正規化され、100%以下なら残存候補の配分率は
- *   変わらず、その分は棄権になる）。手動配分は再正規化せず、その分は
- *   棄権扱いになる。
+ *   （上限80%を適用。重み合計が80%超なら再正規化され、80%以下なら
+ *   残存候補の配分率は変わらず、その分は棄権になる）。手動配分は
+ *   再正規化せず、その分は棄権扱いになる。
  *
  * 候補者補正係数 correction(candidate, profile):
  *   1.00 を基準に、現職(前)+0.08 / 元職(元)+0.04、当選回数×0.01 (上限10回)、
@@ -144,6 +146,10 @@
   // 連立相手のデフォルト（史実の自民＋公明）。UIからは解散前内閣に閣僚を
   // 出している政党同士の組み合わせが coalitionPairs として渡される。
   var DEFAULT_COALITION_PAIRS = [["ldp", "komei"]];
+
+  // 自動配分の合計の上限（%）。残り（最低20%）は棄権・白票になる。
+  // 手動配分には適用せず、合計100%まで配分できる。
+  var AUTO_DISTRIBUTION_CAP = 80;
 
   // 候補者プロフィールの推薦・支持表記（例: "公明", "共産/社民"）と表示区分の対応。
   var RECOMMENDATION_ALIASES = {
@@ -499,12 +505,15 @@
    * remainingCandidates: 同じ選挙区で出馬している残りの候補者（実効政党）。
    * setting: 手動配分設定（normalizeVoteDistributionSetting の形）または
    *   null/省略（自動配分）。
-   * 自動配分: 各残存候補への重み（autoTransferRateDetail）をそのまま配分率
-   *   とし、重み合計が100%を超える場合のみ比例縮小して合計100%にする
-   *   （棄権0%）。合計が100%以下なら残りが棄権・白票になる。
+   * 自動配分: 各残存候補への重み（autoTransferRateDetail）を配分比率とし、
+   *   合計は AUTO_DISTRIBUTION_CAP（80%）を上限とする。重み合計が80%を
+   *   超える場合は比率を保ったまま比例縮小して合計80%にし（棄権20%）、
+   *   合計が80%以下なら重みをそのまま配分率として残りが棄権・白票になる。
    * 手動配分: shares の配分率をそのまま使い（載っていない候補は0%）、
-   *   残存候補にいない配分先（後から不出馬・他選挙区へ移動など）の分は
-   *   再正規化せず棄権扱いにする。合計が100%を超える場合は比例縮小する。
+   *   合計100%まで配分できる。残存候補にいない配分先（後から不出馬・
+   *   他選挙区へ移動など）の分は再正規化せず棄権扱いにする。
+   *   合計が100%を超える場合は比例縮小する。旧設定移行分（shares の値が
+   *   null）は従来どおりその相手への重み分を配分し、上限80%は適用しない。
    * 戻り値: {manual, allocations: [{toCandidateId, party, weight, autoShare,
    *   share, coalition, recommended, reason, distance}],
    *   weightTotal, totalShare, abstentionShare, unavailableShare, normalized}
@@ -521,8 +530,8 @@
       return autoTransferRateDetail(fromCandidate, toCand, profiles, options);
     });
     var weightTotal = details.reduce(function (a, d) { return a + d.rate; }, 0);
-    var normalized = weightTotal > 100;
-    var autoFactor = normalized ? 100 / weightTotal : 1;
+    var normalized = weightTotal > AUTO_DISTRIBUTION_CAP;
+    var autoFactor = normalized ? AUTO_DISTRIBUTION_CAP / weightTotal : 1;
     var manualSetting = normalizeVoteDistributionSetting(setting, fromCandidate.id);
     var allocations = remaining.map(function (toCand, i) {
       var detail = details[i];
@@ -1323,7 +1332,8 @@
 
     // 票の配分: 不出馬候補の予測得票率を、同じ選挙区で出馬している残りの
     // 候補者全員へ思想座標の近さに応じて配分し、各候補に上乗せする
-    // （配分されなかった残りは棄権・白票として消える）。
+    // （自動配分は合計80%まで、配分されなかった残りは棄権・白票として
+    // 消える。手動配分は合計100%まで）。
     // 手動配分が設定された候補者はその配分率を使う。複数候補が撤退した
     // 場合はそれぞれ独立に配分して合算する（撤退候補同士では受け渡さず、
     // 配分の原資に他の撤退候補からの上乗せは含めない）。
@@ -1583,6 +1593,7 @@
     IDEOLOGY_AXES: IDEOLOGY_AXES,
     DEFAULT_IDEOLOGY_COORDS: DEFAULT_IDEOLOGY_COORDS,
     DEFAULT_COALITION_PAIRS: DEFAULT_COALITION_PAIRS,
+    AUTO_DISTRIBUTION_CAP: AUTO_DISTRIBUTION_CAP,
     fixedVoteShare: fixedVoteShare,
     independentFixedVoteShareDefault: independentFixedVoteShareDefault,
     candidateFixedVoteShare: candidateFixedVoteShare,

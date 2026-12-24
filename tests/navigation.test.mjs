@@ -121,6 +121,8 @@ const candidates = section("candidates");
 check("候補者調整: 説明が自動配分方式で、譲る相手選択の文言が残っていない",
   candidates.includes("票の配分") &&
   candidates.includes("残り候補全員へ思想座標の近さで自動配分") &&
+  candidates.includes("合計80%まで、残りは棄権・白票") &&
+  candidates.includes("手動は合計100%まで") &&
   !candidates.includes("票を譲る相手") &&
   !app.includes("data-transfer-to"));
 check("候補者調整: 配分内訳・棄権分・配分先ごとのスライダー・自動配分に戻すボタンがある",
@@ -129,7 +131,8 @@ check("候補者調整: 配分内訳・棄権分・配分先ごとのスライ�
   app.includes("data-distribution-summary") &&
   app.includes("棄権・白票") &&
   app.includes("自動配分に戻す") &&
-  app.includes("合計100%まで"));
+  app.includes("自動配分は合計80%まで、残りは棄権・白票です") &&
+  app.includes("手動では合計100%まで"));
 
 // 8. スタイル: 切替タブ・2段構成（強調はヘッダー紺）
 check("スタイル: 速報／結果切替と2段構成の区切りがある",

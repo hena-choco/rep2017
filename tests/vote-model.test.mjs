@@ -330,16 +330,31 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
       const to = district.candidates.find((c) => c.id === a.toCandidateId);
       return `${to.name}（${to.party}）${a.share.toFixed(1)}%`;
     }).join(" / ") + ` / 棄権・白票${applied.abstentionShare.toFixed(1)}%`);
-  check("自動配分: 残存候補全員が配分先になり、合計は100%以下・棄権分と合わせて100%",
+  check("自動配分: 残存候補全員が配分先になり、合計は80%以下・棄権分20%以上で合わせて100%",
     moved.voteDistributionsApplied.length === 1 && !applied.manual &&
     applied.allocations.length === district.candidates.length - 1 &&
-    applied.totalShare <= 100 + 1e-9 &&
+    applied.totalShare <= 80 + 1e-9 && applied.abstentionShare >= 20 - 1e-9 &&
     near(applied.totalShare + applied.abstentionShare, 100, 1e-9));
-  check("自動配分: 重み合計が100%超のときは比例縮小して合計100%・棄権0%",
-    applied.weightTotal > 100 && applied.normalized &&
-    near(applied.totalShare, 100, 1e-9) && near(applied.abstentionShare, 0, 1e-9) &&
+  check("自動配分: 上限は80%（AUTO_DISTRIBUTION_CAP）",
+    engine.AUTO_DISTRIBUTION_CAP === 80);
+  check("自動配分: 重み合計が80%超のときは比例縮小して合計80%・棄権20%",
+    applied.weightTotal > 80 && applied.normalized &&
+    near(applied.totalShare, 80, 1e-9) && near(applied.abstentionShare, 20, 1e-9) &&
     applied.allocations.every((a) =>
-      near(a.share, a.weight * 100 / applied.weightTotal, 1e-9)));
+      near(a.share, a.weight * 80 / applied.weightTotal, 1e-9)));
+  check("自動配分: 配分比率は重みの比率のまま（比例縮小しても不変）",
+    applied.allocations.every((a) =>
+      near(a.share / applied.totalShare, a.weight / applied.weightTotal, 1e-9)) &&
+    near(allocOf(applied, jcp).share / allocOf(applied, ldp).share,
+      allocOf(applied, jcp).weight / allocOf(applied, ldp).weight, 1e-9));
+  // 代表例: 千葉2区・樋口博康（立憲）撤退（重み合計約152%→合計80%へ比例縮小）
+  check("代表例: 千葉2区・樋口博康撤退は共産35.3/希望21.1/維新14.3/自民9.3/棄権20.0前後",
+    district.districtName === "千葉第2区" && cdp.name === "樋口博康" &&
+    near(allocOf(applied, jcp).share, 35.3, 0.15) &&
+    near(allocOf(applied, kibou).share, 21.1, 0.15) &&
+    near(allocOf(applied, ishin).share, 14.3, 0.15) &&
+    near(allocOf(applied, ldp).share, 9.3, 0.15) &&
+    near(applied.abstentionShare, 20.0, 0.15));
   check("自動配分: 思想座標が近い政党ほど配分が多い（共産>希望>維新>自民）",
     allocOf(applied, jcp).share > allocOf(applied, kibou).share &&
     allocOf(applied, kibou).share > allocOf(applied, ishin).share &&
@@ -354,19 +369,38 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
   check("自動配分: 撤退候補自身は結果に現れず、総議席465を維持",
     !moved.candResult[cdp.id] && total(moved) === 465);
 
-  // 重み合計が100%以下の場合はそのまま配分し、残りが棄権になる（正規化しない）
+  // 重み合計が80%以下の場合はそのまま配分し、残りが棄権になる（正規化しない）
   {
     const eff = engine.effectiveVoteDistribution(
       { id: "from", party: "ldp" },
       [{ id: "a", party: "cdp" }, { id: "b", party: "jcp" }],
       null, data.profiles, {});
-    check("自動配分: 重み合計100%以下では比例拡大せず、残りが棄権になる",
-      eff.weightTotal < 100 && !eff.normalized &&
+    check("自動配分: 重み合計80%以下では比例拡大せず重みどおり配分し、残りが棄権になる",
+      eff.weightTotal < 80 && !eff.normalized &&
       near(eff.totalShare, eff.weightTotal, 1e-9) &&
       near(eff.abstentionShare, 100 - eff.weightTotal, 1e-9) &&
       eff.allocations.every((a) => near(a.share, a.weight, 1e-9)));
+    // 重み合計60%（無所属・諸派への一律30%×2）なら配分合計60%・棄権40%
+    const sixty = engine.effectiveVoteDistribution(
+      { id: "from", party: "cdp" },
+      [{ id: "a", party: "ind" }, { id: "b", party: "hrp" }],
+      null, data.profiles, {});
+    check("自動配分: 重み合計60%なら配分合計60%・棄権40%（上限まで拡大しない）",
+      near(sixty.weightTotal, 60, 1e-9) && !sixty.normalized &&
+      near(sixty.totalShare, 60, 1e-9) &&
+      near(sixty.abstentionShare, 40, 1e-9) &&
+      sixty.allocations.every((a) => near(a.share, 30, 1e-9)));
+    // 配分先が同政党内1人だけ（重み90%）でも合計80%・棄権20%に収まる
+    const sameParty = engine.effectiveVoteDistribution(
+      { id: "from", party: "cdp" },
+      [{ id: "a", party: "cdp" }],
+      null, data.profiles, {});
+    check("自動配分: 同政党内（重み90%）でも合計80%・棄権20%",
+      near(sameParty.weightTotal, 90, 1e-9) && sameParty.normalized &&
+      near(sameParty.allocations[0].share, 80, 1e-9) &&
+      near(sameParty.abstentionShare, 20, 1e-9));
   }
-  // 全選挙区・全候補者で自動配分の合計が100%を超えない
+  // 全選挙区・全候補者で自動配分の合計が80%を超えず、棄権分は20%以上
   {
     let allOk = true;
     for (const d of data.constituencies) {
@@ -374,14 +408,19 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
         const eff = engine.effectiveVoteDistribution(
           c, d.candidates.filter((x) => x.id !== c.id),
           null, data.profiles, {});
-        if (eff.totalShare > 100 + 1e-9 || eff.abstentionShare < -1e-9 ||
+        if (eff.totalShare > 80 + 1e-9 || eff.abstentionShare < 20 - 1e-9 ||
             !near(eff.totalShare + eff.abstentionShare, 100, 1e-9)) allOk = false;
-        if (eff.weightTotal > 100 && !near(eff.totalShare, 100, 1e-9)) allOk = false;
-        if (eff.weightTotal <= 100 &&
+        if (eff.weightTotal > 80 && !near(eff.totalShare, 80, 1e-9)) allOk = false;
+        if (eff.weightTotal <= 80 &&
             !near(eff.totalShare, eff.weightTotal, 1e-9)) allOk = false;
+        // 配分比率は重みの比率のまま
+        if (eff.weightTotal > 0 && eff.allocations.some((a) =>
+            !near(a.share / eff.totalShare, a.weight / eff.weightTotal, 1e-9))) {
+          allOk = false;
+        }
       }
     }
-    check("自動配分: 全選挙区・全候補者で合計100%以下（超える場合のみ比例縮小）",
+    check("自動配分: 全選挙区・全候補者で合計80%以下・棄権20%以上（超える場合のみ比例縮小、比率不変）",
       allOk);
   }
 
@@ -399,6 +438,31 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
     near(unifiedApplied.abstentionShare, 33, 1e-9) &&
     near(unified.candResult[jcp.id].share, baseShare(jcp) + baseShare(cdp) * 0.67, 0.001) &&
     near(unified.candResult[ldp.id].share, baseShare(ldp), 0.001));
+  // 手動配分には上限80%を適用せず、合計100%まで配分できる（一本化・分割とも）
+  const manualFull = engine.simulate(data, {
+    withdrawn: { [cdp.id]: true },
+    voteDistributions: { [cdp.id]: { manual: true, shares: { [jcp.id]: 100 } } }
+  });
+  const manualFullApplied = manualFull.voteDistributionsApplied[0];
+  check("手動配分: 共産へ100%一本化できる（上限80%は自動配分のみ）",
+    manualFullApplied.manual &&
+    near(allocOf(manualFullApplied, jcp).share, 100, 1e-9) &&
+    near(manualFullApplied.totalShare, 100, 1e-9) &&
+    near(manualFullApplied.abstentionShare, 0, 1e-9) &&
+    near(manualFull.candResult[jcp.id].share,
+      baseShare(jcp) + baseShare(cdp), 0.001));
+  const manualSplit = engine.simulate(data, {
+    withdrawn: { [cdp.id]: true },
+    voteDistributions: {
+      [cdp.id]: { manual: true, shares: { [jcp.id]: 60, [kibou.id]: 40 } }
+    }
+  });
+  check("手動配分: 分割でも合計100%まで配分できる",
+    near(manualSplit.voteDistributionsApplied[0].totalShare, 100, 1e-9) &&
+    near(manualSplit.voteDistributionsApplied[0].abstentionShare, 0, 1e-9));
+  check("手動配分: 表示用の自動配分率（autoShare）は上限80%の自動配分の値",
+    near(allocOf(manualFullApplied, jcp).autoShare,
+      allocOf(applied, jcp).share, 1e-9));
   // 手動配分の合計が100%を超える設定は比例縮小されて100%に収まる
   const over = engine.simulate(data, {
     withdrawn: { [cdp.id]: true },
@@ -442,19 +506,22 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
     total(multi) === 465);
 
   // 配分先が後から不出馬になった場合
-  // 自動配分: 残存候補で再計算する（重み合計100%以下なら残存候補の配分率は
-  // 変わらず、その分は棄権になる）
+  // 自動配分: 残存候補で再計算し、上限80%を適用する（千葉2区で共産が
+  // 不出馬になると重み合計は約84.9%で、合計80%・棄権20%へ再正規化される）
   const autoRecipientGone = engine.simulate(data, {
     withdrawn: { [cdp.id]: true, [jcp.id]: true }
   });
   const cdpApplied = autoRecipientGone.voteDistributionsApplied
     .find((d) => d.fromCandidateId === cdp.id);
-  check("配分先不出馬（自動）: 残存候補で再計算し、重み合計100%以下では配分率不変・その分は棄権",
+  check("配分先不出馬（自動）: 残存候補で再計算し、重み合計80%超では合計80%・棄権20%へ再正規化",
     cdpApplied.allocations.every((a) => a.toCandidateId !== jcp.id) &&
-    cdpApplied.weightTotal < 100 &&
-    near(allocOf(cdpApplied, kibou).share, allocOf(applied, kibou).weight, 1e-9) &&
-    near(cdpApplied.abstentionShare, 100 - cdpApplied.weightTotal, 1e-9));
-  // 自動配分で重み合計が100%超のままなら、残存候補へ再正規化される
+    cdpApplied.weightTotal > 80 && cdpApplied.normalized &&
+    near(cdpApplied.totalShare, 80, 1e-9) &&
+    near(cdpApplied.abstentionShare, 20, 1e-9) &&
+    near(allocOf(cdpApplied, kibou).share,
+      allocOf(cdpApplied, kibou).weight * 80 / cdpApplied.weightTotal, 1e-9) &&
+    allocOf(cdpApplied, kibou).share > allocOf(applied, kibou).share);
+  // 自動配分で重み合計が80%超のままなら、残存候補へ再正規化される
   {
     const from = { id: "from", party: "cdp" };
     const all = [
@@ -464,11 +531,32 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
     const before = engine.effectiveVoteDistribution(from, all, null, data.profiles, {});
     const after = engine.effectiveVoteDistribution(
       from, all.filter((x) => x.id !== "c"), null, data.profiles, {});
-    check("配分先不出馬（自動・重み合計100%超）: 残存候補へ再正規化され合計100%を保つ",
-      before.weightTotal > 100 && after.weightTotal > 100 &&
-      near(after.totalShare, 100, 1e-9) &&
+    check("配分先不出馬（自動・重み合計80%超）: 残存候補へ再正規化され合計80%・棄権20%を保つ",
+      before.weightTotal > 80 && after.weightTotal > 80 &&
+      near(before.totalShare, 80, 1e-9) && near(after.totalShare, 80, 1e-9) &&
+      near(after.abstentionShare, 20, 1e-9) &&
       after.allocations.find((a) => a.toCandidateId === "a").share >
         before.allocations.find((a) => a.toCandidateId === "a").share);
+  }
+  // 自動配分で重み合計が80%以下なら、残存候補の配分率は変わらず
+  // 不出馬になった配分先の分は棄権になる（再正規化で増やさない）
+  {
+    const from = { id: "from", party: "ldp" };
+    const all = [
+      { id: "a", party: "cdp" }, { id: "b", party: "jcp" },
+      { id: "c", party: "sdp" }
+    ];
+    const before = engine.effectiveVoteDistribution(from, all, null, data.profiles, {});
+    const after = engine.effectiveVoteDistribution(
+      from, all.filter((x) => x.id !== "c"), null, data.profiles, {});
+    check("配分先不出馬（自動・重み合計80%以下）: 配分率不変・その分は棄権",
+      before.weightTotal <= 80 && after.weightTotal <= 80 &&
+      !before.normalized && !after.normalized &&
+      near(after.allocations.find((a) => a.toCandidateId === "a").share,
+        before.allocations.find((a) => a.toCandidateId === "a").share, 1e-9) &&
+      near(after.totalShare, after.weightTotal, 1e-9) &&
+      near(after.abstentionShare, 100 - after.weightTotal, 1e-9) &&
+      after.abstentionShare > before.abstentionShare);
   }
   // 手動配分: 再正規化せず、その分は棄権扱いになる
   const manualRecipientGone = engine.simulate(data, {
@@ -560,6 +648,19 @@ check("固定票: 割合を0%に上書きすると変化率がそのまま掛か
   check("旧設定移行: 手動移転率50%は一本化配分50%として効く",
     near(legacyManual.candResult[jcp.id].share,
       base.candResult[jcp.id].share + base.candResult[cdp.id].share * 0.5, 0.001));
+  // 旧設定移行分（自動計算のまま）は上限80%で変えない:
+  // 立憲→社民の重みは推薦+15で上限85%のため、そのまま85%配分される
+  {
+    const eff = engine.effectiveVoteDistribution(
+      { id: "from", party: "cdp" },
+      [{ id: "a", party: "sdp" }, { id: "b", party: "ldp" }],
+      { manual: true, shares: { a: null } }, data.profiles, {});
+    check("旧設定移行: 自動計算の一本化配分は上限80%を適用せず重みどおり（85%）",
+      eff.manual && near(eff.allocations[0].weight, 85, 1e-9) &&
+      near(eff.allocations[0].share, 85, 1e-9) &&
+      near(eff.allocations[1].share, 0, 1e-9) &&
+      near(eff.abstentionShare, 15, 1e-9));
+  }
 
   // 新形式の保存・読み込み往復と不正値の処理
   const saved = {
